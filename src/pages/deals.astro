@@ -3,7 +3,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import {
   affLinks,
   getProviderById,
+  isFlagshipBrand,
   resolveVerifiedPromoCode,
+  sortAffWithFlagshipFirst,
   syncManifest,
 } from '@/lib/data-store';
 import {
@@ -13,7 +15,9 @@ import {
 } from '@/lib/jsonld';
 import type { FaqEntry, PageSeoMeta } from '@/types/seo';
 
-const withCodes = affLinks.officialBrandsAff.filter((a) => Boolean(resolveVerifiedPromoCode(a.brandId)));
+const withCodes = sortAffWithFlagshipFirst(
+  affLinks.officialBrandsAff.filter((a) => Boolean(resolveVerifiedPromoCode(a.brandId)))
+);
 const withoutCodes = affLinks.officialBrandsAff.filter((a) => !resolveVerifiedPromoCode(a.brandId));
 
 const seo: PageSeoMeta = {
@@ -84,11 +88,15 @@ const schemas = [
         {withCodes.map((entry) => {
           const provider = getProviderById(entry.brandId);
           const code = resolveVerifiedPromoCode(entry.brandId);
+          const flagship = isFlagshipBrand(entry.brandId);
           return (
-            <article class="kx-card" style="border-top:3px solid var(--kx-verify);">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <article class={flagship ? 'kx-flagship-card' : 'kx-card'} style={flagship ? undefined : 'border-top:3px solid var(--kx-verify);'}>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
                 <h3 style="font-size:1.1rem;"><a href={`/providers/${entry.brandId}/`}>{entry.brandName}</a></h3>
-                <span class="kx-badge kx-badge-verify">官方已核</span>
+                <div style="display:flex;gap:0.35rem;align-items:center;">
+                  {flagship && <span class="kx-badge kx-badge-flagship">旗舰推荐</span>}
+                  <span class="kx-badge kx-badge-verify">官方已核</span>
+                </div>
               </div>
               <div style="font-size:0.8rem;color:var(--kx-text-muted);margin-top:0.35rem;">
                 {provider?.lineTypeRaw} · {provider?.id === 'shanyue' ? '动态定价' : `月付 ¥${provider?.minMonthlyPrice} 起`}

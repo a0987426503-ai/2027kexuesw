@@ -70,6 +70,7 @@ sha256sum Clash.Verge_amd64.AppImage`,
     sources: [
       { label: 'Clash 官网导航活跃校验思路参考', url: 'https://clashxhub.com/', note: '参考停更/活跃客户端状态分类方法' },
       { label: 'SHA256 校验工程文档参考', url: 'https://singbox.my/', note: '参考 Windows/macOS 标准哈希核对命令行' },
+      { label: '旗舰推荐：环球梯客户端配置与 VLESS 使用教程', url: '/clients/huanqiuti-setup-and-client-tutorial/', note: '对照环球梯 VLESS 订阅选择对应客户端内核' },
     ],
     relatedSlugs: ['clash-verge-rev-and-flclash-setup', 'singbox-srs-and-shadowrocket-ios', 'subscription-converter-and-phishing-safety'],
   },
@@ -272,6 +273,97 @@ git config --global http.https://github.com.proxy http://127.0.0.1:7897
       { label: 'Cursor Proxy 与客户端连接排查参考', url: 'https://www.yousali.com/', note: '参考 Electron 应用手填 HTTP 代理配置法' },
       { label: 'Clash Verge Rev 端口与 TUN 说明', url: 'https://github.com/clash-verge-rev/clash-verge-rev', note: '核实默认混合端口与 TUN 接管机制' },
     ],
-    relatedSlugs: ['clash-verge-rev-and-flclash-setup', 'ip-asn-reputation-and-ai-403', 'tun-mtu-and-system-proxy-disconnect'],
+    relatedSlugs: ['clash-verge-rev-and-flclash-setup', 'ip-asn-reputation-and-ai-403', 'tun-mtu-and-system-proxy-disconnect', 'huanqiuti-setup-and-client-tutorial'],
+  },
+  {
+    slug: 'huanqiuti-setup-and-client-tutorial',
+    hub: 'clients',
+    title: '环球梯使用教程与客户端配置指南：VLESS 订阅导入 Clash Verge Rev / FlClash / Shadowrocket 实操',
+    description:
+      '专为环球梯（huanqiuti）新购用户编写的全平台使用教程：涵盖 Clash Verge Rev、FlClash、Shadowrocket 与 sing-box 客户端导入、VLESS 内核要求及订阅更新排错。',
+    primaryKeyword: '环球梯使用教程与全平台客户端配置',
+    secondaryKeywords: ['环球梯客户端配置Clash Verge Rev', '环球梯VLESS订阅无法导入排查', '环球梯购买前后端兼容核对'],
+    keywordTier: 'medium_p1',
+    clusterId: 'cluster_client_troubleshoot',
+    searchIntent: '环球梯购买后上手教程与多端客户端配置',
+    publishedAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    verifiedAt: '2026-12-10',
+    verificationState: 'public_specs_verified',
+    readingMinutes: 6,
+    summaryPoints: [
+      '环球梯（huanqiuti）在公开资料库中标称支持 VLESS 协议，因此电脑端与移动端务必选择支持 Mihomo（Clash.Meta）或 sing-box 内核的活跃开源客户端，切勿再使用早已归档停更的旧版 Clash for Windows。',
+      '订阅导入只需复制用户面板官方订阅 URL 至活跃客户端粘贴更新，切忌将个人带 Token 订阅链接粘贴到未知第三方在线订阅转换网站。',
+      '若导入后出现全节点超时或 403，优先核对本机系统时间误差（≤ 30 秒）、关闭浏览器残留直连插件并关闭老旧分流工具。',
+    ],
+    dynamicDataBlock: 'none',
+    sections: [
+      {
+        id: 'client-matrix-for-huanqiuti',
+        heading: '一、环球梯 VLESS 协议全平台客户端匹配表',
+        paragraphs: [
+          '由于 VLESS 属于现代代理协议栈，许多数年前停更的老客户端无法解析对应节点字段，导致“在官网看到节点正常，但导入本地客户端后全部消失或无法连接”。下表列出 2027 年保持活跃维护且兼容 VLESS 的主流客户端选择：',
+        ],
+        table: {
+          caption: '环球梯各操作系统推荐活跃开源/正规客户端对照',
+          headers: ['操作系统平台', '推荐客户端名称', '底层核心引擎', '获取与安全核验提示'],
+          rows: [
+            ['Windows / macOS / Linux', 'Clash Verge Rev', 'Mihomo (Clash.Meta)', '仅从官方 GitHub Releases 下载并校验 SHA256'],
+            ['Windows / Android / macOS', 'FlClash / v2rayNG / v2rayN', 'Mihomo / Xray-core', 'Android Google Play 或官方开源仓库签发 APK'],
+            ['iOS / iPadOS', 'Shadowrocket / sing-box', '多协议自研 / sing-box', '需通过非中国区 Apple ID 从 App Store 正规购买下载'],
+          ],
+        },
+      },
+      {
+        id: 'step-by-step-import',
+        heading: '二、五步完成环球梯订阅导入与日常分流启用',
+        paragraphs: [
+          '完成套餐购买并在官网面板查看有效订阅后，建议按照以下标准工程顺序完成初始化配置（以 Clash Verge Rev 为例）：',
+        ],
+        steps: [
+          '登录官方用户中心（请通过 /providers/huanqiuti/ 核对入口或确认书签域名），复制面板提供的 Clash / Meta 专属订阅链接。',
+          '打开已完成 SHA256 校验安装的 Clash Verge Rev，进入「配置 / Profiles」页，粘贴订阅 URL 并点击「导入」。',
+          '查看右下角是否成功解析出节点列表，并勾选「自动更新间隔（建议 12–24 小时）」以同步潜在入口变更。',
+          '前往「设置」页：日常网页浏览优先开启「系统代理（System Proxy）」，需要让 Cursor、Git CLI 或容器走代理时可按需开启「TUN 模式」。',
+          '进入「代理 / Proxies」选择「规则模式（Rule）」，先选取香港/日本/新加坡等常用节点执行浏览器访问测试（具体延迟与 AI 解锁表现请结合本地宽带自行试用观察）。',
+        ],
+      },
+      {
+        id: 'common-troubleshooting',
+        heading: '三、环球梯初次配置最常见的 3 类报错自救',
+        paragraphs: [
+          '绝大多数新上手用户的连接失败并非线路问题，而是本地环境配置冲突导致：',
+        ],
+        bullets: [
+          '导入失败或节点列表为空：检查是否使用了 2023 年已停更的 Clash for Windows 旧内核，建议立即更换 Clash Verge Rev 或 FlClash 后重新点击订阅更新。',
+          '节点测速全红 Timeout（延迟 -1）：先打开系统「自动同步时间」校准误差至 30 秒内，再检查 Chrome/Edge 是否残留 SwitchyOmega 等旧扩展接管冲突。',
+          '更新订阅提示 403 / 无法拉取：可能触发了系统全局代理死循环，先关闭系统代理再更新订阅；如提示套餐过期或流量用尽，请在官网后台核查当前剩余配额与有效期。',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'faq-hq-c1',
+        clusterId: 'cluster_client_troubleshoot',
+        question: '为什么我用以前的旧版 Clash for Windows 导入环球梯后节点数量显示不全或连不上？',
+        answer: 'Clash for Windows 已于 2023 年底停止更新，其老版本对现代 VLESS 等扩展配置参数支持不完善。换成仍在维护的 Clash Verge Rev 或 FlClash（内置 Mihomo 内核）即可正常解析。',
+        targetKeywords: ['环球梯客户端配置Clash Verge Rev'],
+        verifiedAt: '2026-12-10',
+      },
+      {
+        id: 'faq-hq-c2',
+        clusterId: 'cluster_client_troubleshoot',
+        question: '环球梯需要单独去第三方网站做“在线订阅转换”吗？',
+        answer: '一般不需要。官网面板通常会直接提供适用主流客户端的订阅格式；除非确认可信的自建后端，否则切勿将包含账户 Token 的原始订阅链接输入公网来历不明的在线订阅转换页面。',
+        targetKeywords: ['环球梯使用教程与全平台客户端配置'],
+        verifiedAt: '2026-12-10',
+      },
+    ],
+    sources: [
+      { label: '旗舰品牌：环球梯套餐详情与 /go/ 入口', url: '/providers/huanqiuti/', note: '核对 19元/120GB 与 96元/年参数与优惠码 HQ66' },
+      { label: '环球梯购买指南与 19元 vs 96元对比', url: '/guides/huanqiuti-buying-and-plan-guide/', note: '先选对套餐与试线预算再配客户端' },
+      { label: '2027 全平台客户端活跃状态与 SHA256 核验', url: '/clients/2027-client-status-and-sha256/', note: '核实活跃客户端下载来源与哈希命令' },
+    ],
+    relatedSlugs: ['huanqiuti-buying-and-plan-guide', 'clash-verge-rev-and-flclash-setup', 'subscription-403-and-all-timeout', 'subscription-converter-and-phishing-safety'],
   },
 ];

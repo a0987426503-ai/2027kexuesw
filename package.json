@@ -16,7 +16,10 @@
     "verify:security": "node scripts/security-check.mjs",
     "verify:structure": "node scripts/structure-check.mjs",
     "verify:seo": "node scripts/seo-dist-check.mjs",
-    "verify:all": "npm run verify:data && npm run typecheck && npm run build && npm run verify:security && npm run verify:structure && npm run verify:seo"
+    "verify:all": "npm run verify:data && npm run typecheck && npm run build && npm run verify:security && npm run verify:structure && npm run verify:seo",
+    "indexnow:verify": "node scripts/indexnow-verify.mjs",
+    "indexnow:submit": "node scripts/indexnow-submit.mjs",
+    "indexnow:submit:all": "node scripts/indexnow-submit.mjs --all"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

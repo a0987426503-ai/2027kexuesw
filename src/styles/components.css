@@ -300,6 +300,12 @@ code, pre, .kx-mono {
   color: var(--kx-pending);
 }
 
+.kx-badge-observe {
+  background-color: var(--kx-observe-soft);
+  border-color: var(--kx-observe-border);
+  color: var(--kx-observe);
+}
+
 .kx-badge-cobalt {
   background-color: var(--kx-primary-soft);
   border-color: var(--kx-primary-border);
@@ -316,6 +322,40 @@ code, pre, .kx-mono {
   background-color: var(--kx-surface-muted);
   border-color: var(--kx-border);
   color: var(--kx-text-muted);
+}
+
+.kx-badge-flagship {
+  background: linear-gradient(135deg, #0f294a 0%, #1d4ed8 100%);
+  border-color: #1e3a8a;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+.kx-flagship-card {
+  position: relative;
+  min-width: 0;
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 34%);
+  border: 2px solid var(--kx-primary);
+  border-radius: var(--kx-radius-lg);
+  padding: 1.45rem;
+  box-shadow: var(--kx-shadow-md);
+}
+
+.kx-flagship-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .kx-flagship-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+    gap: 1.75rem;
+  }
+  .kx-provider-flagship-span {
+    grid-column: 1 / -1;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -386,6 +426,7 @@ code, pre, .kx-mono {
 
 .kx-eeat-item--verify { border-left-color: var(--kx-verify); }
 .kx-eeat-item--pending { border-left-color: var(--kx-pending); }
+.kx-eeat-item--observe { border-left-color: var(--kx-observe); }
 
 .kx-eeat-label {
   display: block;

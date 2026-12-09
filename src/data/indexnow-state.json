@@ -1,0 +1,477 @@
+{
+  "schemaVersion": "1.0.0",
+  "host": "2027kexueshangwang.homes",
+  "origin": "https://2027kexueshangwang.homes",
+  "endpoint": "https://api.indexnow.org/indexnow",
+  "keyStatus": {
+    "keyFilePattern": "public/<32-hex>.txt",
+    "keyFingerprintSha256": "95718d7a0461f00c8b6f7422f479bf211770dcc9676c64284652a2a17ad64bdd",
+    "maskedKeyFile": "public/c7a9************************e3f4.txt",
+    "liveVerification": "pending_production_verification",
+    "liveCheckedAt": "2026-12-09T20:20:54.737Z",
+    "liveHttpStatus": 404
+  },
+  "lastSuccessfulSubmitAt": null,
+  "lastRunAt": "2026-12-09T20:20:54.736Z",
+  "lastRunSummary": {
+    "mode": "all",
+    "dryRun": false,
+    "sitemapFilesCount": 1,
+    "rawSitemapCount": 55,
+    "filteredOutCount": 0,
+    "eligibleCount": 55,
+    "addedCount": 0,
+    "modifiedCount": 0,
+    "deletedCount": 0,
+    "initialCount": 55,
+    "retryCount": 0,
+    "deferredRetryCount": 0,
+    "unchangedSkippedCount": 0,
+    "queuedTotalCount": 55
+  },
+  "trackedUrls": {},
+  "deletedUrlsHistory": [],
+  "pendingQueue": [
+    {
+      "url": "https://2027kexueshangwang.homes/",
+      "reason": "initial",
+      "contentHash": "6d026bb88bef14fe8052990d3fa70dff8ae8685ae1348216fed8ec101c3b8c7f",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/about/",
+      "reason": "initial",
+      "contentHash": "d53a40ea486c1bc16c74e8ee3c888c18cde1936f8816fa718db9438b38c252f3",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/articles/",
+      "reason": "initial",
+      "contentHash": "1a41493dfaaaee754705375978bec5b069279a87daca68d6dd7b682864cc706a",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/calculator/",
+      "reason": "initial",
+      "contentHash": "4c06580c8b4f3d8f7f49846ac14785046cf7c79dc6effc8799d903ff5c349e19",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/clients/",
+      "reason": "initial",
+      "contentHash": "833112d7a0e0b8208841011918b66cc1d40db11e5b01547b6e0da61efa43f49b",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/clients/2027-client-status-and-sha256/",
+      "reason": "initial",
+      "contentHash": "6ef5c7a13bbbe84942771a8cb8691e053931f6f60a29d9bf8960b0f76b6dbeee",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/clients/clash-verge-rev-and-flclash-setup/",
+      "reason": "initial",
+      "contentHash": "9e83c1c379d8abcfca842b817ec7c0bc402e2b55c465ee784a20c63db4d328c5",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/clients/desktop-ai-cursor-and-cli-proxy/",
+      "reason": "initial",
+      "contentHash": "6cd90bea38e03082dfdfb3355ddefb3c76dfcff9f3f3ca5ff2e8aff2e9551e2f",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/clients/huanqiuti-setup-and-client-tutorial/",
+      "reason": "initial",
+      "contentHash": "559966592e262f526f124e876232f0a7fd5d8cc596e1c8b1abe63f6a91805be8",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/clients/singbox-srs-and-shadowrocket-ios/",
+      "reason": "initial",
+      "contentHash": "69cfbeb1a8d52c0050df0873c246a3a6b10b548b68f4e0b0ce1fdf67510ca4ff",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/compare/",
+      "reason": "initial",
+      "contentHash": "2befc5ef719cb31ab441323f88a591fa39ae14058ee102bba701578a3c61634c",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/deals/",
+      "reason": "initial",
+      "contentHash": "70ed3988ca499ce80d1fdfa9af3e505bedef2df86a6f3fc7dd0243e2687bcff6",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/guides/",
+      "reason": "initial",
+      "contentHash": "7aeda11b84df8979fbbf4734362c955ff4bf47fad62b229480d88bd32e7d0ce6",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/guides/annual-total-vs-monthly-reset-audit/",
+      "reason": "initial",
+      "contentHash": "1b359f617631d67a7975c138b7a145da7b3d42359cb531277b05fc0aa80b1122",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/guides/commercial-vpn-vs-proxy-vs-vps/",
+      "reason": "initial",
+      "contentHash": "ad8e84ffa7d521ccd936995264fd6ddf2fba429e5c9391c9a334d3e41678a77a",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/guides/entry-monthly-plans-comparison/",
+      "reason": "initial",
+      "contentHash": "7f2a1e166f62af050e6565c8193da455887eb3ee5b46493cd4b4122433880670",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/guides/first-month-7day-trial-sop/",
+      "reason": "initial",
+      "contentHash": "bb52b441e49e06d976883fa8db135372b93f094a088698cfbb1ae26005e5f3e0",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/guides/huanqiuti-buying-and-plan-guide/",
+      "reason": "initial",
+      "contentHash": "ef697d75cf0f1fb17b7408bd193a875cfc14dc8c25db556f1a290a674547b58e",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/guides/lifetime-quota-backup-analysis/",
+      "reason": "initial",
+      "contentHash": "730b686479c5cd9cee3d3c85c7b7ca39073cc33bee4eae85849e31380d9eed71",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/guides/monthly-annual-onetime-cost-math/",
+      "reason": "initial",
+      "contentHash": "100131b566de515b865568f42fdc8290ee5a4d6ad5ec78147f6a27d14f241a6a",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/guides/primary-backup-failover-strategy/",
+      "reason": "initial",
+      "contentHash": "031d613e6a162a48db603e12782c56e7f2622df705667042ef020a9553cf5c7c",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/guides/traffic-multiplier-and-budget-control/",
+      "reason": "initial",
+      "contentHash": "76fbb9119e0ef2b23a89d59e189f0fcf547c272bf4ed93603f80ff4b2cc30f48",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/methodology/",
+      "reason": "initial",
+      "contentHash": "23beabe9a27301662f9b90ae8f1ba0b122d62ac82385cd36b79e05d11cd14220",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/protocols/",
+      "reason": "initial",
+      "contentHash": "2bdff8e7ea1b13168acf4c380631c0d037156537c20bd665bf1958ec2c63d51e",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/protocols/ip-asn-reputation-and-ai-403/",
+      "reason": "initial",
+      "contentHash": "054f6877f54043fe9eede693eb5000ab03041b801596ddd272381a6daceb7775",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/protocols/verify-iepl-iplc-bgp-boundaries/",
+      "reason": "initial",
+      "contentHash": "a2030c87b847ede3a12bfd1357b4327563cc18cb8ce74c36efbd358e3c3ecaf8",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/protocols/vless-reality-hy2-trojan-matrix/",
+      "reason": "initial",
+      "contentHash": "d94cbaf42a5d712d4e9b1fd012de75c437b70ef80013257a9ba7ab2914360ef3",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/",
+      "reason": "initial",
+      "contentHash": "575d87b85a86ea300c70f9dc90e92a71a190a4e69357ad99a66d5fa617b8d1e3",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/bianyuan/",
+      "reason": "initial",
+      "contentHash": "e52f43e962fa3cd9a4d6259fca2e0040282d5b98945b88211d23ee1641716ce8",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/dalaoyun/",
+      "reason": "initial",
+      "contentHash": "8739209cd8c9d810d918e4d7a8d00df6de0f47629c702595ce4d9fda59d565bc",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/feiv/",
+      "reason": "initial",
+      "contentHash": "76f1a8dbefbef020db4c778d9bc892ec36fa37d2adfd3eecc282b6a3e2fafc1c",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/guangnianti/",
+      "reason": "initial",
+      "contentHash": "2219fd8db61cd1ac33eafe3b2337f273e4f1697b0ce2c5af3a92eca59d6aebdc",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/guangsuyun/",
+      "reason": "initial",
+      "contentHash": "f513582fe356e7b3e4ab5b3dc3b47b8cdf6326ef07c599a7babdb7677e629842",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/huanqiuti/",
+      "reason": "initial",
+      "contentHash": "3b66a42086183b00aebab47bd5ebd4bd8b170e96572637ce0800e4108542dd3f",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/jilian/",
+      "reason": "initial",
+      "contentHash": "1d4e154c1f29241d8dce9c146a74ad6f93769f648e3cb3c262e26711bfc22d18",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/kexin/",
+      "reason": "initial",
+      "contentHash": "00e4461a018be5cf0b1d171743fd97250523d4f6ce8032eb44031716772f6737",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/kuaili/",
+      "reason": "initial",
+      "contentHash": "59aa844963c0a3fbe89f8f5290a1e6998729ca70f91ec321270666ac3cd83693",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/langwang/",
+      "reason": "initial",
+      "contentHash": "ca70115446b89f9549ef5633f3f557ccb3d60ee50d3a598df535b54708c2b9e9",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/lingdongyun/",
+      "reason": "initial",
+      "contentHash": "6d6e755b5f52d35d6fdf5f34d76ddbccb947cc5c44146f7dfd5692a29cbde325",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/liulianyuan/",
+      "reason": "initial",
+      "contentHash": "3a3bd7028ec8ca6a15f17c705323147ebc36926e4f211899587d39054a8151ce",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/muguangjiasu/",
+      "reason": "initial",
+      "contentHash": "b314627b10d17cd17dafcbd71b76bf5bc82f74508af1779261115d2d6dc10da6",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/shandianshu/",
+      "reason": "initial",
+      "contentHash": "e881a68acfbbc5d46863996290b3830d930f8cd93859a8adb2811c8b9b9a4772",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/shanyue/",
+      "reason": "initial",
+      "contentHash": "77d6cc83866d306558d9250c8b211bd9ad433413f64fb5df115ec1e83222a66d",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/shenxingjiasu/",
+      "reason": "initial",
+      "contentHash": "32133833aff4d658aad54b21c72fc2390b3e3f74b300df419ffcd80498da9b5c",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/sujie/",
+      "reason": "initial",
+      "contentHash": "43bcd423f9974733fab3f48e073b7c122890e44ca34ed9317d7999864075317a",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/tiziyun/",
+      "reason": "initial",
+      "contentHash": "98d9a7d9e9891b7b12c47831341d00cccfdddd460329d02e215c5b68148766d6",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/yinxingren/",
+      "reason": "initial",
+      "contentHash": "23be1742c61692479fb5e5142639530632c4f7512dbade454e23d19cf5177f9d",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/providers/yunjixiexian/",
+      "reason": "initial",
+      "contentHash": "d3a5d14bff8d80b6a098a5f21c43fe261a82e3014450ad959f55655aa9df0042",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/security/",
+      "reason": "initial",
+      "contentHash": "971da37ff236ebfbc45787e5b275ff5d6d3e99769c80d8c04b8e3fbb6748b2e4",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/security/dns-webrtc-ipv6-leak-checklist/",
+      "reason": "initial",
+      "contentHash": "b636c356bf985a3423603925790805258819cab8e1599d061c5cd37b2ac8a7c2",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/security/subscription-converter-and-phishing-safety/",
+      "reason": "initial",
+      "contentHash": "fea293785c39dc6c69a584c2881bdc717761c8ca3350aee526486d193061d249",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/troubleshooting/",
+      "reason": "initial",
+      "contentHash": "9cd809a7742069febbea59cdeefb46c0cb9d82e1678a59e07a5dd0848de32483",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/troubleshooting/evening-peak-and-isp-congestion/",
+      "reason": "initial",
+      "contentHash": "f6e53fa1b195c9aac3fb4df9fd641e1faae93ea711ba5bb7d5501930a3f570ec",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/troubleshooting/subscription-403-and-all-timeout/",
+      "reason": "initial",
+      "contentHash": "507cb6686a8f7fc7a4450baaf5745394fa04233f700be1423db96eac90bc555b",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    },
+    {
+      "url": "https://2027kexueshangwang.homes/troubleshooting/tun-mtu-and-system-proxy-disconnect/",
+      "reason": "initial",
+      "contentHash": "bcc6e2d429c442a1789ea7059431de9120a0f02470c55fc334a5a358d0ba0cf4",
+      "attempts": 0,
+      "lastError": "keyLocation_not_verified_live (HTTP 404 (live file not deployed or mismatched))",
+      "nextRetryAt": null
+    }
+  ],
+  "submissionHistory": []
+}

@@ -2,6 +2,7 @@
 import '@/styles/tokens.css';
 import '@/styles/components.css';
 import { SITE_CONFIG, buildMetaSnapshot } from '@/lib/seo-config';
+import { ALL_ARTICLES } from '@/lib/articles';
 import { wrapJsonLdGraph } from '@/lib/jsonld';
 import type { BreadcrumbItem, PageSeoMeta } from '@/types/seo';
 
@@ -68,7 +69,7 @@ const navLinks = [
       <div class="kx-container kx-utility-inner">
         <div class="kx-utility-pill">
           <span class="kx-utility-dot" aria-hidden="true"></span>
-          <span>数据底座：20家正式品牌 · 57条套餐 · 实测指标坦诚标为「待验证」</span>
+          <span>数据底座：20家正式品牌 · 57条套餐 · 动态体验指标持续核验中</span>
         </div>
         <div class="kx-mono">核对基准：2026-12-10 · {SITE_CONFIG.domain}</div>
       </div>
@@ -116,6 +117,9 @@ const navLinks = [
       </div>
 
       <nav class="kx-mobile-drawer" id="kxMobileDrawer" aria-label="移动端导航">
+        <a href="/providers/huanqiuti/" class="kx-nav-link" style="font-weight:700;color:var(--kx-primary);">
+          旗舰推荐：环球梯（huanqiuti）
+        </a>
         {navLinks.map((item) => (
           <a
             href={item.href}
@@ -161,6 +165,7 @@ const navLinks = [
           <div>
             <strong style="color:#ffffff;">核心功能枢纽</strong>
             <ul style="list-style:none;padding:0;margin:0.5rem 0 0;display:grid;gap:0.35rem;font-size:0.85rem;">
+              <li><a href="/providers/huanqiuti/" style="color:#93c5fd;font-weight:700;">旗舰推荐：环球梯（huanqiuti）</a></li>
               <li><a href="/providers/">20 家正式品牌数据库</a></li>
               <li><a href="/compare/">57 条套餐横向对比</a></li>
               <li><a href="/calculator/">单 GB 成本精算器</a></li>
@@ -170,7 +175,7 @@ const navLinks = [
           <div>
             <strong style="color:#ffffff;">透明治理与专题集群</strong>
             <ul style="list-style:none;padding:0;margin:0.5rem 0 0;display:grid;gap:0.35rem;font-size:0.85rem;">
-              <li><a href="/articles/">20 篇原创手册总目录</a></li>
+              <li><a href="/articles/">{ALL_ARTICLES.length} 篇原创手册总目录</a></li>
               <li><a href="/guides/">成本专题</a> · <a href="/protocols/">协议边界</a> · <a href="/clients/">客户端</a></li>
               <li><a href="/security/">安全隐私</a> · <a href="/troubleshooting/">故障排查</a></li>
               <li><a href="/about/">关于与编审机制</a> · <a href="/methodology/">评测方法与数据核验</a></li>

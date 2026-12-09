@@ -18,6 +18,36 @@ export const affLinks = affLinksRaw as AffLinksStore;
 export const dataIssuesLedger = issuesLedgerRaw as DataIssuesLedger;
 export const syncManifest = syncManifestRaw as SyncManifest;
 
+export const FLAGSHIP_BRAND_ID = 'huanqiuti' as const;
+
+export function isFlagshipBrand(brandId: string): boolean {
+  return brandId === FLAGSHIP_BRAND_ID;
+}
+
+export function sortProvidersWithFlagshipFirst(list: ProviderRecord[]): ProviderRecord[] {
+  return [...list].sort((a, b) => {
+    if (a.id === FLAGSHIP_BRAND_ID && b.id !== FLAGSHIP_BRAND_ID) return -1;
+    if (b.id === FLAGSHIP_BRAND_ID && a.id !== FLAGSHIP_BRAND_ID) return 1;
+    return a.rankReference - b.rankReference;
+  });
+}
+
+export function sortPlansWithFlagshipFirst<T extends { brandId: string }>(list: T[]): T[] {
+  return list
+    .map((item, idx) => ({ item, idx }))
+    .sort((a, b) => {
+      const aFlag = a.item.brandId === FLAGSHIP_BRAND_ID ? 0 : 1;
+      const bFlag = b.item.brandId === FLAGSHIP_BRAND_ID ? 0 : 1;
+      if (aFlag !== bFlag) return aFlag - bFlag;
+      return a.idx - b.idx;
+    })
+    .map((x) => x.item);
+}
+
+export function sortAffWithFlagshipFirst<T extends { brandId: string }>(list: T[]): T[] {
+  return sortPlansWithFlagshipFirst(list);
+}
+
 const providerById = new Map<string, ProviderRecord>(providers.map((p) => [p.id, p]));
 const affByBrandId = new Map<string, OfficialAffMapping>(
   affLinks.officialBrandsAff.map((a) => [a.brandId, a])

@@ -29,6 +29,11 @@
   --kx-pending-soft: #fffbeb;
   --kx-pending-border: #fde68a;
 
+  /* 温和、积极的持续观察核验状态色板 (WCAG AA 5.75:1) */
+  --kx-observe: #0369a1;
+  --kx-observe-soft: #f0f9ff;
+  --kx-observe-border: #bae6fd;
+
   --kx-danger: #b91c1c;
   --kx-danger-soft: #fef2f2;
   --kx-danger-border: #fecaca;

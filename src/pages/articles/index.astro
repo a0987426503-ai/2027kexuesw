@@ -9,10 +9,12 @@ import {
 } from '@/lib/jsonld';
 import type { PageSeoMeta } from '@/types/seo';
 
+const totalArticles = ALL_ARTICLES.length;
+
 const seo: PageSeoMeta = {
-  title: '2027科学上网原创工程手册总目录：20 篇深度指南、协议与故障排查',
+  title: `2027科学上网原创工程手册总目录：${totalArticles} 篇深度指南、协议与故障排查`,
   description:
-    '汇总 20 篇原创长文：涵盖月付/年付/买断成本精算、VLESS Reality/Hy2/Trojan 对比、Clash Verge Rev/FlClash/Shadowrocket 校验配置、DNS 泄漏与 403/TUN 排障。',
+    `汇总 ${totalArticles} 篇原创长文：涵盖环球梯购买指南与客户端配置、月付/年付/买断成本精算、VLESS Reality/Hy2/Trojan 对比、Clash Verge Rev/FlClash/Shadowrocket 校验配置、DNS 泄漏与 403/TUN 排障。`,
   canonicalPath: '/articles/',
   keywordTier: 'core_p0',
   primaryKeyword: '2027科学上网技术教程目录',
@@ -40,7 +42,7 @@ const schemas = [
   }),
   buildBreadcrumbSchema(breadcrumbs),
   buildItemListSchema({
-    name: '2027科学上网 首批 20 篇原创深度内容',
+    name: `2027科学上网 首批 ${totalArticles} 篇原创深度内容`,
     items: ALL_ARTICLES.map((a) => ({ name: a.title, path: `/${a.hub}/${a.slug}/` })),
   }),
 ];

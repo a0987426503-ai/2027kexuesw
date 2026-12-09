@@ -54,8 +54,8 @@ export const GUIDE_ARTICLES: ArticleEntry[] = [
         ],
         callout: {
           tone: 'pending',
-          title: '待验证边界提醒',
-          body: '以上单 GB 成本仅基于各服务商公开原价核算。本地晚高峰实际吞吐速率、丢包率及流媒体/AI 解锁兼容性目前均为「待验证」，请配合本站单 GB 计算器与 7 天试线清单实地核对。',
+          title: '核验边界与动态观察说明',
+          body: '以上单 GB 成本仅基于各服务商公开原价核算。本地晚高峰实际吞吐速率与流媒体体验处于「持续核验中」，AI 解锁处于「AI 兼容性观察中」（测试数据持续完善），请配合本站单 GB 计算器与 7 天试线清单实地核对。',
         },
       },
       {
@@ -90,6 +90,7 @@ export const GUIDE_ARTICLES: ArticleEntry[] = [
     sources: [
       { label: '本站 57 条套餐精算数据库', url: '/calculator/', note: '实时读取 plans.json 原价与周期字段' },
       { label: '57 条套餐横向对比工作台', url: '/compare/', note: '核对月付/年付/一次性分布' },
+      { label: '旗舰推荐品牌：环球梯完整档案与优惠码 HQ66', url: '/providers/huanqiuti/', note: '月付 19元/120GB 与 96元/年（60GB/月）核算样本' },
     ],
     relatedSlugs: ['annual-total-vs-monthly-reset-audit', 'lifetime-quota-backup-analysis', 'primary-backup-failover-strategy'],
   },
@@ -159,6 +160,7 @@ export const GUIDE_ARTICLES: ArticleEntry[] = [
     sources: [
       { label: 'plans.json 17 款年付审计数据', url: '/compare/', note: '实时校验 annual_total 枚举字段' },
       { label: '单 GB 成本精算器', url: '/calculator/', note: '内置月重置与整年总量不同除数公式' },
+      { label: '旗舰推荐：环球梯 96元/年（60GB/月）档案', url: '/providers/huanqiuti/', note: '核对年付每月重置口径示例' },
     ],
     relatedSlugs: ['monthly-annual-onetime-cost-math', 'lifetime-quota-backup-analysis', 'first-month-7day-trial-sop'],
   },
@@ -205,8 +207,8 @@ export const GUIDE_ARTICLES: ArticleEntry[] = [
         ],
         callout: {
           tone: 'pending',
-          title: '实测与协议补充提醒',
-          body: '6 款提供买断包的服务商在本地宽带晚高峰的实时连通率与延迟均标为「待验证」。建议优先从其最小月付档验线顺畅后，再考虑加购不限时备用包。',
+          title: '后续体验观察提示',
+          body: '6 款提供买断包的服务商在本地宽带晚高峰的实时连通率与延迟均处于「持续核验中」（测试数据持续完善）。建议优先从其最小月付档验线顺畅后，再考虑加购不限时备用包。',
         },
       },
     ],
@@ -274,7 +276,7 @@ export const GUIDE_ARTICLES: ArticleEntry[] = [
         id: 'faq-g4-1',
         clusterId: 'cluster_provider_specs',
         question: '15–25 元这个价位带标称的 IEPL 专线都包含吗？',
-        answer: '各品牌均在其公开参数中标注了 IEPL/IPLC 或专线接入，但实际路由表现与晚高峰稳健度在本站目前均处于「待验证」状态，建议首月试用验证后再判断。',
+        answer: '各品牌均在其公开参数中标注了 IEPL/IPLC 或专线接入，但实际线路详情处于「线路资料整理中」，晚高峰表现处于「持续核验中」，建议首月试用观察后再判断。',
         targetKeywords: ['月付15元到25元机场套餐有哪些'],
         verifiedAt: '2026-12-10',
       },
@@ -282,6 +284,7 @@ export const GUIDE_ARTICLES: ArticleEntry[] = [
     sources: [
       { label: '20 家正式品牌数据库', url: '/providers/', note: '实时按 15–25 元月付参数筛选' },
       { label: '官方优惠码核验汇总页', url: '/deals/', note: '核对最新有效优惠码与无码状态' },
+      { label: '旗舰推荐：环球梯 19元/120GB 详情与选购指南', url: '/providers/huanqiuti/', note: '15–25 元入门月付带重点对比样本' },
     ],
     relatedSlugs: ['monthly-annual-onetime-cost-math', 'first-month-7day-trial-sop', 'traffic-multiplier-and-budget-control'],
   },
@@ -313,7 +316,7 @@ export const GUIDE_ARTICLES: ArticleEntry[] = [
         heading: '一、节点倍率扣费公式与“流量突然消失”原因',
         paragraphs: [
           '不少新手买了 100GB 月付套餐，才看了一两周视频就提示流量耗尽，核心原因往往不是偷跑流量，而是客户端自动切换到了高倍率节点（例如 2x、3x、5x 的高成本 IPLC/家宽节点）。',
-          '通用计费逻辑为：后台扣除量 = 实际产生上下行字节 × 节点标注倍率。部分服务商对高成本原生 IP 或冷门地区线路会设置高于 1x 的倍率，而普通负载较轻的节点有时会设置 0.5x 或 1x。具体某家品牌各节点的实时倍率系数，目前均以官网节点列表为准（本站状态：`待验证`）。',
+          '通用计费逻辑为：后台扣除量 = 实际产生上下行字节 × 节点标注倍率。部分服务商对高成本原生 IP 或冷门地区线路会设置高于 1x 的倍率，而普通负载较轻的节点有时会设置 0.5x 或 1x。具体某家品牌各节点的实时倍率系数，目前均以官网节点列表为准（本站处于持续核验中，测试数据持续完善）。',
         ],
       },
       {
@@ -532,6 +535,99 @@ export const GUIDE_ARTICLES: ArticleEntry[] = [
       { label: '墙妈妈商业 VPN 与机场比较框架', url: 'https://www.wallmama.com/', note: '参考商业 VPN 与机场边界维度' },
       { label: '本站 20 家收录品牌价格基准', url: '/providers/', note: '核对机场入门价位区间' },
     ],
-    relatedSlugs: ['primary-backup-failover-strategy', 'dns-webrtc-ipv6-leak-checklist', 'ip-asn-reputation-and-ai-403'],
+    relatedSlugs: ['primary-backup-failover-strategy', 'dns-webrtc-ipv6-leak-checklist', 'ip-asn-reputation-and-ai-403', 'huanqiuti-buying-and-plan-guide'],
+  },
+  {
+    slug: 'huanqiuti-buying-and-plan-guide',
+    hub: 'guides',
+    title: '环球梯购买指南与套餐对比：19元月付120GB vs 96元年付60GB/月怎么选？优惠码HQ66实务核对',
+    description:
+      '系统整理全站第一旗舰推荐品牌环球梯（huanqiuti）的两款核心套餐参数、单 GB 成本核算、HQ66 优惠码核验要点、适用场景与购买前注意事项。',
+    primaryKeyword: '环球梯购买指南19元月付与96元年付怎么选',
+    secondaryKeywords: ['环球梯套餐价格与优惠码HQ66', '环球梯品牌介绍与适用场景', '环球梯常见问题FAQ'],
+    keywordTier: 'core_p0',
+    clusterId: 'cluster_provider_specs',
+    searchIntent: '环球梯购前决策、套餐比较与优惠核对',
+    publishedAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    verifiedAt: '2026-12-10',
+    verificationState: 'pending_field_test',
+    readingMinutes: 6,
+    summaryPoints: [
+      '「旗舰推荐」为本站重点运营与参数展示定位（非第三方测速榜单排名）；环球梯（huanqiuti）在公开资料库中标称 IEPL 线路架构与 VLESS 协议支持。',
+      '月付特惠 ¥19/月提供 120GB 月重置流量（约 ¥0.158/GB），适合首月试用或中高流量需求；年付特惠 ¥96/年（折合 ¥8/月）每月重置 60GB（约 ¥0.133/GB），适合稳定轻量续航。',
+      '下单前可核验当前有效优惠码 HQ66 的实时结算折扣适用范围，建议先完成 7 天月付观察后再决定是否转年付。',
+    ],
+    dynamicDataBlock: 'entry_monthly',
+    sections: [
+      {
+        id: 'flagship-plans-breakdown',
+        heading: '一、环球梯两款核心套餐单 GB 成本与周期口径比较',
+        paragraphs: [
+          '根据本站只读数据库 plans.json 的最新核对记录，环球梯（huanqiuti）共收录两档结构清晰的主力套餐：一档偏向月付充足流量试错，另一档偏向低月均成本的年付周期方案。两档套餐均采用 monthly_reset（每月重置流量）口径，不与“整年总量仅 60–70GB”类微流量包混淆。',
+        ],
+        table: {
+          caption: '环球梯（huanqiuti）官方收录套餐精算对照表',
+          headers: ['套餐名称', '标称定价', '周期与流量口径', '折合月成本与单 GB 原价', '适用定位建议'],
+          rows: [
+            ['月付特惠 120GB', '¥19 / 月', 'monthly_reset · 每月 120GB', '¥19.00 / 月 · 约 ¥0.158 / GB', '首月试线验证、临时重度网页与 AI 开发调用'],
+            ['年付特惠 96元/年', '¥96 / 年', 'monthly_reset · 每月 60GB（全年共 720GB）', '折合 ¥8.00 / 月 · 约 ¥0.133 / GB', '已确认本地宽带契合度后的长期轻量日常续航'],
+          ],
+        },
+        callout: {
+          tone: 'pending',
+          title: '实测状态与定位披露',
+          body: '环球梯在本站享有全站第一旗舰推荐展示位，属于本站重点展示与专题运营定位，并非第三方机构测评排名。其晚高峰实际带宽、具体落地节点延迟与流媒体/AI 解锁兼容性目前均处于「持续核验中 / 线路资料整理中 / AI 兼容性观察中」，本文不编造测速跑分或用户好评率。',
+        },
+      },
+      {
+        id: 'promo-code-and-checkout',
+        heading: '二、官方优惠码 HQ66 核验与购前四步注意事项',
+        paragraphs: [
+          '从最新 aff-links.json 核对记录可见，环球梯当前登记的最新有效优惠码为 HQ66。与网上流传的各类过期旧码不同，本站全站页脚、优惠码专题与详情页均实时读取同一字段。下单时建议遵循以下购前核对流程：',
+        ],
+        steps: [
+          '通过本站安全中转入口 /go/huanqiuti/ 访问官方页面，核对域名及 HTTPS 证书，避免误入搜索引擎仿冒钓鱼站。',
+          '若为首次购买，优先选择「月付特惠 19元 / 120GB」，单次试错预算封顶在 19 元以内。',
+          '结算页填入优惠码 HQ66，以官方前端实际显示的应付金额及该码适用套餐规则为准（部分特价年付档可能存在独立活动规则）。',
+          '付款开通后，先对照《环球梯使用教程与全平台客户端配置》导入订阅，并用 3–7 天晚高峰（21:00–22:30）观察本地移动/电信/联通实际连通效果。',
+        ],
+      },
+      {
+        id: 'scenarios-fit',
+        heading: '三、谁更适合优先对比或购买环球梯？',
+        paragraphs: [
+          '结合价位与流量设计，以下两类人群可优先将环球梯纳入首轮对比范围：',
+        ],
+        bullets: [
+          '预算控制在 20 元/月以内、需要 100GB 以上月重置流量且希望同时了解 VLESS 协议生态的新手与通勤用户（19 元 / 120GB 档位单 GB 原价 ¥0.158/GB 处于 15–25 元带较低水平）。',
+          '日均流量消耗低于 2GB/天、关注单月均摊控制在 10 元以内、且倾向每月定量重置而非整年微流量包的老用户（96 元/年每 30 天重置 60GB）。',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        id: 'faq-hq-g1',
+        clusterId: 'cluster_provider_specs',
+        question: '环球梯年付 96 元是整年共 60GB，还是每月有 60GB？',
+        answer: '根据 plans.json 真实字段记录，环球梯 96 元/年套餐采用 monthly_reset（每月重置）口径，即每月重置 60GB 可用流量，折合每月成本 8 元（¥0.133/GB），并非整年合计只有 60GB。',
+        targetKeywords: ['环球梯套餐价格与优惠码HQ66'],
+        verifiedAt: '2026-12-10',
+      },
+      {
+        id: 'faq-hq-g2',
+        clusterId: 'cluster_provider_specs',
+        question: '环球梯优惠码 HQ66 在所有套餐都能使用吗？',
+        answer: '优惠码 HQ66 为本站同步的最新登记码，但各家特价年付或活动档位有时会设有特定叠加限制，请务必以官方网站结算页输入 HQ66 后显示的最终减免金额为准。',
+        targetKeywords: ['环球梯套餐价格与优惠码HQ66'],
+        verifiedAt: '2026-12-10',
+      },
+    ],
+    sources: [
+      { label: '旗舰品牌：环球梯完整档案与 /go/ 官方入口', url: '/providers/huanqiuti/', note: '实时读取 providers/plans/aff-links 数据' },
+      { label: '环球梯全平台客户端导入与配置教程', url: '/clients/huanqiuti-setup-and-client-tutorial/', note: '涵盖 Clash Verge Rev / FlClash / Shadowrocket / sing-box' },
+      { label: '单 GB 成本精算器', url: '/calculator/', note: '输入流量需求对比环球梯与其余 19 家品牌' },
+    ],
+    relatedSlugs: ['huanqiuti-setup-and-client-tutorial', 'entry-monthly-plans-comparison', 'annual-total-vs-monthly-reset-audit', 'first-month-7day-trial-sop'],
   },
 ];

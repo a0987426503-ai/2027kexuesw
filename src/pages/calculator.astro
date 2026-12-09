@@ -3,8 +3,10 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import {
   computePlanCostPerGb,
   getProviderById,
+  isFlagshipBrand,
   plans,
   resolveVerifiedPromoCode,
+  sortPlansWithFlagshipFirst,
   syncManifest,
 } from '@/lib/data-store';
 import {
@@ -67,24 +69,27 @@ const schemas = [
   buildFaqSchema(calcFaqs),
 ];
 
-const calcItems = plans.map((pl) => {
-  const brand = getProviderById(pl.brandId);
-  const math = computePlanCostPerGb(pl);
-  return {
-    id: pl.id,
-    brandId: pl.brandId,
-    brandName: brand?.name || pl.brandId,
-    name: pl.name,
-    period: pl.period,
-    dataPeriod: pl.dataPeriod,
-    price: pl.price,
-    dataGb: pl.dataGb,
-    isRange: pl.name.includes('~'),
-    perGbCny: math.perGbCny,
-    effectiveMonthly: math.effectiveMonthlyPriceCny,
-    promoCode: resolveVerifiedPromoCode(pl.brandId),
-  };
-});
+const calcItems = sortPlansWithFlagshipFirst(
+  plans.map((pl) => {
+    const brand = getProviderById(pl.brandId);
+    const math = computePlanCostPerGb(pl);
+    return {
+      id: pl.id,
+      brandId: pl.brandId,
+      brandName: brand?.name || pl.brandId,
+      isFlagship: isFlagshipBrand(pl.brandId),
+      name: pl.name,
+      period: pl.period,
+      dataPeriod: pl.dataPeriod,
+      price: pl.price,
+      dataGb: pl.dataGb,
+      isRange: pl.name.includes('~'),
+      perGbCny: math.perGbCny,
+      effectiveMonthly: math.effectiveMonthlyPriceCny,
+      promoCode: resolveVerifiedPromoCode(pl.brandId),
+    };
+  })
+);
 ---
 
 <BaseLayout seo={seo} schemas={schemas} breadcrumbs={breadcrumbs} activeNav="/calculator/">
@@ -223,7 +228,7 @@ const calcItems = plans.map((pl) => {
           const monthlyCost = p.effectiveMonthly !== null ? p.effectiveMonthly : p.price;
           return monthlyCap >= needGb && monthlyCost <= maxMonthlyBudget;
         })
-        .sort((a, b) => a.perGbCny - b.perGbCny);
+        .sort((a, b) => a.perGbCny - b.perGbCny || (a.isFlagship ? -1 : b.isFlagship ? 1 : 0));
 
       if (summaryBox) {
         const best = matched[0];
@@ -249,7 +254,7 @@ const calcItems = plans.map((pl) => {
         const provHref = '/providers/' + p.brandId + '/';
         const goHref = '/go/' + p.brandId + '/';
         return '<tr>' +
-          '<td><a href="' + provHref + '" style="font-weight:700;">' + p.brandName + '</a></td>' +
+          '<td><a href="' + provHref + '" style="font-weight:700;">' + p.brandName + '</a>' + (p.isFlagship ? ' <span class="kx-badge kx-badge-flagship">旗舰推荐</span>' : '') + '</td>' +
           '<td>' + p.name + rangeNote + '</td>' +
           '<td>' + cycleTag + '</td>' +
           '<td class="kx-mono">¥' + p.price + '</td>' +

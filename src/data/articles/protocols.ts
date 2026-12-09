@@ -67,6 +67,7 @@ export const PROTOCOL_ARTICLES: ArticleEntry[] = [
     sources: [
       { label: '协议耗电与弱网实测社区总结', url: 'https://gfwoff.org/', note: '参考 VLESS-Reality、Hy2、Trojan 耗电与弱网对比结论' },
       { label: '本站 20 家收录品牌协议字段', url: '/providers/', note: '统计 20 家品牌实际采用协议栈' },
+      { label: '旗舰推荐：环球梯（VLESS + IEPL）档案', url: '/providers/huanqiuti/', note: '查看采用 VLESS 协议架构的旗舰品牌参数' },
     ],
     relatedSlugs: ['verify-iepl-iplc-bgp-boundaries', 'clash-verge-rev-and-flclash-setup', 'singbox-srs-and-shadowrocket-ios'],
   },
@@ -124,8 +125,8 @@ export const PROTOCOL_ARTICLES: ArticleEntry[] = [
         ],
         callout: {
           tone: 'pending',
-          title: '标称属性 vs 实测状态说明',
-          body: '下表汇总了 20 家收录品牌在其公开资料中标称的线路架构与协议，但真实物理路由与晚高峰表现均标为「待验证」，请务必通过月付试线亲自验证。',
+          title: '标称属性 vs 持续核验状态说明',
+          body: '下表汇总了 20 家收录品牌在其公开资料中标称的线路架构与协议，实际物理路由处于「线路资料整理中」、晚高峰表现处于「持续核验中」（测试数据持续完善），请务必通过月付试线亲自核验。',
         },
       },
     ],
@@ -142,6 +143,7 @@ export const PROTOCOL_ARTICLES: ArticleEntry[] = [
     sources: [
       { label: '机场观察站线路判断边界科普', url: 'https://jcspot.com/', note: '参考 IPLC/IEPL/CN2/BGP 判断边界逻辑' },
       { label: '20 家品牌公开参数库', url: '/providers/', note: '提取各品牌标称 lineTypeRaw' },
+      { label: '旗舰推荐：环球梯 IEPL 档案与买前核验建议', url: '/providers/huanqiuti/', note: '月付 19元 试线实务示范样本' },
     ],
     relatedSlugs: ['vless-reality-hy2-trojan-matrix', 'evening-peak-and-isp-congestion', 'first-month-7day-trial-sop'],
   },

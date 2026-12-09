@@ -105,6 +105,25 @@ function main() {
     }
   }
 
+  // 4. IndexNow Key 防泄漏检查（public/*.txt 原文严禁写入 src/、package.json 或 reports/）
+  const pubDir = path.join(PROJECT_ROOT, 'public');
+  if (fs.existsSync(pubDir)) {
+    const keyFiles = fs.readdirSync(pubDir).filter((f) => /^[a-f0-9]{32}\.txt$/i.test(f));
+    for (const kf of keyFiles) {
+      const rawKey = fs.readFileSync(path.join(pubDir, kf), 'utf8').trim();
+      const leakScanFiles = [
+        ...srcFiles,
+        path.join(PROJECT_ROOT, 'package.json'),
+        ...walkFiles(path.join(PROJECT_ROOT, 'reports')).filter((p) => !p.endsWith('.png')),
+      ];
+      for (const f of leakScanFiles) {
+        if (fs.existsSync(f) && fs.readFileSync(f, 'utf8').includes(rawKey)) {
+          errors.push(`IndexNow API Key leaked in ${path.relative(PROJECT_ROOT, f)}`);
+        }
+      }
+    }
+  }
+
   if (errors.length > 0) {
     console.error('❌ Security & Isolation Check FAILED:');
     for (const e of errors) console.error('  ✗', e);

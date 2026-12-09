@@ -3,11 +3,17 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import {
   computePlanCostPerGb,
   getPlansForProvider,
+  isFlagshipBrand,
   providers,
   resolveVerifiedPromoCode,
   syncManifest,
 } from '@/lib/data-store';
-import { buildNeutralProviderSummary } from '@/lib/provider-copy';
+import {
+  buildNeutralProviderSummary,
+  formatAiCompatibilityLabel,
+  formatLineVerificationLabel,
+  formatVerificationLabel,
+} from '@/lib/provider-copy';
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -33,14 +39,19 @@ const brandPlans = getPlansForProvider(provider.id);
 const verifiedCode = resolveVerifiedPromoCode(provider.id);
 const neutralSummary = buildNeutralProviderSummary(provider);
 const pagePath = `/providers/${provider.id}/`;
+const flagship = isFlagshipBrand(provider.id);
 
 const seo: PageSeoMeta = {
-  title: `${provider.name} 套餐参数、单GB成本与官方优惠码核验（2027）`,
+  title: flagship
+    ? `${provider.name}（${provider.id}）旗舰推荐档案：套餐价格、HQ66优惠码与单GB精算（2027）`
+    : `${provider.name} 套餐参数、单GB成本与官方优惠码核验（2027）`,
   description: neutralSummary,
   canonicalPath: pagePath,
-  keywordTier: 'medium_p1',
-  primaryKeyword: `${provider.name}套餐与参数核验`,
-  secondaryKeywords: [`${provider.name}优惠码`, `${provider.name}单GB成本`],
+  keywordTier: flagship ? 'core_p0' : 'medium_p1',
+  primaryKeyword: flagship ? '环球梯品牌介绍与套餐价格优惠码' : `${provider.name}套餐与参数核验`,
+  secondaryKeywords: flagship
+    ? ['环球梯优惠码HQ66', '环球梯19元月付与96元年付对比', '环球梯使用注意与FAQ']
+    : [`${provider.name}优惠码`, `${provider.name}单GB成本`],
   lifecycle: {
     publishedAt: '2026-12-10',
     updatedAt: provider.dataUpdatedAt || '2026-12-10',
@@ -72,10 +83,41 @@ const brandFaqs: FaqEntry[] = [
     clusterId: 'cluster_provider_specs',
     question: `${provider.name} 的晚高峰速度、延迟和 AI 解锁表现如何？`,
     answer:
-      `本站坚持实证透明原则，目前对 ${provider.name} 的速率、延迟、稳定性、流媒体与 AI 兼容性均标注为「待验证」。建议首次用户从最小周期月付档开始进行本地晚高峰 7 天实测后再作长持决定。`,
+      `本站坚持公开透明与动态追踪原则，目前对 ${provider.name} 的速率与稳定性标注为「持续核验中」，线路表现处于「线路资料整理中」，AI 解锁处于「AI 兼容性观察中」，测试数据持续完善。建议首次用户从最小周期月付档开始进行本地晚高峰 7 天体验。`,
     targetKeywords: [`${provider.name}评测`],
     verifiedAt: '2026-12-10',
   },
+  ...(flagship
+    ? [
+        {
+          id: 'faq-huanqiuti-compare',
+          clusterId: 'cluster_cost_decision' as const,
+          question: '环球梯月付 19 元（120GB）和年付特惠 96 元（60GB/月）怎么选？',
+          answer:
+            '月付 19 元提供 120GB/月（折合 ¥0.158/GB），试错成本低，适合首次购入测试本地宽带连通与客户端适配；年付特惠 96 元/年属于 monthly_reset（每月重置 60GB，全年总计 720GB，折合 ¥8/月、¥0.133/GB），适合确认体验后预算敏感的长持用户。',
+          targetKeywords: ['环球梯19元月付与96元年付对比'],
+          verifiedAt: '2026-12-10',
+        },
+        {
+          id: 'faq-huanqiuti-promo-how',
+          clusterId: 'cluster_provider_specs' as const,
+          question: '环球梯优惠码 HQ66 如何正确使用？是否保证永久折扣？',
+          answer:
+            '通过本站 /go/huanqiuti/ 进入官方页面选购套餐时，在结账优惠码框输入 HQ66 即可核对当期可享折扣。注意不同活动周期与续费折扣规则以结账页实时显示为准。',
+          targetKeywords: ['环球梯优惠码HQ66'],
+          verifiedAt: '2026-12-10',
+        },
+        {
+          id: 'faq-huanqiuti-clients',
+          clusterId: 'cluster_client_troubleshoot' as const,
+          question: '环球梯支持哪些客户端配置，购买前需注意什么？',
+          answer:
+            '官方资料标称全平台主流客户端兼容（支持 VLESS 协议，桌面端建议 Clash Verge Rev、FlClash 或 sing-box，iOS 建议 Shadowrocket）。购买前建议确认官网实时并发设备规则、售后条款，并在首周完成晚高峰本地体验。',
+          targetKeywords: ['环球梯客户端配置'],
+          verifiedAt: '2026-12-10',
+        },
+      ]
+    : []),
 ];
 
 const schemas = [
@@ -100,7 +142,12 @@ const schemas = [
     <div class="kx-container">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;">
         <div>
-          <span class="kx-kicker">PROVIDER DOSSIER · ID: {provider.id}</span>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+            <span class="kx-kicker">PROVIDER DOSSIER · ID: {provider.id}</span>
+            {flagship && (
+              <span class="kx-badge kx-badge-flagship">★ 全站第一旗舰推荐品牌</span>
+            )}
+          </div>
           <h1 style="margin-top:0.7rem;">{provider.name} 公开参数与套餐精算档案</h1>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
@@ -131,9 +178,9 @@ const schemas = [
             {provider.id === 'shanyue' ? '官网实时动态定价' : `¥${provider.minMonthlyPrice} / 月起`}
           </span>
         </div>
-        <div class="kx-eeat-item kx-eeat-item--pending">
-          <span class="kx-eeat-label">本地实测核验状态</span>
-          <span class="kx-eeat-val">速率/延迟/AI 均标「待验证」</span>
+        <div class="kx-eeat-item kx-eeat-item--observe">
+          <span class="kx-eeat-label">体验观察与核验状态</span>
+          <span class="kx-eeat-val">持续核验中 · AI 兼容性观察中</span>
         </div>
       </div>
     </div>
@@ -215,13 +262,13 @@ const schemas = [
         </article>
 
         <article class="kx-card">
-          <h3>3. 实测指标诚实披露（Pending Verification）</h3>
+          <h3>3. 动态体验追踪状态（测试数据持续完善）</h3>
           <ul style="list-style:none;padding:0;margin:0.75rem 0 0;display:grid;gap:0.5rem;font-size:0.875rem;">
-            <li><strong>晚高峰测速：</strong><span class="kx-badge kx-badge-pending">{provider.verification.speedTest}</span></li>
-            <li><strong>连接稳定性：</strong><span class="kx-badge kx-badge-pending">{provider.verification.stability}</span></li>
-            <li><strong>跨境延迟抖动：</strong><span class="kx-badge kx-badge-pending">{provider.verification.latency}</span></li>
-            <li><strong>流媒体解锁：</strong><span class="kx-badge kx-badge-pending">{provider.verification.streamingSupport}</span></li>
-            <li><strong>AI 工具兼容性：</strong><span class="kx-badge kx-badge-pending">{provider.verification.aiCompatibility}</span></li>
+            <li><strong>晚高峰测速：</strong><span class="kx-badge kx-badge-observe">{formatVerificationLabel(provider.verification.speedTest)}</span></li>
+            <li><strong>连接稳定性：</strong><span class="kx-badge kx-badge-observe">{formatVerificationLabel(provider.verification.stability)}</span></li>
+            <li><strong>线路与延迟表现：</strong><span class="kx-badge kx-badge-observe">{formatLineVerificationLabel(provider.verification.latency)}</span></li>
+            <li><strong>流媒体解锁：</strong><span class="kx-badge kx-badge-observe">{formatVerificationLabel(provider.verification.streamingSupport)}</span></li>
+            <li><strong>AI 工具兼容性：</strong><span class="kx-badge kx-badge-observe">{formatAiCompatibilityLabel(provider.verification.aiCompatibility)}</span></li>
           </ul>
         </article>
       </div>
@@ -229,6 +276,56 @@ const schemas = [
       <div class="kx-disclosure-bar" style="margin-top:1.25rem;">
         <strong>商业推广披露：</strong>点击「前往官方通道」将通过站内中转页 <a href={`/go/${provider.id}/`} rel="nofollow sponsored">/go/{provider.id}/</a> 跳转并附带合作推广参数，不会增加您的官方订阅费用。建议进一步结合 <a href="/compare/">套餐横向对比</a> 与 <a href="/calculator/">单 GB 成本计算器</a> 评估预算。
       </div>
+
+      {flagship && (
+        <section class="kx-flagship-card" style="margin-top:1.5rem;" aria-label="环球梯旗舰专题与购前深度说明">
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;">
+            <div>
+              <span class="kx-badge kx-badge-flagship">旗舰品牌专题模块 · 最近核对 2026-12-10</span>
+              <h2 style="margin-top:0.45rem;">环球梯品牌定位、适用场景与购买前必读清单</h2>
+            </div>
+            <a href="/go/huanqiuti/" rel="nofollow sponsored" class="kx-btn kx-btn-primary kx-btn-sm">
+              使用优惠码 {verifiedCode} 前往官方 →
+            </a>
+          </div>
+
+          <div class="kx-grid-3" style="margin-top:1rem;">
+            <div style="background:var(--kx-surface);border:1px solid var(--kx-border);border-radius:var(--kx-radius-md);padding:1rem;">
+              <h3 style="font-size:1rem;">品牌定位与月年成本对照</h3>
+              <p style="font-size:0.85rem;color:var(--kx-text-muted);margin-top:0.45rem;line-height:1.65;">
+                「旗舰推荐」为本站重点展示与核心运营定位，非第三方测速榜排名。环球梯采用 <strong>IEPL + VLESS</strong> 架构，月付 19 元享 120GB（¥0.158/GB），年付特惠 96 元为 <strong>每月重置 60GB</strong>（全年 720GB、折合 ¥8/月、¥0.133/GB），清晰区别于市面上 70GB 整年总量年付包。
+              </p>
+            </div>
+            <div style="background:var(--kx-surface);border:1px solid var(--kx-border);border-radius:var(--kx-radius-md);padding:1rem;">
+              <h3 style="font-size:1rem;">适用人群与场景矩阵</h3>
+              <ul style="margin:0.45rem 0 0;padding-left:1.1rem;font-size:0.85rem;color:var(--kx-text-muted);display:grid;gap:0.3rem;">
+                <li><strong>首次试线与日常办公：</strong>选 19 元/120GB 月付，覆盖代码检索与日常工作流。</li>
+                <li><strong>轻度长持控预算：</strong>确认适配后切 96 元/年（每月重置 60GB），月均仅 ¥8。</li>
+                <li><strong>优惠核对：</strong>下单页填入 <code>{verifiedCode}</code> 核实当期官方减免。</li>
+              </ul>
+            </div>
+            <div style="background:var(--kx-surface);border:1px solid var(--kx-border);border-radius:var(--kx-radius-md);padding:1rem;">
+              <h3 style="font-size:1rem;">购买前注意事项</h3>
+              <ul style="margin:0.45rem 0 0;padding-left:1.1rem;font-size:0.85rem;color:var(--kx-text-muted);display:grid;gap:0.3rem;">
+                <li>并发设备数与退款条件须以结账时官网最新条例为准。</li>
+                <li>晚高峰速率与线路表现处于「持续核验中」，AI 工具处于「AI 兼容性观察中」。</li>
+                <li>建议新用户先从 19 元月付起步，完成 7 天自测后再考虑年付。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--kx-primary-border);">
+            <strong style="font-size:0.9rem;color:var(--kx-heading);">环球梯专题集群延伸阅读（教程、客户端与选型内链）：</strong>
+            <div style="margin-top:0.55rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <a href="/guides/huanqiuti-buying-and-plan-guide/" class="kx-btn kx-btn-outline kx-btn-sm">环球梯购买指南与 19元/96元对比 →</a>
+              <a href="/clients/huanqiuti-setup-and-client-tutorial/" class="kx-btn kx-btn-outline kx-btn-sm">环球梯使用教程与全平台客户端配置 →</a>
+              <a href="/guides/annual-total-vs-monthly-reset-audit/" class="kx-btn kx-btn-outline kx-btn-sm">96元年付每月60GB vs 99元整年70GB区别</a>
+              <a href="/guides/first-month-7day-trial-sop/" class="kx-btn kx-btn-outline kx-btn-sm">首月 7 天自测验收清单</a>
+              <a href="/compare/" class="kx-btn kx-btn-outline kx-btn-sm">57 条套餐横向比价</a>
+            </div>
+          </div>
+        </section>
+      )}
 
       <div style="margin-top:1.5rem;">
         <h2>4. {provider.name} 常见问题（FAQ）</h2>

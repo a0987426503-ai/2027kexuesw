@@ -138,6 +138,7 @@ dns:
     sources: [
       { label: '官方客户端 SHA256 安全校验指南', url: '/clients/2027-client-status-and-sha256/', note: '核对本地安全安装原则' },
       { label: '本站 20 家安全中转与核验页面', url: '/deals/', note: '通过 /go/ 统一隔离访问官网入口' },
+      { label: '旗舰推荐：环球梯安全直达入口与档案', url: '/providers/huanqiuti/', note: '示范通过 /go/huanqiuti/ 与核验码 HQ66 规避钓鱼仿冒站' },
     ],
     relatedSlugs: ['2027-client-status-and-sha256', 'dns-webrtc-ipv6-leak-checklist', 'subscription-403-and-all-timeout'],
   },

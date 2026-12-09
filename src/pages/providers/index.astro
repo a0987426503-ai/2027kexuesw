@@ -2,11 +2,13 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import {
   getPlansForProvider,
+  isFlagshipBrand,
   providers,
   resolveVerifiedPromoCode,
+  sortProvidersWithFlagshipFirst,
   syncManifest,
 } from '@/lib/data-store';
-import { buildNeutralProviderSummary } from '@/lib/provider-copy';
+import { buildNeutralProviderSummary, formatVerificationLabel } from '@/lib/provider-copy';
 import {
   buildBreadcrumbSchema,
   buildItemListSchema,
@@ -17,7 +19,7 @@ import type { PageSeoMeta } from '@/types/seo';
 const seo: PageSeoMeta = {
   title: '20 家主流科学上网品牌数据库：协议、线路架构与最新优惠码核对',
   description:
-    '汇总 20 家正式收录品牌的真实公开参数，支持中文品牌名与英文 ID 即时检索，区分专线与动态定价并严格隔离 3 家候选品牌，未实测项统一标注待验证。',
+    '汇总 20 家正式收录品牌的真实公开参数，支持中文品牌名与英文 ID 即时检索，区分专线与动态定价并严格隔离 3 家候选品牌，动态体验指标持续核验中，测试数据持续完善。',
   canonicalPath: '/providers/',
   keywordTier: 'core_p0',
   primaryKeyword: '20家主流机场参数核对',
@@ -36,6 +38,8 @@ const breadcrumbs = [
   { name: '20家正式品牌库', path: '/providers/' },
 ];
 
+const orderedProviders = sortProvidersWithFlagshipFirst(providers);
+
 const schemas = [
   buildWebPageSchema({
     title: seo.title,
@@ -46,13 +50,13 @@ const schemas = [
   }),
   buildBreadcrumbSchema(breadcrumbs),
   buildItemListSchema({
-    name: '2027科学上网 20 家正式收录品牌清单',
-    items: providers.map((p) => ({ name: p.name, path: `/providers/${p.id}/` })),
+    name: '2027科学上网 20 家正式收录品牌清单（旗舰首位：环球梯）',
+    items: orderedProviders.map((p) => ({ name: p.name, path: `/providers/${p.id}/` })),
   }),
 ];
 
-const lineOptions = Array.from(new Set(providers.map((p) => p.lineTypeRaw)));
-const protocolOptions = Array.from(new Set(providers.flatMap((p) => p.protocols)));
+const lineOptions = Array.from(new Set(orderedProviders.map((p) => p.lineTypeRaw)));
+const protocolOptions = Array.from(new Set(orderedProviders.flatMap((p) => p.protocols)));
 ---
 
 <BaseLayout seo={seo} schemas={schemas} breadcrumbs={breadcrumbs} activeNav="/providers/">
@@ -114,16 +118,17 @@ const protocolOptions = Array.from(new Set(providers.flatMap((p) => p.protocols)
   <section class="kx-section">
     <div class="kx-container">
       <div class="kx-grid-2" id="providerGrid">
-        {providers.map((provider) => {
+        {orderedProviders.map((provider) => {
           const brandPlans = getPlansForProvider(provider.id);
           const verifiedCode = resolveVerifiedPromoCode(provider.id);
           const hasOneTime = brandPlans.some((p) => p.period === 'one_time');
           const hasAnnualTotal = brandPlans.some((p) => p.dataPeriod === 'annual_total');
           const summaryText = buildNeutralProviderSummary(provider);
+          const flagship = isFlagshipBrand(provider.id);
 
           return (
             <article
-              class="kx-card provider-card"
+              class={`${flagship ? 'kx-flagship-card kx-provider-flagship-span' : 'kx-card'} provider-card`}
               data-name={provider.name.toLowerCase()}
               data-id={provider.id.toLowerCase()}
               data-line={provider.lineTypeRaw}
@@ -132,16 +137,21 @@ const protocolOptions = Array.from(new Set(providers.flatMap((p) => p.protocols)
               data-has-onetime={hasOneTime ? 'true' : 'false'}
               data-has-annual-total={hasAnnualTotal ? 'true' : 'false'}
             >
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
                 <div>
-                  <h2 style="font-size:1.25rem;">
-                    <a href={`/providers/${provider.id}/`}>{provider.name}</a>
-                  </h2>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+                    <h2 style="font-size:1.25rem;">
+                      <a href={`/providers/${provider.id}/`}>{provider.name}</a>
+                    </h2>
+                    {flagship && (
+                      <span class="kx-badge kx-badge-flagship">★ 旗舰推荐 · 默认首位</span>
+                    )}
+                  </div>
                   <div class="kx-mono" style="font-size:0.78rem;color:var(--kx-text-muted);margin-top:0.15rem;">
                     ID: {provider.id} · 收录年份：{provider.launchedYear}
                   </div>
                 </div>
-                <span class="kx-badge kx-badge-pending">实测：{provider.verification.speedTest}</span>
+                <span class="kx-badge kx-badge-observe">状态：{formatVerificationLabel(provider.verification.speedTest)}</span>
               </div>
 
               <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.75rem;">

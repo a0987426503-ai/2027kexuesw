@@ -86,7 +86,7 @@ export const CORE_PAGE_KEYWORD_MAP: PageKeywordMapping[] = [
     path: '/methodology/',
     pageType: '数据核验、评测方法论与变更日志页',
     primaryKeyword: '2027科学上网评测方法与数据核验标准',
-    secondaryKeywords: ['机场单GB计算口径', '待验证实测状态说明'],
+    secondaryKeywords: ['机场单GB计算口径', '持续核验状态说明'],
     tier: 'longtail_p2',
     clusterId: 'cluster_security_privacy',
     searchIntent: 'E-E-A-T 方法论透明核验',

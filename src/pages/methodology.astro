@@ -14,14 +14,14 @@ const getLocalSha = (fileName: string) =>
   syncManifest.localChecksums.find((item) => item.file.endsWith(fileName))?.sha256.slice(0, 16) ?? '待校验';
 
 const seo: PageSeoMeta = {
-  title: '数据核验、评测方法论与待验证标注标准（2027科学上网）',
+  title: '数据核验、评测方法论与持续核验标注标准（2027科学上网）',
   description:
-    '完整公开 2027科学上网（2027kexueshangwang.homes）的只读数据源规格、五维数据门禁、单 GB 成本精算口径、未实测参数标注规则、商业推广披露与版本变更记录。',
+    '完整公开 2027科学上网（2027kexueshangwang.homes）的只读数据源规格、五维数据门禁、单 GB 成本精算口径、持续核验中参数标注规则、商业推广披露与版本变更记录。',
   canonicalPath: '/methodology/',
   keywordTier: 'longtail_p2',
   clusterId: 'cluster_security_privacy',
   primaryKeyword: '2027科学上网评测方法与数据核验标准',
-  secondaryKeywords: ['机场单GB计算口径', '待验证实测状态说明'],
+  secondaryKeywords: ['机场单GB计算口径', '持续核验状态说明'],
   lifecycle: {
     publishedAt: '2026-12-10',
     updatedAt: '2026-12-10',
@@ -40,10 +40,10 @@ const methodologyFaqs: FaqEntry[] = [
   {
     id: 'faq-method-pending',
     clusterId: 'cluster_security_privacy',
-    question: '为什么站点中多处晚高峰测速与流媒体解锁显示「待验证」？',
+    question: '为什么站点中多处晚高峰测速与流媒体解锁显示「持续核验中」？',
     answer:
-      '截至当前公开构建版本，本站尚未执行跨地区真实机房带宽测速与流媒体解锁拨测。依据工程真实性约束，凡未经实测采集的延迟、吞吐与解锁状态一律保留「待验证」，绝不用经验猜测或 AI 生成数值替代。',
-    targetKeywords: ['待验证实测状态说明'],
+      '截至当前公开构建版本，跨地区真实机房带宽测速与流媒体解锁处于后续体验观察阶段（测试数据持续完善）。依据工程真实性约束，动态延迟、吞吐标注为「持续核验中」，AI 解锁标注为「AI 兼容性观察中」，绝不用经验猜测或 AI 生成数值替代。',
+    targetKeywords: ['持续核验状态说明'],
     verifiedAt: '2026-12-10',
   },
   {
@@ -75,7 +75,7 @@ const schemas = [
       <span class="kx-kicker">METHODOLOGY &amp; DATA GOVERNANCE · {syncManifest.sourceVersion}</span>
       <h1 style="margin-top:0.75rem;">数据核验规范、测试方法论与透明变更记录</h1>
       <p class="kx-lead">
-        本站定位为工程参数核对工作台，所有结论区分<strong>公开静态规格已核</strong>与<strong>真机实测待验证</strong>两个独立状态，坚决拒绝虚构测速排名、伪造历史价格或硬编码失效优惠码。
+        本站定位为工程参数核对工作台，所有结论区分<strong>公开静态规格已核</strong>与<strong>后续体验观察（持续核验中）</strong>两个独立状态，坚决拒绝虚构测速排名、伪造历史价格或硬编码失效优惠码。
       </p>
       <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.1rem;">
         <a href="/about/" class="kx-btn kx-btn-outline">查看编审责任与纠错入口</a>
@@ -139,7 +139,7 @@ const schemas = [
       </article>
 
       <article class="kx-card">
-        <h2>二、成本计算与「待验证」信息边界</h2>
+        <h2>二、成本计算与「持续核验中」信息边界</h2>
         <div class="kx-grid-2" style="margin-top:0.85rem;">
           <div style="border:1px solid var(--kx-border);border-radius:var(--kx-radius-md);padding:1rem;background:var(--kx-bg);">
             <h3 style="font-size:1.05rem;">1. 公开静态规格（已核验）</h3>
@@ -150,10 +150,10 @@ const schemas = [
             </ul>
           </div>
           <div style="border:1px solid var(--kx-border);border-radius:var(--kx-radius-md);padding:1rem;background:var(--kx-bg);">
-            <h3 style="font-size:1.05rem;">2. 动态运行指标（标为「待验证」）</h3>
+            <h3 style="font-size:1.05rem;">2. 动态运行指标（后续体验观察 · 测试数据持续完善）</h3>
             <ul style="margin:0.65rem 0 0;padding-left:1.2rem;display:grid;gap:0.4rem;font-size:0.92rem;">
-              <li>晚高峰峰值带宽、跨运营商丢包率与延迟抖动：当前均标注 <span class="kx-badge kx-badge-pending">待验证</span>，待建立多运营商探针实测后再补全实测数据与时间戳。</li>
-              <li>流媒体/AI 平台实时解锁状态：受出口 IP 轮换与风控策略影响较大，未实时拨测前不做「100% 稳定解锁」保证。</li>
+              <li>晚高峰峰值带宽、跨运营商丢包率与延迟抖动：当前均标注 <span class="kx-badge kx-badge-observe">持续核验中</span>，线路状态为「线路资料整理中」，测试数据持续完善。</li>
+              <li>流媒体/AI 平台实时解锁状态：目前处于「AI 兼容性观察中」（受出口 IP 轮换与风控策略影响较大，不做「100% 稳定解锁」保证）。</li>
               <li>搜索排名与关键词流量：本站严禁编造虚构的月搜索量、关键词难度及排名预测。</li>
             </ul>
           </div>

@@ -1,12 +1,18 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ALL_ARTICLES, getArticlesByHub } from '@/lib/articles';
 import {
+  FLAGSHIP_BRAND_ID,
   computePlanCostPerGb,
+  getProviderById,
+  isFlagshipBrand,
   plans,
   providers,
   resolveVerifiedPromoCode,
+  sortProvidersWithFlagshipFirst,
   syncManifest,
 } from '@/lib/data-store';
+import { buildNeutralProviderSummary, formatVerificationLabel } from '@/lib/provider-copy';
 import { CORE_FAQ_REGISTRY } from '@/lib/faq';
 import {
   buildDatasetSchema,
@@ -19,7 +25,7 @@ import type { PageSeoMeta } from '@/types/seo';
 const seo: PageSeoMeta = {
   title: '2027科学上网｜20家品牌参数核验、57条套餐单GB精算与选型工作台',
   description:
-    '2027科学上网专注真实成本核算与代理选型决策：提供 20 家正式品牌参数库、57 条套餐横向对比、单 GB 成本计算器与官方优惠码核验，未实测速率与解锁诚实标注待验证。',
+    '2027科学上网专注真实成本核算与代理选型决策：提供 20 家正式品牌参数库、57 条套餐横向对比、单 GB 成本计算器与官方优惠码核验，动态测速持续核验中、AI 兼容性观察中、测试数据持续完善。',
   canonicalPath: '/',
   keywordTier: 'core_p0',
   primaryKeyword: '2027科学上网推荐',
@@ -45,11 +51,19 @@ const schemas = [
   buildFaqSchema(CORE_FAQ_REGISTRY),
 ];
 
-// 首屏代表样本（均源自真实数据）
+const orderedProviders = sortProvidersWithFlagshipFirst(providers);
+const flagshipProvider = getProviderById(FLAGSHIP_BRAND_ID) ?? orderedProviders[0];
+const flagshipPlans = plans.filter((p) => p.brandId === flagshipProvider.id);
+const flagshipCode = resolveVerifiedPromoCode(flagshipProvider.id);
+const flagshipSummary = buildNeutralProviderSummary(flagshipProvider);
+
+// 首屏代表样本（均源自真实数据，环球梯固定首位）
 const featuredIds = ['huanqiuti', 'dalaoyun', 'yunjixiexian', 'jilian', 'lingdongyun', 'tiziyun', 'feiv', 'shanyue'];
-const featuredProviders = featuredIds
-  .map((id) => providers.find((p) => p.id === id))
-  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+const featuredProviders = sortProvidersWithFlagshipFirst(
+  featuredIds
+    .map((id) => providers.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+);
 
 const promoCount = providers.filter((p) => Boolean(resolveVerifiedPromoCode(p.id))).length;
 const noPromoCount = providers.length - promoCount;
@@ -65,7 +79,7 @@ const oneTimeCount = plans.filter((p) => p.period === 'one_time').length;
         <span class="kx-kicker">DECISION-FIRST PROXY &amp; COST FIELD GUIDE</span>
         <h1 style="margin-top:0.85rem;">算清科学上网真实成本，核对 20 家品牌公开参数与计费边界</h1>
         <p class="kx-lead">
-          不制作主观“9.8 分”榜单，也不伪造千兆测速图。本站对 20 家正式品牌与 57 条套餐完成周期核验，将未实地测速指标坦诚标为「待验证」，并用单 GB 算价器帮你避开计费盲区。
+          不制作主观“9.8 分”榜单，也不伪造千兆测速图。本站对 20 家正式品牌与 57 条套餐完成周期核验，将动态体验纳入后续体验观察并标为「持续核验中」（测试数据持续完善），并用单 GB 算价器帮你避开计费盲区。
         </p>
 
         <div class="kx-eeat-strip">
@@ -73,9 +87,9 @@ const oneTimeCount = plans.filter((p) => p.period === 'one_time').length;
             <span class="kx-eeat-label">公开账目核验</span>
             <span class="kx-eeat-val">{providers.length} 品牌 / {plans.length} 套餐</span>
           </div>
-          <div class="kx-eeat-item kx-eeat-item--pending">
-            <span class="kx-eeat-label">实地晚高峰测速状态</span>
-            <span class="kx-eeat-val">全量标注「待验证」</span>
+          <div class="kx-eeat-item kx-eeat-item--observe">
+            <span class="kx-eeat-label">动态测速与 AI 体验</span>
+            <span class="kx-eeat-val">持续核验中 · 测试数据持续完善</span>
           </div>
           <div class="kx-eeat-item">
             <span class="kx-eeat-label">最新优惠码透明披露</span>
@@ -126,6 +140,64 @@ const oneTimeCount = plans.filter((p) => p.period === 'one_time').length;
           <a href="/compare/" class="kx-btn kx-btn-outline kx-btn-sm">进入多品牌对比</a>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <!-- 1.5 环球梯全站第一旗舰品牌推荐展示模块 -->
+  <section class="kx-section" style="padding-bottom:0.5rem;">
+    <div class="kx-container">
+      <article class="kx-flagship-card" aria-label="环球梯旗舰品牌推荐">
+        <div class="kx-flagship-grid">
+          <div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+              <span class="kx-badge kx-badge-flagship">★ 旗舰推荐 · 全站首位重点品牌</span>
+              <span class="kx-badge kx-badge-cobalt">{flagshipProvider.lineTypeRaw} · {flagshipProvider.protocols.join(' / ')}</span>
+              <span class="kx-badge kx-badge-observe">动态体验：{formatVerificationLabel(flagshipProvider.verification.speedTest)}</span>
+            </div>
+            <h2 style="margin-top:0.75rem;font-size:1.55rem;">
+              <a href={`/providers/${flagshipProvider.id}/`}>{flagshipProvider.name}（{flagshipProvider.id}）</a>
+            </h2>
+            <p style="margin-top:0.5rem;font-size:0.92rem;color:var(--kx-text);line-height:1.68;">
+              {flagshipSummary}
+            </p>
+            <div style="margin-top:0.75rem;display:flex;flex-wrap:wrap;gap:0.45rem;font-size:0.8rem;color:var(--kx-text-muted);">
+              <span>适用场景：月付 19 元试线体验 · 日常办公开发 · 长持 96 元年付预算控制</span>
+            </div>
+            <p style="margin-top:0.45rem;font-size:0.75rem;color:var(--kx-text-subtle);">
+              展示声明：「旗舰推荐」为本站重点运营展示定位，非第三方权威测评排名；实时测速与 AI 兼容性均保留持续观察状态。
+            </p>
+          </div>
+
+          <div style="background:var(--kx-surface);border:1px solid var(--kx-primary-border);border-radius:var(--kx-radius-md);padding:1rem;">
+            <div style="font-size:0.8rem;font-weight:700;color:var(--kx-heading);margin-bottom:0.55rem;">
+              官方公开套餐与最新核验优惠码
+            </div>
+            <div style="display:grid;gap:0.45rem;">
+              {flagshipPlans.map((pl) => {
+                const m = computePlanCostPerGb(pl);
+                return (
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;padding:0.45rem 0.6rem;border-radius:var(--kx-radius-xs);background:var(--kx-surface-tint);border:1px solid var(--kx-border);font-size:0.82rem;">
+                    <span><strong>{pl.name}</strong>（{pl.dataGb}GB）</span>
+                    <span class="kx-mono" style="font-weight:700;color:var(--kx-primary);">¥{pl.price} · ¥{m.perGbCny}/GB</span>
+                  </div>
+                );
+              })}
+            </div>
+            <div style="margin-top:0.85rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;">
+              {flagshipCode && (
+                <button type="button" class="kx-promo-btn" data-code={flagshipCode}>
+                  <span>优惠码：{flagshipCode}</span>
+                  <span data-copy-label aria-hidden="true">复制</span>
+                </button>
+              )}
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                <a href={`/providers/${flagshipProvider.id}/`} class="kx-btn kx-btn-outline kx-btn-sm">旗舰详情页</a>
+                <a href={`/go/${flagshipProvider.id}/`} rel="nofollow sponsored" class="kx-btn kx-btn-primary kx-btn-sm">官方安全直达 →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -216,7 +288,12 @@ const oneTimeCount = plans.filter((p) => p.period === 'one_time').length;
               return (
                 <tr>
                   <td>
-                    <a href={`/providers/${item.id}/`} style="font-weight:700;">{item.name}</a>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;">
+                      <a href={`/providers/${item.id}/`} style="font-weight:700;">{item.name}</a>
+                      {isFlagshipBrand(item.id) && (
+                        <span class="kx-badge kx-badge-flagship">旗舰推荐</span>
+                      )}
+                    </div>
                     <div class="kx-mono" style="font-size:0.75rem;color:var(--kx-text-muted);">{item.id}</div>
                   </td>
                   <td class="kx-mono" style="font-size:0.8rem;">{item.lineTypeRaw} · {item.protocols.join('/')}</td>
@@ -239,7 +316,7 @@ const oneTimeCount = plans.filter((p) => p.period === 'one_time').length;
                       <span style="font-size:0.8rem;color:var(--kx-text-muted);">无静态套餐（以官网为准）</span>
                     )}
                   </td>
-                  <td><span class="kx-badge kx-badge-pending">{item.verification.speedTest}</span></td>
+                  <td><span class="kx-badge kx-badge-observe">{formatVerificationLabel(item.verification.speedTest)}</span></td>
                   <td>
                     {code ? (
                       <button type="button" class="kx-promo-btn" data-code={code}>
@@ -310,17 +387,17 @@ const oneTimeCount = plans.filter((p) => p.period === 'one_time').length;
           <img src="/assets/hero-blueprint-diagram.svg" alt="2027科学上网四阶段选型与核验工程流程图" width="560" height="320" style="width:100%;height:auto;border-radius:6px;" />
         </div>
         <div>
-          <span class="kx-badge kx-badge-verify">TOPIC CLUSTER HUBS · 20 篇原创指南</span>
+          <span class="kx-badge kx-badge-verify">TOPIC CLUSTER HUBS · {ALL_ARTICLES.length} 篇原创指南</span>
           <h3 style="margin-top:0.5rem;">五大内容集群与实用枢纽</h3>
           <ul class="kx-cluster-links" style="margin-top:0.65rem;">
-            <li><a href="/guides/">选型与成本精算专题 (8篇)</a> — 月付/年付盲区、买断包与双线容灾</li>
-            <li><a href="/protocols/">网络协议与专线边界 (3篇)</a> — VLESS/Hy2/Trojan 续航与 AI 出口风控</li>
-            <li><a href="/clients/">客户端选型与校验手册 (4篇)</a> — Clash Verge Rev/FlClash/小火箭与 SHA256</li>
-            <li><a href="/security/">网络安全与防钓鱼专栏 (2篇)</a> — DNS/WebRTC 泄漏与订阅 Token 安全</li>
-            <li><a href="/troubleshooting/">故障排查与应急自救 (3篇)</a> — 403/Timeout 校时、TUN MTU 与晚高峰</li>
+            <li><a href="/guides/">选型与成本精算专题 ({getArticlesByHub('guides').length}篇)</a> — 月付/年付盲区、买断包与环球梯选购指南</li>
+            <li><a href="/protocols/">网络协议与专线边界 ({getArticlesByHub('protocols').length}篇)</a> — VLESS/Hy2/Trojan 续航与 AI 出口风控</li>
+            <li><a href="/clients/">客户端选型与校验手册 ({getArticlesByHub('clients').length}篇)</a> — Clash Verge Rev/FlClash/小火箭配置与 SHA256</li>
+            <li><a href="/security/">网络安全与防钓鱼专栏 ({getArticlesByHub('security').length}篇)</a> — DNS/WebRTC 泄漏与订阅 Token 安全</li>
+            <li><a href="/troubleshooting/">故障排查与应急自救 ({getArticlesByHub('troubleshooting').length}篇)</a> — 403/Timeout 校时、TUN MTU 与晚高峰</li>
           </ul>
           <div style="margin-top:0.85rem;">
-            <a href="/articles/" class="kx-btn kx-btn-navy kx-btn-sm">浏览全部 20 篇原创手册 →</a>
+            <a href="/articles/" class="kx-btn kx-btn-navy kx-btn-sm">浏览全部 {ALL_ARTICLES.length} 篇原创手册 →</a>
           </div>
         </div>
       </div>
@@ -365,18 +442,18 @@ const oneTimeCount = plans.filter((p) => p.period === 'one_time').length;
       let links = '';
       if (cycle === 'month') {
         if (gb <= 60) {
-          title = '轻量月付试线建议（¥9.9–¥15 / 月）';
-          links = '<a href="/providers/jilian/">极连云 (¥9.9/60GB)</a> · <a href="/providers/kexin/">可信云 (¥15/60GB)</a> · <a href="/providers/sujie/">速界 (¥15/50GB)</a>';
+          title = '轻量月付试线与高性价比年付推荐';
+          links = '<a href="/providers/huanqiuti/">环球梯年付 (¥96/年·月60G·旗舰推荐)</a> · <a href="/providers/jilian/">极连云 (¥9.9/60GB)</a> · <a href="/providers/kexin/">可信云 (¥15/60GB)</a>';
         } else if (gb <= 150) {
-          title = '主流月付主力档（¥18–¥25 / 月）';
-          links = '<a href="/providers/huanqiuti/">环球梯 (¥19/120GB)</a> · <a href="/providers/dalaoyun/">大佬云 (¥19.99/100GB)</a> · <a href="/providers/yunjixiexian/">云界线 (¥22/150GB)</a>';
+          title = '主流月付主力档（旗舰首选 ¥19 起）';
+          links = '<a href="/providers/huanqiuti/">环球梯 (¥19/120GB·旗舰推荐)</a> · <a href="/providers/dalaoyun/">大佬云 (¥19.99/100GB)</a> · <a href="/providers/yunjixiexian/">云界线 (¥22/150GB)</a>';
         } else {
-          title = '高流量月付档（¥34–¥70 / 月）';
-          links = '<a href="/providers/muguangjiasu/">暮光加速 (¥40/300GB)</a> · <a href="/providers/yinxingren/">隐形人 (¥48/360GB)</a> · <a href="/providers/feiv/">飞V (¥50/380GB)</a>';
+          title = '高流量月付档（¥34–¥70 / 月，含主力参照）';
+          links = '<a href="/providers/huanqiuti/">环球梯 (¥19/120GB·旗舰主力参照)</a> · <a href="/providers/muguangjiasu/">暮光加速 (¥40/300GB)</a> · <a href="/providers/yinxingren/">隐形人 (¥48/360GB)</a>';
         }
       } else if (cycle === 'year') {
         title = '百元内年付（注意区分月重置 vs 整年总量）';
-        links = '<a href="/providers/tiziyun/">梯子云 (¥89/年·月60G)</a> · <a href="/providers/huanqiuti/">环球梯 (¥96/年·月60G)</a> · <a href="/calculator/">防误购整年总量校验</a>';
+        links = '<a href="/providers/huanqiuti/">环球梯 (¥96/年·月60G·旗舰推荐)</a> · <a href="/providers/tiziyun/">梯子云 (¥89/年·月60G)</a> · <a href="/calculator/">防误购整年总量校验</a>';
       } else {
         title = '一次性不限时备用流量包（¥169–¥239）';
         links = '<a href="/providers/tiziyun/">梯子云 (¥169/120GB)</a> · <a href="/providers/feiv/">飞V (¥189/130GB)</a> · <a href="/providers/lingdongyun/">灵动云 (¥199/150GB)</a>';

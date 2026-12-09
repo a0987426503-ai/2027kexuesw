@@ -132,8 +132,8 @@ function main() {
 
   // 7. 关键词蚕食检查与文章数量检查（读取 dist/seo-audit.json）
   const auditJson = JSON.parse(fs.readFileSync(path.join(DIST_DIR, 'seo-audit.json'), 'utf8'));
-  if (auditJson.seoInfrastructure?.originalArticlesCount !== 20) {
-    errors.push(`[Content] Expected 20 original articles, got ${auditJson.seoInfrastructure?.originalArticlesCount}`);
+  if (auditJson.seoInfrastructure?.originalArticlesCount !== 22) {
+    errors.push(`[Content] Expected 22 original articles, got ${auditJson.seoInfrastructure?.originalArticlesCount}`);
   }
   if (!auditJson.seoInfrastructure?.cannibalizationCheck?.valid) {
     errors.push(`[Cannibalization] Cannibalization check failed: ${JSON.stringify(auditJson.seoInfrastructure?.cannibalizationCheck)}`);

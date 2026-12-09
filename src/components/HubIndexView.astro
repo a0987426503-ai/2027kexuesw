@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getArticlesByHub, getHubMeta } from '@/lib/articles';
+import { ALL_ARTICLES, getArticlesByHub, getHubMeta } from '@/lib/articles';
 import { syncManifest } from '@/lib/data-store';
 import {
   buildBreadcrumbSchema,
@@ -63,7 +63,7 @@ const schemas = [
       <h1 style="margin-top:0.75rem;">{meta.label}（共 {articles.length} 篇）</h1>
       <p class="kx-lead">{meta.description}</p>
       <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
-        <a href="/articles/" class="kx-btn kx-btn-outline kx-btn-sm">查看全部 20 篇专栏总目录</a>
+        <a href="/articles/" class="kx-btn kx-btn-outline kx-btn-sm">查看全部 {ALL_ARTICLES.length} 篇专栏总目录</a>
         <a href="/calculator/" class="kx-btn kx-btn-primary kx-btn-sm">单 GB 成本计算器</a>
       </div>
     </div>

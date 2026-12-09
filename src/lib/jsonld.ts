@@ -1,4 +1,5 @@
 import { SITE_CONFIG, resolveCanonicalUrl } from '@/lib/seo-config';
+import { formatVerificationLabel } from '@/lib/provider-copy';
 import type { PlanRecord, ProviderRecord } from '@/types/data';
 import type { BreadcrumbItem, ContentLifecycleMeta, FaqEntry } from '@/types/seo';
 
@@ -133,7 +134,7 @@ export function buildProviderProductSchema(params: {
     additionalProperty: [
       { '@type': 'PropertyValue', name: '标称线路架构', value: provider.lineTypeRaw },
       { '@type': 'PropertyValue', name: '支持协议', value: provider.protocols.join(', ') },
-      { '@type': 'PropertyValue', name: '实测状态', value: provider.verification.speedTest },
+      { '@type': 'PropertyValue', name: '实测状态', value: formatVerificationLabel(provider.verification.speedTest) },
     ],
   };
 

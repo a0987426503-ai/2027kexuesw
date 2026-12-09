@@ -3,11 +3,15 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import {
   computePlanCostPerGb,
   getProviderById,
+  isFlagshipBrand,
   plans,
   providers,
   resolveVerifiedPromoCode,
+  sortPlansWithFlagshipFirst,
+  sortProvidersWithFlagshipFirst,
   syncManifest,
 } from '@/lib/data-store';
+import { formatVerificationLabel } from '@/lib/provider-copy';
 import {
   buildBreadcrumbSchema,
   buildDatasetSchema,
@@ -53,32 +57,36 @@ const schemas = [
   }),
 ];
 
-const enrichedPlans = plans.map((pl) => {
-  const brand = getProviderById(pl.brandId);
-  const math = computePlanCostPerGb(pl);
-  const code = resolveVerifiedPromoCode(pl.brandId);
-  return {
-    ...pl,
-    brandName: brand?.name || pl.brandId,
-    lineTypeRaw: brand?.lineTypeRaw || '',
-    protocols: brand?.protocols || [],
-    perGbCny: math.perGbCny,
-    effectiveMonthlyPriceCny: math.effectiveMonthlyPriceCny,
-    quotaLabel: math.quotaLabel,
-    promoCode: code,
-    isRangeQuota: pl.name.includes('~'),
-  };
-});
+const enrichedPlans = sortPlansWithFlagshipFirst(
+  plans.map((pl) => {
+    const brand = getProviderById(pl.brandId);
+    const math = computePlanCostPerGb(pl);
+    const code = resolveVerifiedPromoCode(pl.brandId);
+    return {
+      ...pl,
+      brandName: brand?.name || pl.brandId,
+      isFlagship: isFlagshipBrand(pl.brandId),
+      lineTypeRaw: brand?.lineTypeRaw || '',
+      protocols: brand?.protocols || [],
+      perGbCny: math.perGbCny,
+      effectiveMonthlyPriceCny: math.effectiveMonthlyPriceCny,
+      quotaLabel: math.quotaLabel,
+      promoCode: code,
+      isRangeQuota: pl.name.includes('~'),
+    };
+  })
+);
 
-const sideBySideData = providers.map((p) => ({
+const sideBySideData = sortProvidersWithFlagshipFirst(providers).map((p) => ({
   id: p.id,
   name: p.name,
+  isFlagship: isFlagshipBrand(p.id),
   line: p.lineTypeRaw,
   protocols: p.protocols.join('/'),
   minPrice: p.id === 'shanyue' ? '官网实时动态定价' : `¥${p.minMonthlyPrice}/月起`,
   plansSummary: p.plansSummary,
   code: resolveVerifiedPromoCode(p.id),
-  speedTest: p.verification.speedTest,
+  speedTest: formatVerificationLabel(p.verification.speedTest),
 }));
 ---
 
@@ -132,7 +140,7 @@ const sideBySideData = providers.map((p) => ({
         <div style="display:flex;gap:0.5rem;align-items:center;">
           <label for="compareSort" style="font-size:0.8rem;font-weight:600;">排序：</label>
           <select id="compareSort" class="kx-select" style="width:auto;min-height:34px;">
-            <option value="default">默认顺序</option>
+            <option value="default">默认排序（旗舰品牌优先）</option>
             <option value="price_asc">总价从低到高</option>
             <option value="pergb_asc">单GB成本从低到高</option>
             <option value="gb_desc">标称流量从高到低</option>
@@ -169,7 +177,10 @@ const sideBySideData = providers.map((p) => ({
                 data-pergb={pl.perGbCny}
               >
                 <td>
-                  <a href={`/providers/${pl.brandId}/`} style="font-weight:700;">{pl.brandName}</a>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;">
+                    <a href={`/providers/${pl.brandId}/`} style="font-weight:700;">{pl.brandName}</a>
+                    {pl.isFlagship && <span class="kx-badge kx-badge-flagship">旗舰推荐</span>}
+                  </div>
                   <div class="kx-mono" style="font-size:0.72rem;color:var(--kx-text-muted);">{pl.lineTypeRaw}</div>
                 </td>
                 <td><strong>{pl.name}</strong></td>
@@ -327,12 +338,12 @@ const sideBySideData = providers.map((p) => ({
           const provHref = '/providers/' + b.id + '/';
           const goHref = '/go/' + b.id + '/';
           return '<tr>' +
-            '<td><strong>' + b.name + '</strong><div class="kx-mono" style="font-size:0.72rem;color:var(--kx-text-muted);">' + b.id + '</div></td>' +
+            '<td><strong>' + b.name + '</strong>' + (b.isFlagship ? ' <span class="kx-badge kx-badge-flagship">旗舰推荐</span>' : '') + '<div class="kx-mono" style="font-size:0.72rem;color:var(--kx-text-muted);">' + b.id + '</div></td>' +
             '<td class="kx-mono" style="font-size:0.8rem;">' + b.line + ' · ' + b.protocols + '</td>' +
             '<td class="kx-mono">' + b.minPrice + '</td>' +
             '<td style="font-size:0.8125rem;max-width:260px;">' + b.plansSummary + '</td>' +
             '<td>' + codeHtml + '</td>' +
-            '<td><span class="kx-badge kx-badge-pending">' + b.speedTest + '</span></td>' +
+            '<td><span class="kx-badge kx-badge-observe">' + b.speedTest + '</span></td>' +
             '<td><a href="' + provHref + '" class="kx-btn kx-btn-outline kx-btn-sm">详情</a> <a href="' + goHref + '" rel="nofollow sponsored" class="kx-btn kx-btn-navy kx-btn-sm">直达</a></td>' +
             '</tr>';
         }).join('');

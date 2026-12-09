@@ -34,6 +34,34 @@ export const TOPIC_CLUSTER_HUBS: TopicClusterHub[] = [
 export const PLANNED_INTERNAL_LINKS: InternalLinkEdge[] = [
   {
     fromPath: '/',
+    toPath: '/providers/huanqiuti/',
+    anchorText: '旗舰推荐品牌：环球梯完整档案与优惠码核验',
+    clusterId: 'cluster_provider_specs',
+    relation: 'hub_to_spoke',
+  },
+  {
+    fromPath: '/providers/',
+    toPath: '/providers/huanqiuti/',
+    anchorText: '首位旗舰推荐品牌：环球梯（huanqiuti）',
+    clusterId: 'cluster_provider_specs',
+    relation: 'hub_to_spoke',
+  },
+  {
+    fromPath: '/providers/huanqiuti/',
+    toPath: '/guides/huanqiuti-buying-and-plan-guide/',
+    anchorText: '环球梯购买指南与 19元月付/96元年付对比',
+    clusterId: 'cluster_cost_decision',
+    relation: 'cross_cluster',
+  },
+  {
+    fromPath: '/providers/huanqiuti/',
+    toPath: '/clients/huanqiuti-setup-and-client-tutorial/',
+    anchorText: '环球梯使用教程与全平台客户端配置指南',
+    clusterId: 'cluster_client_troubleshoot',
+    relation: 'cross_cluster',
+  },
+  {
+    fromPath: '/',
     toPath: '/providers/',
     anchorText: '进入 20 家正式品牌数据库',
     clusterId: 'cluster_provider_specs',
