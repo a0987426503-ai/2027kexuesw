@@ -1,0 +1,269 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  computePlanCostPerGb,
+  getProviderById,
+  plans,
+  resolveVerifiedPromoCode,
+  syncManifest,
+} from '@/lib/data-store';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildWebApplicationSchema,
+} from '@/lib/jsonld';
+import type { FaqEntry, PageSeoMeta } from '@/types/seo';
+
+const seo: PageSeoMeta = {
+  title: '机场单 GB 成本计算器：月付、年付整年总量与买断包公式精算（2027）',
+  description:
+    '输入每月预计流量与预算，实时核算 57 条真实套餐的单 GB 成本与折合月均花费，明确展示计算公式、30～50GB 区间保守下限及年付整年总量提醒。',
+  canonicalPath: '/calculator/',
+  keywordTier: 'core_p0',
+  primaryKeyword: '机场单GB流量价格怎么计算',
+  secondaryKeywords: ['科学上网一个月多少钱合理', '年付整年总量70GB和每月重置60GB区别'],
+  lifecycle: {
+    publishedAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    verifiedAt: '2026-12-10',
+    verificationState: 'public_specs_verified',
+    dataSourceVersion: syncManifest.sourceVersion,
+  },
+};
+
+const breadcrumbs = [
+  { name: '首页工作台', path: '/' },
+  { name: '单GB成本计算器', path: '/calculator/' },
+];
+
+const calcFaqs: FaqEntry[] = [
+  {
+    id: 'faq-calc-formula',
+    clusterId: 'cluster_cost_decision',
+    question: '年付“每月重置”和“整年总量”的单 GB 成本公式为什么不一样？',
+    answer:
+      '月重置年付（15 款）全年可用总量为 月流量 × 12，因此单 GB 成本 = 年付总价 ÷ (月流量 × 12)；而整年总量年付（2 款，如灵动云 99 元/70GB）全年上限就是 70GB，单 GB 成本 = 年付总价 ÷ 70GB，二者相差逾十倍。',
+    targetKeywords: ['年付整年总量70GB和每月重置60GB区别'],
+    verifiedAt: '2026-12-10',
+  },
+  {
+    id: 'faq-calc-range',
+    clusterId: 'cluster_cost_decision',
+    question: '为什么快狸（kuaili）30～50GB 套餐在计算器里按 30GB 计算？',
+    answer:
+      '由于原始套餐仅标明区间 30～50GB，本计算器禁止虚夸可用流量，统一严格按照保守下限 30GB 核算单 GB 成本，并在结果列表中标注完整标称区间供您核验。',
+    targetKeywords: ['机场单GB流量价格怎么计算'],
+    verifiedAt: '2026-12-10',
+  },
+];
+
+const schemas = [
+  buildWebApplicationSchema({
+    name: '2027科学上网 单 GB 成本精算器',
+    description: seo.description,
+    path: '/calculator/',
+  }),
+  buildBreadcrumbSchema(breadcrumbs),
+  buildFaqSchema(calcFaqs),
+];
+
+const calcItems = plans.map((pl) => {
+  const brand = getProviderById(pl.brandId);
+  const math = computePlanCostPerGb(pl);
+  return {
+    id: pl.id,
+    brandId: pl.brandId,
+    brandName: brand?.name || pl.brandId,
+    name: pl.name,
+    period: pl.period,
+    dataPeriod: pl.dataPeriod,
+    price: pl.price,
+    dataGb: pl.dataGb,
+    isRange: pl.name.includes('~'),
+    perGbCny: math.perGbCny,
+    effectiveMonthly: math.effectiveMonthlyPriceCny,
+    promoCode: resolveVerifiedPromoCode(pl.brandId),
+  };
+});
+---
+
+<BaseLayout seo={seo} schemas={schemas} breadcrumbs={breadcrumbs} activeNav="/calculator/">
+  <section class="kx-hero" style="padding-block:2rem;">
+    <div class="kx-container kx-hero-grid">
+      <div>
+        <span class="kx-kicker">TRANSPARENT COST CALCULATOR · FORMULA EXPOSED</span>
+        <h1 style="margin-top:0.75rem;">单 GB 成本精算器与计费公式披露</h1>
+        <p class="kx-lead">
+          输入你的月均流量需求与可接受月预算，实时筛出匹配套餐并按折合单 GB 成本排序；下面完整公开每一项算价公式与数据边界限制。
+        </p>
+
+        <div class="kx-card" style="margin-top:1.1rem;">
+          <h2 style="font-size:1rem;">计算公式与数据限制说明（必读）</h2>
+          <ul style="margin:0.65rem 0 0;padding-left:1.15rem;font-size:0.83rem;color:var(--kx-text-muted);display:grid;gap:0.35rem;">
+            <li><strong>月付套餐：</strong>单 GB = <code>月价 ÷ 月流量</code></li>
+            <li><strong>年付（monthly_reset，15 款）：</strong>单 GB = <code>年付总价 ÷ (月流量 × 12)</code>；月均 = <code>年价 ÷ 12</code></li>
+            <li><strong>年付（annual_total，2 款）：</strong>单 GB = <code>年付总价 ÷ 整年总量</code>（如 99 ÷ 70 = ¥1.414/GB）</li>
+            <li><strong>一次性不限时（lifetime_quota，6 款）：</strong>单 GB = <code>买断总价 ÷ 总流量</code></li>
+            <li><strong>数据限制 1（区间流量）：</strong>快狸（kuaili）标称 <code>30～50GB</code>，本器强制按下限 <code>30GB</code> 保守计算。</li>
+            <li><strong>数据限制 2（动态定价）：</strong>闪跃（shanyue）官网实时弹性定价，不参与静态算价。</li>
+            <li><strong>数据限制 3（倍率与优惠）：</strong>当前价格基于官方原价核算，未扣减优惠码折让，亦未乘以特殊高倍率节点消耗系数。</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="kx-workbench" aria-label="交互单GB算价参数面板">
+        <div class="kx-workbench-head">
+          <strong style="font-size:0.95rem;">实时算价筛选面板</strong>
+          <span class="kx-badge kx-badge-verify">57 条真套餐</span>
+        </div>
+
+        <div class="kx-form-group">
+          <label for="calcMonthlyGb" class="kx-label">
+            1. 每月预计有效用量：<span class="kx-mono" id="calcGbDisplay" style="color:var(--kx-primary);">100 GB</span>
+          </label>
+          <input id="calcMonthlyGb" class="kx-range" style="width:100%;" type="range" min="10" max="400" step="10" value="100" />
+        </div>
+
+        <div class="kx-form-group">
+          <label for="calcMaxBudget" class="kx-label">
+            2. 折合月均预算上限：<span class="kx-mono" id="calcBudgetDisplay" style="color:var(--kx-primary);">¥30 / 月</span>
+          </label>
+          <input id="calcMaxBudget" class="kx-range" style="width:100%;" type="range" min="10" max="120" step="5" value="30" />
+        </div>
+
+        <div class="kx-form-group">
+          <label for="calcCycleSelect" class="kx-label">3. 计费周期模式</label>
+          <select id="calcCycleSelect" class="kx-select">
+            <option value="all">全部模式对比（月付 + 年付 + 不限时）</option>
+            <option value="month">仅看月付（推荐新手试线）</option>
+            <option value="year">仅看年付（自动标示整年总量风险）</option>
+            <option value="one_time">仅看一次性不限时（容灾备用）</option>
+          </select>
+        </div>
+
+        <div class="kx-workbench-result" id="calcSummaryBox" aria-live="polite"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="kx-section">
+    <div class="kx-container">
+      <h2>算价匹配结果（按单 GB 成本由低到高排列）</h2>
+      <div class="kx-table-wrap" style="margin-top:1rem;">
+        <table class="kx-table">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名</th>
+              <th>周期口径</th>
+              <th>支付总价</th>
+              <th>折合单 GB</th>
+              <th>优惠码</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="calcResultBody"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:2rem;">
+        <h2>算价器常见疑问（FAQ）</h2>
+        <div class="kx-faq-list" style="margin-top:0.85rem;">
+          {calcFaqs.map((faq, idx) => (
+            <div class="kx-faq-item">
+              <button type="button" class="kx-faq-trigger" aria-expanded={idx === 0 ? 'true' : 'false'}>
+                <span>{faq.question}</span>
+                <span class="kx-mono" data-faq-icon>{idx === 0 ? '−' : '+'}</span>
+              </button>
+              <div class="kx-faq-panel" hidden={idx !== 0}>
+                {faq.answer}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script id="calcPlansJson" type="application/json" set:html={JSON.stringify(calcItems)}></script>
+
+<script is:inline>
+  (() => {
+    const rawEl = document.getElementById('calcPlansJson');
+    const gbSlider = document.getElementById('calcMonthlyGb');
+    const budgetSlider = document.getElementById('calcMaxBudget');
+    const cycleSelect = document.getElementById('calcCycleSelect');
+    const gbDisplay = document.getElementById('calcGbDisplay');
+    const budgetDisplay = document.getElementById('calcBudgetDisplay');
+    const summaryBox = document.getElementById('calcSummaryBox');
+    const resultBody = document.getElementById('calcResultBody');
+
+    if (!rawEl || !(gbSlider instanceof HTMLInputElement) || !(budgetSlider instanceof HTMLInputElement) || !(cycleSelect instanceof HTMLSelectElement) || !resultBody) {
+      return;
+    }
+
+    const allPlans = JSON.parse(rawEl.textContent || '[]');
+
+    function render() {
+      const needGb = Number(gbSlider.value);
+      const maxMonthlyBudget = Number(budgetSlider.value);
+      const mode = cycleSelect.value;
+
+      if (gbDisplay) gbDisplay.textContent = needGb + ' GB';
+      if (budgetDisplay) budgetDisplay.textContent = '¥' + maxMonthlyBudget + ' / 月';
+
+      const matched = allPlans
+        .filter((p) => {
+          if (mode !== 'all' && p.period !== mode) return false;
+          if (p.period === 'one_time') {
+            return p.dataGb >= Math.min(needGb, 120);
+          }
+          const monthlyCap = p.dataPeriod === 'annual_total' ? p.dataGb / 12 : p.dataGb;
+          const monthlyCost = p.effectiveMonthly !== null ? p.effectiveMonthly : p.price;
+          return monthlyCap >= needGb && monthlyCost <= maxMonthlyBudget;
+        })
+        .sort((a, b) => a.perGbCny - b.perGbCny);
+
+      if (summaryBox) {
+        const best = matched[0];
+        summaryBox.innerHTML = best
+          ? `<strong style="font-size:0.875rem;color:var(--kx-heading);">共匹配 ${matched.length} 条方案 · 最低单价：${best.brandName}</strong><div style="margin-top:0.35rem;font-size:0.8125rem;color:var(--kx-text-muted);">${best.name}（¥${best.price}），折合 <strong>¥${best.perGbCny}/GB</strong>。注意：年付请先月付试线再长持。</div>`
+          : '<strong style="font-size:0.875rem;color:var(--kx-pending);">当前预算与流量组合暂无精确匹配</strong><div style="margin-top:0.35rem;font-size:0.8125rem;color:var(--kx-text-muted);">请适当调高月均预算或降低单月流量需求，也可查看「一次性不限时」备用方案。</div>';
+      }
+
+      resultBody.innerHTML = matched.slice(0, 20).map((p) => {
+        let cycleTag = '<span class="kx-badge kx-badge-neutral">月付 · 月重置</span>';
+        if (p.dataPeriod === 'annual_total') {
+          cycleTag = '<span class="kx-badge kx-badge-pending">⚠ 年付整年总量（非月重置）</span>';
+        } else if (p.dataPeriod === 'lifetime_quota') {
+          cycleTag = '<span class="kx-badge kx-badge-cobalt">一次性不限时</span>';
+        } else if (p.period === 'year') {
+          cycleTag = '<span class="kx-badge kx-badge-verify">年付 · 月重置</span>';
+        }
+        const rangeNote = p.isRange ? ' <span class="kx-badge kx-badge-pending">30～50GB下限估算</span>' : '';
+        const codeBtn = p.promoCode
+          ? `<button type="button" class="kx-promo-btn" data-code="${p.promoCode}"><span>${p.promoCode}</span><span data-copy-label aria-hidden="true">复制</span></button>`
+          : '<span class="kx-badge kx-badge-neutral">暂无优惠码</span>';
+
+        const provHref = '/providers/' + p.brandId + '/';
+        const goHref = '/go/' + p.brandId + '/';
+        return '<tr>' +
+          '<td><a href="' + provHref + '" style="font-weight:700;">' + p.brandName + '</a></td>' +
+          '<td>' + p.name + rangeNote + '</td>' +
+          '<td>' + cycleTag + '</td>' +
+          '<td class="kx-mono">¥' + p.price + '</td>' +
+          '<td class="kx-mono">¥' + p.perGbCny + '/GB</td>' +
+          '<td>' + codeBtn + '</td>' +
+          '<td><a href="' + goHref + '" rel="nofollow sponsored" class="kx-btn kx-btn-outline kx-btn-sm">直达</a></td>' +
+          '</tr>';
+      }).join('');
+    }
+
+    [gbSlider, budgetSlider, cycleSelect].forEach((el) => {
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+    render();
+  })();
+</script>

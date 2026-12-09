@@ -1,0 +1,250 @@
+---
+import '@/styles/tokens.css';
+import '@/styles/components.css';
+import { SITE_CONFIG, buildMetaSnapshot } from '@/lib/seo-config';
+import { wrapJsonLdGraph } from '@/lib/jsonld';
+import type { BreadcrumbItem, PageSeoMeta } from '@/types/seo';
+
+interface Props {
+  seo: PageSeoMeta;
+  schemas?: Record<string, unknown>[];
+  breadcrumbs?: BreadcrumbItem[];
+  activeNav?: '/' | '/providers/' | '/compare/' | '/calculator/' | '/deals/' | '/articles/';
+}
+
+const { seo, schemas = [], breadcrumbs, activeNav = '/' } = Astro.props;
+const meta = buildMetaSnapshot(seo);
+const ogImageUrl = new URL(SITE_CONFIG.defaultOgImagePath, SITE_CONFIG.origin).toString();
+const jsonLdPayload = schemas.length > 0 ? wrapJsonLdGraph(schemas) : null;
+
+const navLinks = [
+  { href: '/', label: '首页工作台' },
+  { href: '/providers/', label: '20家品牌库' },
+  { href: '/compare/', label: '套餐对比' },
+  { href: '/calculator/', label: '单GB算价器' },
+  { href: '/deals/', label: '优惠码核验' },
+  { href: '/articles/', label: '原创手册' },
+] as const;
+---
+
+<!doctype html>
+<html lang={SITE_CONFIG.language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="robots" content={meta.robots} />
+    <link rel="canonical" href={meta.canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content={meta.ogType} />
+    <meta property="og:locale" content={SITE_CONFIG.locale} />
+    <meta property="og:site_name" content={SITE_CONFIG.siteName} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={meta.canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    {meta.lifecycle && (
+      <meta name="article:modified_time" content={meta.lifecycle.updatedAt} />
+    )}
+    {jsonLdPayload && (
+      <script type="application/ld+json" set:html={jsonLdPayload} />
+    )}
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="kx-btn kx-btn-primary kx-btn-sm"
+      style="position:absolute;left:-9999px;top:0.5rem;z-index:100;"
+      onfocus="this.style.left='0.5rem'"
+      onblur="this.style.left='-9999px'"
+    >
+      跳至正文内容
+    </a>
+
+    <div class="kx-utility-bar">
+      <div class="kx-container kx-utility-inner">
+        <div class="kx-utility-pill">
+          <span class="kx-utility-dot" aria-hidden="true"></span>
+          <span>数据底座：20家正式品牌 · 57条套餐 · 实测指标坦诚标为「待验证」</span>
+        </div>
+        <div class="kx-mono">核对基准：2026-12-10 · {SITE_CONFIG.domain}</div>
+      </div>
+    </div>
+
+    <header class="kx-header" id="siteHeader">
+      <div class="kx-container kx-header-inner">
+        <a href="/" class="kx-brand" aria-label="2027科学上网首页">
+          <img src="/assets/logo-mark.svg" alt="2027科学上网标志" width="38" height="38" />
+          <span class="kx-brand-text">
+            <span class="kx-brand-name">{SITE_CONFIG.siteName}</span>
+            <span class="kx-brand-sub">{SITE_CONFIG.domain}</span>
+          </span>
+        </a>
+
+        <nav class="kx-nav" aria-label="主导航">
+          {navLinks.map((item) => (
+            <a
+              href={item.href}
+              class={`kx-nav-link ${activeNav === item.href ? 'is-active' : ''}`}
+              aria-current={activeNav === item.href ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="kx-header-actions">
+          <a href="/calculator/" class="kx-btn kx-btn-primary kx-btn-sm">算价工具</a>
+          <button
+            type="button"
+            class="kx-menu-btn"
+            id="kxMenuToggle"
+            aria-expanded="false"
+            aria-controls="kxMobileDrawer"
+            aria-label="展开导航菜单"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="kx-mobile-drawer" id="kxMobileDrawer" aria-label="移动端导航">
+        {navLinks.map((item) => (
+          <a
+            href={item.href}
+            class={`kx-nav-link ${activeNav === item.href ? 'is-active' : ''}`}
+            aria-current={activeNav === item.href ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+        <a href="/providers/candidates/" class="kx-nav-link">候选观察区（3家）</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      {breadcrumbs && breadcrumbs.length > 0 && (
+        <div class="kx-container" style="padding-top:1rem;">
+          <nav class="kx-breadcrumb" aria-label="面包屑导航">
+            {breadcrumbs.map((bc, idx) => (
+              <>
+                {idx > 0 && <span aria-hidden="true">/</span>}
+                {idx < breadcrumbs.length - 1 ? (
+                  <a href={bc.path}>{bc.name}</a>
+                ) : (
+                  <span aria-current="page" style="color:var(--kx-heading);font-weight:600;">{bc.name}</span>
+                )}
+              </>
+            ))}
+          </nav>
+        </div>
+      )}
+      <slot />
+    </main>
+
+    <footer class="kx-footer">
+      <div class="kx-container">
+        <div class="kx-footer-grid">
+          <div>
+            <strong style="color:#ffffff;">{SITE_CONFIG.siteName}（{SITE_CONFIG.domain}）</strong>
+            <p style="margin-top:0.5rem;font-size:0.85rem;color:#cbd5e1;">
+              <strong>商业推广披露：</strong>全站所有品牌跳转链接均通过站内 <code style="color:#93c5fd;">/go/[brandId]/</code> 安全中转页并附带合作推广参数（rel="sponsored nofollow"）。通过站内通道注册或购买不会增加您的官方账单支出，无优惠码品牌均按官网标准价结算。
+            </p>
+          </div>
+          <div>
+            <strong style="color:#ffffff;">核心功能枢纽</strong>
+            <ul style="list-style:none;padding:0;margin:0.5rem 0 0;display:grid;gap:0.35rem;font-size:0.85rem;">
+              <li><a href="/providers/">20 家正式品牌数据库</a></li>
+              <li><a href="/compare/">57 条套餐横向对比</a></li>
+              <li><a href="/calculator/">单 GB 成本精算器</a></li>
+              <li><a href="/deals/">最新优惠码核验汇总</a></li>
+            </ul>
+          </div>
+          <div>
+            <strong style="color:#ffffff;">透明治理与专题集群</strong>
+            <ul style="list-style:none;padding:0;margin:0.5rem 0 0;display:grid;gap:0.35rem;font-size:0.85rem;">
+              <li><a href="/articles/">20 篇原创手册总目录</a></li>
+              <li><a href="/guides/">成本专题</a> · <a href="/protocols/">协议边界</a> · <a href="/clients/">客户端</a></li>
+              <li><a href="/security/">安全隐私</a> · <a href="/troubleshooting/">故障排查</a></li>
+              <li><a href="/about/">关于与编审机制</a> · <a href="/methodology/">评测方法与数据核验</a></li>
+              <li><a href="/providers/candidates/">候选观察区</a> · <a href="/sitemap-index.xml">Sitemap</a> · <a href="/seo-audit.json">审计</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="kx-footer-bottom">
+          <span>© 2027 {SITE_CONFIG.siteName} · 精密工程蓝图风独立站点</span>
+          <span class="kx-mono">Astro 5 · Cloudflare Pages · 严禁虚构测速与价格</span>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const toggle = document.getElementById('kxMenuToggle');
+        const drawer = document.getElementById('kxMobileDrawer');
+        if (toggle && drawer) {
+          const setOpen = (open) => {
+            drawer.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+          };
+          toggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setOpen(!drawer.classList.contains('is-open'));
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+              setOpen(false);
+              toggle.focus();
+            }
+          });
+          document.addEventListener('click', (e) => {
+            if (drawer.classList.contains('is-open') && e.target instanceof Node && !drawer.contains(e.target) && e.target !== toggle) {
+              setOpen(false);
+            }
+          });
+        }
+
+        // 全局优惠码一键复制支持（支持鼠标与键盘 Enter/Space）
+        document.addEventListener('click', (ev) => {
+          const target = ev.target;
+          if (!(target instanceof Element)) return;
+          const btn = target.closest('.kx-promo-btn');
+          if (!(btn instanceof HTMLElement)) return;
+          const code = btn.dataset.code || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).catch(() => {});
+          }
+          btn.classList.add('is-copied');
+          const label = btn.querySelector('[data-copy-label]');
+          if (label) label.textContent = '已复制';
+          setTimeout(() => {
+            btn.classList.remove('is-copied');
+            if (label) label.textContent = '复制';
+          }, 1500);
+        });
+
+        // 全局 FAQ 手风琴交互
+        document.addEventListener('click', (ev) => {
+          const target = ev.target;
+          if (!(target instanceof Element)) return;
+          const trigger = target.closest('.kx-faq-trigger');
+          if (!(trigger instanceof HTMLElement)) return;
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          const panel = trigger.nextElementSibling;
+          const icon = trigger.querySelector('[data-faq-icon]');
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          if (panel instanceof HTMLElement) panel.hidden = expanded;
+          if (icon) icon.textContent = expanded ? '+' : '−';
+        });
+      })();
+    </script>
+  </body>
+</html>

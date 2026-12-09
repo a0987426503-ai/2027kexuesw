@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 48" fill="none" role="img" aria-label="2027科学上网标志组合">
+  <rect width="48" height="48" rx="10" fill="#0F294A"/>
+  <path d="M24 7L39 15.5V32.5L24 41L9 32.5V15.5L24 7Z" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M14 27L21 17L28 24L35 14" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="14" cy="27" r="2.75" fill="#FFFFFF"/>
+  <circle cx="21" cy="17" r="2.75" fill="#93C5FD"/>
+  <circle cx="28" cy="24" r="2.75" fill="#FFFFFF"/>
+  <circle cx="35" cy="14" r="3.25" fill="#14B8A6" stroke="#FFFFFF" stroke-width="1.5"/>
+  <path d="M15 33H33" stroke="#14B8A6" stroke-width="2" stroke-linecap="round"/>
+  <text x="62" y="22" fill="#0B1526" font-family="IBM Plex Sans, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.3">2027科学上网</text>
+  <text x="62" y="38" fill="#475569" font-family="IBM Plex Mono, JetBrains Mono, monospace" font-size="10.5" font-weight="600" letter-spacing="0.4">2027KEXUESHANGWANG.HOMES</text>
+</svg>

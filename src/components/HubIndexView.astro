@@ -1,0 +1,100 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getArticlesByHub, getHubMeta } from '@/lib/articles';
+import { syncManifest } from '@/lib/data-store';
+import {
+  buildBreadcrumbSchema,
+  buildItemListSchema,
+  buildWebPageSchema,
+} from '@/lib/jsonld';
+import type { ArticleHub } from '@/types/articles';
+import type { PageSeoMeta } from '@/types/seo';
+
+interface Props {
+  hub: ArticleHub;
+}
+
+const { hub } = Astro.props;
+const meta = getHubMeta(hub);
+const articles = getArticlesByHub(hub);
+const hubPath = `/${hub}/`;
+
+const seo: PageSeoMeta = {
+  title: `${meta.label}｜2027科学上网工程手册`,
+  description: meta.description,
+  canonicalPath: hubPath,
+  primaryKeyword: meta.primaryKeyword,
+  keywordTier: 'core_p0',
+  lifecycle: {
+    publishedAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    verifiedAt: '2026-12-10',
+    verificationState: 'public_specs_verified',
+    dataSourceVersion: syncManifest.sourceVersion,
+  },
+};
+
+const breadcrumbs = [
+  { name: '首页工作台', path: '/' },
+  { name: '原创专栏目录', path: '/articles/' },
+  { name: meta.label, path: hubPath },
+];
+
+const schemas = [
+  buildWebPageSchema({
+    title: seo.title,
+    description: seo.description,
+    path: hubPath,
+    pageType: 'CollectionPage',
+    dateModified: '2026-12-10',
+  }),
+  buildBreadcrumbSchema(breadcrumbs),
+  buildItemListSchema({
+    name: `${meta.label} 文章列表`,
+    items: articles.map((a) => ({ name: a.title, path: `/${a.hub}/${a.slug}/` })),
+  }),
+];
+---
+
+<BaseLayout seo={seo} schemas={schemas} breadcrumbs={breadcrumbs}>
+  <section class="kx-hero" style="padding-block:2rem;">
+    <div class="kx-container">
+      <span class="kx-kicker">{meta.kicker}</span>
+      <h1 style="margin-top:0.75rem;">{meta.label}（共 {articles.length} 篇）</h1>
+      <p class="kx-lead">{meta.description}</p>
+      <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
+        <a href="/articles/" class="kx-btn kx-btn-outline kx-btn-sm">查看全部 20 篇专栏总目录</a>
+        <a href="/calculator/" class="kx-btn kx-btn-primary kx-btn-sm">单 GB 成本计算器</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="kx-section">
+    <div class="kx-container">
+      <div class="kx-grid-2">
+        {articles.map((art) => (
+          <article class="kx-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:0.85rem;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                <span class="kx-badge kx-badge-cobalt">{art.searchIntent}</span>
+                <span class="kx-mono" style="font-size:0.75rem;color:var(--kx-text-muted);">
+                  核验：{art.verifiedAt} · {art.readingMinutes} 分钟
+                </span>
+              </div>
+              <h2 style="margin-top:0.65rem;font-size:1.2rem;">
+                <a href={`/${art.hub}/${art.slug}/`}>{art.title}</a>
+              </h2>
+              <p style="margin-top:0.45rem;font-size:0.875rem;color:var(--kx-text-muted);line-height:1.6;">
+                {art.description}
+              </p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;padding-top:0.75rem;border-top:1px solid var(--kx-border);">
+              <span class="kx-mono" style="font-size:0.75rem;color:var(--kx-text-subtle);">主词：{art.primaryKeyword}</span>
+              <a href={`/${art.hub}/${art.slug}/`} class="kx-btn kx-btn-outline kx-btn-sm">阅读全文 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

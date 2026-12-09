@@ -1,0 +1,30 @@
+{
+  "name": "2027kexueshangwang-homes",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "2027科学上网 (2027kexueshangwang.homes) - 独立 Astro 7 + Cloudflare Pages 工程底座与数据治理系统",
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "node scripts/verify-data.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "typecheck": "astro check && tsc --noEmit",
+    "data:import": "node scripts/import-shared-data.mjs",
+    "verify:data": "node scripts/verify-data.mjs",
+    "verify:security": "node scripts/security-check.mjs",
+    "verify:structure": "node scripts/structure-check.mjs",
+    "verify:seo": "node scripts/seo-dist-check.mjs",
+    "verify:all": "npm run verify:data && npm run typecheck && npm run build && npm run verify:security && npm run verify:structure && npm run verify:seo"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.8.2"
+  }
+}

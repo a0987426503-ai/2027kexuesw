@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "2027科学上网 (2027kexueshangwang.homes)",
+  "importMode": "read_only_snapshot_copy",
+  "importedAt": "2026-12-09T17:00:38.904Z",
+  "sourceVersion": "latest-confirmed-24",
+  "upstreamOriginNote": "Read-only provenance recorded for audit; build/runtime never reads external directories.",
+  "counts": {
+    "officialProviders": 20,
+    "plansTotal": 57,
+    "rawAffRecords": 24,
+    "uniqueCandidateBrands": 23,
+    "officialAffMappings": 20,
+    "isolatedCandidateBrands": 3,
+    "pendingFieldVerificationProviders": 20,
+    "trackedIssues": 27
+  },
+  "upstreamChecksums": {
+    "brands": {
+      "fileName": "brands.json",
+      "sha256": "c08499aebac954a7ccd0737ffc501abe59d74e4be3e5bdf70eca1afc4a4ecce4",
+      "bytes": 30210
+    },
+    "plans": {
+      "fileName": "plans.json",
+      "sha256": "dfb6bc30f9bdeba5652319cee75f83f11a1a17287180ab89f4a44c2def113b80",
+      "bytes": 19654
+    },
+    "affLinks": {
+      "fileName": "aff-links.json",
+      "sha256": "e8874ed7b520bcb6f99d225478d72b0f0550d11d7f9b16e260fb602a132e107b",
+      "bytes": 12443
+    },
+    "rawAffLinks": {
+      "fileName": "raw-aff-links.json",
+      "sha256": "ec889b8f51d95075d44b7a612da729d10909292bdf76cd8897856ecb8f745f8e",
+      "bytes": 27412
+    },
+    "affSourceTxt": {
+      "fileName": "aff-source.txt",
+      "sha256": "6b1e912660f9c0419e6bf2f5ba598a87ff337933fb268afe7603a3dc3f1d1cb0",
+      "bytes": 2490
+    }
+  },
+  "localChecksums": [
+    {
+      "file": "src/data/providers.json",
+      "sha256": "4748ce022b1e9c4b799e42d95a7a5c123d6d82b539dfb334cb9b88b941638902",
+      "bytes": 29714
+    },
+    {
+      "file": "src/data/plans.json",
+      "sha256": "addffa1d64d38b7c321551cf62c60c93243069facf10fdc1753bb17971d1e57a",
+      "bytes": 19711
+    },
+    {
+      "file": "src/data/aff-links.json",
+      "sha256": "e8874ed7b520bcb6f99d225478d72b0f0550d11d7f9b16e260fb602a132e107b",
+      "bytes": 12443
+    },
+    {
+      "file": "src/data/raw-aff-links.json",
+      "sha256": "ec889b8f51d95075d44b7a612da729d10909292bdf76cd8897856ecb8f745f8e",
+      "bytes": 27412
+    },
+    {
+      "file": "src/data/data-issues-ledger.json",
+      "sha256": "7bbdce5ba9125b84ee7554878910a9699d44a02f5583faff5b22312c4c154dbe",
+      "bytes": 22763
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+/* ==========================================================================
+   2027科学上网 (2027kexueshangwang.homes) 原创设计令牌系统
+   视觉主题：精密工程蓝图风 (Daylight Slate & Cobalt Lab)
+   命名空间：--kx-* (100% 独立设计，零复刻环球梯或 2027tizishangwang)
+   ========================================================================== */
+
+:root {
+  /* 1. 表面与画布色板 (Cool Architectural Slate) */
+  --kx-bg: #f2f5f9;
+  --kx-surface: #ffffff;
+  --kx-surface-muted: #e8eef6;
+  --kx-surface-tint: #f8fafd;
+  --kx-surface-code: #0f172a;
+
+  /* 2. 品牌主色与深度层次 (Blueprint Navy & Cobalt) */
+  --kx-navy: #0f294a;
+  --kx-navy-soft: #163761;
+  --kx-primary: #1d4ed8;
+  --kx-primary-hover: #1e3a8a;
+  --kx-primary-soft: #eff6ff;
+  --kx-primary-border: #bfdbfe;
+
+  /* 3. 语义核验色板 (Verification Teal / Pending Amber / Alert Red) */
+  --kx-verify: #0f766e;
+  --kx-verify-soft: #f0fdfa;
+  --kx-verify-border: #99f6e4;
+
+  --kx-pending: #b45309;
+  --kx-pending-soft: #fffbeb;
+  --kx-pending-border: #fde68a;
+
+  --kx-danger: #b91c1c;
+  --kx-danger-soft: #fef2f2;
+  --kx-danger-border: #fecaca;
+
+  /* 4. 文本对比度阶梯 (严格满足 WCAG 2.1 AA >= 4.5:1) */
+  --kx-heading: #0b1526;
+  --kx-text: #1e293b;
+  --kx-text-muted: #475569;
+  --kx-text-subtle: #526071;
+  --kx-text-inverse: #f8fafc;
+
+  /* 5. 工业细线与投影 */
+  --kx-border: #d5dfec;
+  --kx-border-strong: #b6c5da;
+  --kx-shadow-xs: 0 1px 2px rgba(11, 21, 38, 0.05);
+  --kx-shadow-sm: 0 4px 12px rgba(15, 41, 74, 0.08);
+  --kx-shadow-md: 0 10px 26px rgba(15, 41, 74, 0.11);
+  --kx-focus-ring: 0 0 0 3px rgba(29, 78, 216, 0.25);
+
+  /* 6. 字体与数字对齐体系 */
+  --kx-font-sans: "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI",
+    "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --kx-font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+
+  --kx-text-xs: 0.75rem;
+  --kx-text-sm: 0.875rem;
+  --kx-text-base: 1rem;
+  --kx-text-lg: 1.125rem;
+  --kx-text-h3: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --kx-text-h2: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --kx-text-h1: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem);
+
+  /* 7. 布局栅格与节奏 */
+  --kx-container-max: 1240px;
+  --kx-reading-max: 760px;
+  --kx-gutter: clamp(1rem, 2.8vw, 1.75rem);
+  --kx-section-y: clamp(2rem, 4vw, 3.25rem);
+  --kx-radius-xs: 4px;
+  --kx-radius-sm: 6px;
+  --kx-radius-md: 10px;
+  --kx-radius-pill: 9999px;
+  --kx-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --kx-fast: 160ms;
+}

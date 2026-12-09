@@ -1,0 +1,180 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { affLinks, dataIssuesLedger, plans, providers, syncManifest } from '@/lib/data-store';
+import { ALL_ARTICLES } from '@/lib/articles';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildWebPageSchema,
+} from '@/lib/jsonld';
+import type { FaqEntry, PageSeoMeta } from '@/types/seo';
+
+const seo: PageSeoMeta = {
+  title: '关于 2027科学上网、编审审核职责与纠错反馈机制',
+  description:
+    '说明 2027科学上网（2027kexueshangwang.homes）的团队编审职责分工、四步内容事实核查流程、拒绝虚构背书的独立原则，以及价格或故障信息纠错反馈渠道。',
+  canonicalPath: '/about/',
+  keywordTier: 'longtail_p2',
+  clusterId: 'cluster_security_privacy',
+  primaryKeyword: '关于2027科学上网编审机制与纠错说明',
+  secondaryKeywords: ['代理评测真实性核查流程'],
+  lifecycle: {
+    publishedAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    verifiedAt: '2026-12-10',
+    verificationState: 'public_specs_verified',
+    dataSourceVersion: syncManifest.sourceVersion,
+  },
+};
+
+const breadcrumbs = [
+  { name: '首页工作台', path: '/' },
+  { name: '关于与编审职责', path: '/about/' },
+];
+
+const aboutFaqs: FaqEntry[] = [
+  {
+    id: 'faq-about-team',
+    clusterId: 'cluster_security_privacy',
+    question: '为什么本站署名「编审与数据核对小组」而不包装知名专家头衔？',
+    answer:
+      '为贯彻 E-E-A-T 内容真实性准则，本站严禁虚构个人从业履历、伪造安全工程师证书或编造并不存在的第三方机构认证。所有技术条目的可信度来自可复算的代码公式、公开官方文档引证以及自动化数据门禁。',
+    targetKeywords: ['代理评测真实性核查流程'],
+    verifiedAt: '2026-12-10',
+  },
+  {
+    id: 'faq-about-correction',
+    clusterId: 'cluster_security_privacy',
+    question: '如果发现机场套餐涨价、优惠码失效或教程软件界面已变化怎么办？',
+    answer:
+      '请在提交反馈时附带「目标页面 URL + 品牌官网截图或官方公告链接 + 本地核对日期」。核对确认后，更新周期内将同步修订 JSON 数据源并递增 syncManifest 与页面核验时间戳。',
+    targetKeywords: ['关于2027科学上网编审机制与纠错说明'],
+    verifiedAt: '2026-12-10',
+  },
+];
+
+const schemas = [
+  buildWebPageSchema({
+    title: seo.title,
+    description: seo.description,
+    path: '/about/',
+    dateModified: '2026-12-10',
+  }),
+  buildBreadcrumbSchema(breadcrumbs),
+  buildFaqSchema(aboutFaqs),
+];
+---
+
+<BaseLayout seo={seo} schemas={schemas} breadcrumbs={breadcrumbs}>
+  <section class="kx-hero" style="padding-block:2.2rem;">
+    <div class="kx-container">
+      <span class="kx-kicker">EDITORIAL POLICY &amp; ACCOUNTABILITY · 2027KEXUESHANGWANG.HOMES</span>
+      <h1 style="margin-top:0.75rem;">关于 2027科学上网：编审职责、核查流程与纠错机制</h1>
+      <p class="kx-lead">
+        本站致力于以公开透明的数据表与工程文档协助用户避免虚标与选购陷阱。我们不靠「神榜排行」吸引点击，而是用清晰的来源追溯与明确标注的未验证边界建立长期参考价值。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.1rem;">
+        <a href="/methodology/" class="kx-btn kx-btn-primary">查阅数据核验与评测方法论</a>
+        <a href="/articles/" class="kx-btn kx-btn-outline">浏览 {ALL_ARTICLES.length} 篇原创手册</a>
+        <a href="/deals/" class="kx-btn kx-btn-navy">核对官方优惠码映射</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="kx-section">
+    <div class="kx-container" style="display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;">
+      <article class="kx-card">
+        <h2>一、编审角色与核对责任边界</h2>
+        <p style="margin-top:0.65rem;color:var(--kx-text-muted);">
+          本站当前由<strong>2027科学上网编审与数据核对小组</strong>负责结构化建库、文档校审与静态工程安全检查。我们严格遵循以下三条透明准则：
+        </p>
+        <div class="kx-grid-3" style="margin-top:1rem;">
+          <div style="border:1px solid var(--kx-border);border-radius:var(--kx-radius-md);padding:1rem;">
+            <span class="kx-badge kx-badge-verify">职责 01</span>
+            <h3 style="font-size:1rem;margin-top:0.5rem;">数据快照核对与清洗</h3>
+            <p style="font-size:0.9rem;color:var(--kx-text-muted);margin-top:0.4rem;">
+              每次同步 <code>{providers.length}</code> 家品牌、<code>{plans.length}</code> 条套餐与 <code>{affLinks.officialBrandsAff.length}</code> 条推广映射时，必须运行自动化五维门禁并更新 <code>{dataIssuesLedger.totalIssuesCount}</code> 条历史问题台账。
+            </p>
+          </div>
+          <div style="border:1px solid var(--kx-border);border-radius:var(--kx-radius-md);padding:1rem;">
+            <span class="kx-badge kx-badge-cobalt">职责 02</span>
+            <h3 style="font-size:1rem;margin-top:0.5rem;">技术协议与客户端复核</h3>
+            <p style="font-size:0.9rem;color:var(--kx-text-muted);margin-top:0.4rem;">
+              所有 VLESS Reality、Hysteria2、Clash Verge Rev、sing-box 相关指南均对照上游开源仓库文档撰写，明确区分已停止维护客户端与当前活跃分支。
+            </p>
+          </div>
+          <div style="border:1px solid var(--kx-border);border-radius:var(--kx-radius-md);padding:1rem;">
+            <span class="kx-badge kx-badge-pending">职责 03</span>
+            <h3 style="font-size:1rem;margin-top:0.5rem;">真实性与反虚构约束</h3>
+            <p style="font-size:0.9rem;color:var(--kx-text-muted);margin-top:0.4rem;">
+              不虚构个人技术履历、不编造真人测速体验、不伪造第三方安全认证徽章。尚无实测证据的数据统一标注「待验证」。
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="kx-card">
+        <h2>二、内容上线四步审校流程</h2>
+        <div class="kx-table-wrap" style="margin-top:0.85rem;">
+          <table class="kx-table">
+            <thead>
+              <tr>
+                <th>审核环节</th>
+                <th>核心核查动作</th>
+                <th>阻断阈值</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. 结构化数据核验</td>
+                <td>比对官网标价口径、<code>annual_total</code> vs <code>monthly_reset</code> 与最新优惠码表</td>
+                <td>出现失效旧码或区间流量被写成定值立即阻断构建</td>
+              </tr>
+              <tr>
+                <td>2. 引证与版本核查</td>
+                <td>核对文中涉及协议规范、开源客户端维护状态及常见 DNS/TUN 排错步骤</td>
+                <td>发现已废弃工具冒充主力推荐或无依据绝对化结论立即退修</td>
+              </tr>
+              <tr>
+                <td>3. SEO 与内链审查</td>
+                <td>检查独立主关键词、Canonical、Schema JSON-LD 与 Topic Cluster 互相指向关系</td>
+                <td>存在关键词蚕食或重复页面立即拆分合并</td>
+              </tr>
+              <tr>
+                <td>4. 安全与无障碍复测</td>
+                <td>校验 <code>/go/</code> 域名白名单、CSP 响应头、对比度及四端响应式布局</td>
+                <td>存在开放重定向风险或对比度低于 WCAG 2.2 AA 即阻断上线</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="kx-card">
+        <h2>三、信息纠错与版本修正申请入口</h2>
+        <p style="margin-top:0.65rem;">
+          由于网络服务商套餐、价格策略与开源代理客户端更新频繁，若您在本站任何页面发现与品牌最新官网或上游仓库文档不符的信息，欢迎按以下标准结构整理纠错证据并向站点管理员提交修订建议：
+        </p>
+        <div class="kx-disclosure-bar" style="margin-top:0.85rem;">
+          <strong>标准纠错四要素：</strong>（1）目标页面完整路径（如 <code>/providers/huanqiuti/</code>）；（2）待修正字段（套餐标价 / 周期类型 / 优惠码 / 客户端版本）；（3）来源截图或可公开访问的官方公告 / GitHub Release 链接；（4）您本次观察的日期与运营商网络环境。核实无误后，站点将在对应页面的「核验时间」字段与 <a href="/methodology/">/methodology/</a> 更新日志中留痕修正。
+        </div>
+        <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <a href="/methodology/" class="kx-btn kx-btn-outline kx-btn-sm">查看更新日志与数据源指纹</a>
+          <a href="/providers/candidates/" class="kx-btn kx-btn-outline kx-btn-sm">查看 3 家候选观察隔离记录</a>
+        </div>
+      </article>
+
+      <article class="kx-card">
+        <h2>常见问题解答</h2>
+        <div style="display:grid;gap:0.85rem;margin-top:0.85rem;">
+          {aboutFaqs.map((faq) => (
+            <div style="border-left:3px solid var(--kx-cobalt);padding-left:0.9rem;">
+              <h3 style="font-size:1rem;">{faq.question}</h3>
+              <p style="margin-top:0.35rem;color:var(--kx-text-muted);font-size:0.93rem;">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

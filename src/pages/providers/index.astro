@@ -1,0 +1,257 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  getPlansForProvider,
+  providers,
+  resolveVerifiedPromoCode,
+  syncManifest,
+} from '@/lib/data-store';
+import { buildNeutralProviderSummary } from '@/lib/provider-copy';
+import {
+  buildBreadcrumbSchema,
+  buildItemListSchema,
+  buildWebPageSchema,
+} from '@/lib/jsonld';
+import type { PageSeoMeta } from '@/types/seo';
+
+const seo: PageSeoMeta = {
+  title: '20 家主流科学上网品牌数据库：协议、线路架构与最新优惠码核对',
+  description:
+    '汇总 20 家正式收录品牌的真实公开参数，支持中文品牌名与英文 ID 即时检索，区分专线与动态定价并严格隔离 3 家候选品牌，未实测项统一标注待验证。',
+  canonicalPath: '/providers/',
+  keywordTier: 'core_p0',
+  primaryKeyword: '20家主流机场参数核对',
+  secondaryKeywords: ['2027靠谱机场品牌对比'],
+  lifecycle: {
+    publishedAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    verifiedAt: '2026-12-10',
+    verificationState: 'public_specs_verified',
+    dataSourceVersion: syncManifest.sourceVersion,
+  },
+};
+
+const breadcrumbs = [
+  { name: '首页工作台', path: '/' },
+  { name: '20家正式品牌库', path: '/providers/' },
+];
+
+const schemas = [
+  buildWebPageSchema({
+    title: seo.title,
+    description: seo.description,
+    path: '/providers/',
+    pageType: 'CollectionPage',
+    dateModified: '2026-12-10',
+  }),
+  buildBreadcrumbSchema(breadcrumbs),
+  buildItemListSchema({
+    name: '2027科学上网 20 家正式收录品牌清单',
+    items: providers.map((p) => ({ name: p.name, path: `/providers/${p.id}/` })),
+  }),
+];
+
+const lineOptions = Array.from(new Set(providers.map((p) => p.lineTypeRaw)));
+const protocolOptions = Array.from(new Set(providers.flatMap((p) => p.protocols)));
+---
+
+<BaseLayout seo={seo} schemas={schemas} breadcrumbs={breadcrumbs} activeNav="/providers/">
+  <section class="kx-hero" style="padding-block:2rem;">
+    <div class="kx-container">
+      <span class="kx-kicker">OFFICIAL PROVIDER REGISTRY · 20 VERIFIED ENTRIES</span>
+      <h1 style="margin-top:0.75rem;">20 家正式收录品牌数据库</h1>
+      <p class="kx-lead">
+        所有条目均经五维数据门禁校验。支持按中文品牌名、英文 ID（如 <code>huanqiuti</code> / <code>jilian</code>）、专线类型或协议检索；3 家未完成正式收录核验的候选品牌已隔离至 <a href="/providers/candidates/">候选观察区</a>。
+      </p>
+
+      <div class="kx-toolbar-grid" style="margin-top:1.25rem;" role="search" aria-label="品牌数据库检索器">
+        <div>
+          <label for="providerSearchInput" class="kx-label">中文名或品牌 ID 搜索</label>
+          <input
+            id="providerSearchInput"
+            class="kx-input"
+            type="search"
+            placeholder="输入如：环球梯、huanqiuti、大佬云、jilian、闪跃..."
+            autocomplete="off"
+          />
+        </div>
+        <div>
+          <label for="lineFilter" class="kx-label">线路架构</label>
+          <select id="lineFilter" class="kx-select">
+            <option value="all">全部线路</option>
+            {lineOptions.map((line) => (
+              <option value={line}>{line}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label for="protoFilter" class="kx-label">支持协议</label>
+          <select id="protoFilter" class="kx-select">
+            <option value="all">全部协议</option>
+            {protocolOptions.map((proto) => (
+              <option value={proto}>{proto}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label for="featureFilter" class="kx-label">特殊计费筛选</label>
+          <select id="featureFilter" class="kx-select">
+            <option value="all">不限类型</option>
+            <option value="has_promo">仅看有官方优惠码</option>
+            <option value="has_onetime">含一次性不限时包</option>
+            <option value="has_annual_total">含年付整年总量</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:0.75rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;font-size:0.85rem;">
+        <span id="providerCountText" class="kx-mono">当前显示：{providers.length} / {providers.length} 家正式品牌</span>
+        <button type="button" id="resetProviderFilters" class="kx-btn kx-btn-outline kx-btn-sm">重置筛选条件</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="kx-section">
+    <div class="kx-container">
+      <div class="kx-grid-2" id="providerGrid">
+        {providers.map((provider) => {
+          const brandPlans = getPlansForProvider(provider.id);
+          const verifiedCode = resolveVerifiedPromoCode(provider.id);
+          const hasOneTime = brandPlans.some((p) => p.period === 'one_time');
+          const hasAnnualTotal = brandPlans.some((p) => p.dataPeriod === 'annual_total');
+          const summaryText = buildNeutralProviderSummary(provider);
+
+          return (
+            <article
+              class="kx-card provider-card"
+              data-name={provider.name.toLowerCase()}
+              data-id={provider.id.toLowerCase()}
+              data-line={provider.lineTypeRaw}
+              data-protos={provider.protocols.join(',')}
+              data-has-promo={verifiedCode ? 'true' : 'false'}
+              data-has-onetime={hasOneTime ? 'true' : 'false'}
+              data-has-annual-total={hasAnnualTotal ? 'true' : 'false'}
+            >
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
+                <div>
+                  <h2 style="font-size:1.25rem;">
+                    <a href={`/providers/${provider.id}/`}>{provider.name}</a>
+                  </h2>
+                  <div class="kx-mono" style="font-size:0.78rem;color:var(--kx-text-muted);margin-top:0.15rem;">
+                    ID: {provider.id} · 收录年份：{provider.launchedYear}
+                  </div>
+                </div>
+                <span class="kx-badge kx-badge-pending">实测：{provider.verification.speedTest}</span>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.75rem;">
+                <span class="kx-badge kx-badge-cobalt">{provider.lineTypeRaw}</span>
+                {provider.protocols.map((pr) => (
+                  <span class="kx-badge kx-badge-verify">{pr}</span>
+                ))}
+                {provider.id === 'shanyue' ? (
+                  <span class="kx-badge kx-badge-neutral">官网实时动态定价</span>
+                ) : (
+                  <span class="kx-badge kx-badge-neutral">月付 ¥{provider.minMonthlyPrice} 起 · {brandPlans.length} 套餐</span>
+                )}
+                {hasAnnualTotal && (
+                  <span class="kx-badge kx-badge-pending">⚠ 含整年总量年付</span>
+                )}
+              </div>
+
+              <p style="margin-top:0.75rem;font-size:0.85rem;color:var(--kx-text-muted);line-height:1.6;">
+                {summaryText}
+              </p>
+
+              <div style="margin-top:0.9rem;padding-top:0.85rem;border-top:1px solid var(--kx-border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+                <div>
+                  {verifiedCode ? (
+                    <button type="button" class="kx-promo-btn" data-code={verifiedCode}>
+                      <span>优惠码: {verifiedCode}</span>
+                      <span data-copy-label aria-hidden="true">复制</span>
+                    </button>
+                  ) : (
+                    <span class="kx-badge kx-badge-neutral">暂无专属优惠码</span>
+                  )}
+                </div>
+                <div style="display:flex;gap:0.5rem;">
+                  <a href={`/providers/${provider.id}/`} class="kx-btn kx-btn-outline kx-btn-sm">查看参数与套餐</a>
+                  <a href={`/go/${provider.id}/`} rel="nofollow sponsored" class="kx-btn kx-btn-primary kx-btn-sm">官方安全直达</a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div id="providerEmptyState" class="kx-callout kx-callout--pending" style="display:none;margin-top:1rem;">
+        未检索到符合条件的正式品牌。请尝试清空搜索词或重置筛选；如需查看尚未纳入正式排名的 3 家候选记录，请前往 <a href="/providers/candidates/">候选品牌观察区</a>。
+      </div>
+
+      <div class="kx-disclosure-bar" style="margin-top:1.5rem;">
+        <strong>候选品牌隔离声明：</strong>本数据库严格限定 20 家正式核验品牌。<code>云图机场</code>、<code>鲲鹏加速</code>、<code>瞬云</code> 共 3 家候选观察品牌不混入本库排名，单独存放于 <a href="/providers/candidates/">/providers/candidates/</a>。
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const qInput = document.getElementById('providerSearchInput');
+    const lineSel = document.getElementById('lineFilter');
+    const protoSel = document.getElementById('protoFilter');
+    const featSel = document.getElementById('featureFilter');
+    const resetBtn = document.getElementById('resetProviderFilters');
+    const countText = document.getElementById('providerCountText');
+    const emptyBox = document.getElementById('providerEmptyState');
+    const cards = Array.from(document.querySelectorAll('.provider-card'));
+
+    if (!(qInput instanceof HTMLInputElement) || !(lineSel instanceof HTMLSelectElement) || !(protoSel instanceof HTMLSelectElement) || !(featSel instanceof HTMLSelectElement)) {
+      return;
+    }
+
+    function applyFilter() {
+      const q = qInput.value.trim().toLowerCase();
+      const line = lineSel.value;
+      const proto = protoSel.value;
+      const feat = featSel.value;
+      let visible = 0;
+
+      for (const c of cards) {
+        const name = c.getAttribute('data-name') || '';
+        const id = c.getAttribute('data-id') || '';
+        const cLine = c.getAttribute('data-line') || '';
+        const cProtos = (c.getAttribute('data-protos') || '').split(',');
+
+        let ok = true;
+        if (q && !name.includes(q) && !id.includes(q)) ok = false;
+        if (line !== 'all' && cLine !== line) ok = false;
+        if (proto !== 'all' && !cProtos.includes(proto)) ok = false;
+        if (feat === 'has_promo' && c.getAttribute('data-has-promo') !== 'true') ok = false;
+        if (feat === 'has_onetime' && c.getAttribute('data-has-onetime') !== 'true') ok = false;
+        if (feat === 'has_annual_total' && c.getAttribute('data-has-annual-total') !== 'true') ok = false;
+
+        c.style.display = ok ? '' : 'none';
+        if (ok) visible += 1;
+      }
+
+      if (countText) countText.textContent = `当前显示：${visible} / ${cards.length} 家正式品牌`;
+      if (emptyBox) emptyBox.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    [qInput, lineSel, protoSel, featSel].forEach((el) => {
+      el.addEventListener('input', applyFilter);
+      el.addEventListener('change', applyFilter);
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        qInput.value = '';
+        lineSel.value = 'all';
+        protoSel.value = 'all';
+        featSel.value = 'all';
+        applyFilter();
+      });
+    }
+  })();
+</script>

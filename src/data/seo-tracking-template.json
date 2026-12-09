@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "2027科学上网 (2027kexueshangwang.homes)",
+  "note": "Google Search Console & Bing Webmaster Tools 真实指标追踪数据结构；未接入线上监控前严禁填写虚构曝光、排名或点击数值。",
+  "trackingDimensions": {
+    "engines": ["google", "bing"],
+    "metrics": [
+      "impressions",
+      "clicks",
+      "ctr",
+      "avgPosition",
+      "goRedirectClicks",
+      "verifiedStatus"
+    ]
+  },
+  "defaultPendingBaseline": {
+    "googleImpressions": "待验证",
+    "googleClicks": "待验证",
+    "googleAvgPosition": "待验证",
+    "bingImpressions": "待验证",
+    "bingClicks": "待验证",
+    "bingAvgPosition": "待验证",
+    "affOutboundClicks": "待验证"
+  }
+}

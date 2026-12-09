@@ -1,0 +1,146 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ALL_ARTICLES, HUB_METADATA, getHubMeta } from '@/lib/articles';
+import { syncManifest } from '@/lib/data-store';
+import {
+  buildBreadcrumbSchema,
+  buildItemListSchema,
+  buildWebPageSchema,
+} from '@/lib/jsonld';
+import type { PageSeoMeta } from '@/types/seo';
+
+const seo: PageSeoMeta = {
+  title: '2027科学上网原创工程手册总目录：20 篇深度指南、协议与故障排查',
+  description:
+    '汇总 20 篇原创长文：涵盖月付/年付/买断成本精算、VLESS Reality/Hy2/Trojan 对比、Clash Verge Rev/FlClash/Shadowrocket 校验配置、DNS 泄漏与 403/TUN 排障。',
+  canonicalPath: '/articles/',
+  keywordTier: 'core_p0',
+  primaryKeyword: '2027科学上网技术教程目录',
+  lifecycle: {
+    publishedAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    verifiedAt: '2026-12-10',
+    verificationState: 'public_specs_verified',
+    dataSourceVersion: syncManifest.sourceVersion,
+  },
+};
+
+const breadcrumbs = [
+  { name: '首页工作台', path: '/' },
+  { name: '原创工程手册总目录', path: '/articles/' },
+];
+
+const schemas = [
+  buildWebPageSchema({
+    title: seo.title,
+    description: seo.description,
+    path: '/articles/',
+    pageType: 'CollectionPage',
+    dateModified: '2026-12-10',
+  }),
+  buildBreadcrumbSchema(breadcrumbs),
+  buildItemListSchema({
+    name: '2027科学上网 首批 20 篇原创深度内容',
+    items: ALL_ARTICLES.map((a) => ({ name: a.title, path: `/${a.hub}/${a.slug}/` })),
+  }),
+];
+
+const hubEntries = Object.entries(HUB_METADATA) as Array<[keyof typeof HUB_METADATA, (typeof HUB_METADATA)[keyof typeof HUB_METADATA]]>;
+---
+
+<BaseLayout seo={seo} schemas={schemas} breadcrumbs={breadcrumbs} activeNav="/articles/">
+  <section class="kx-hero" style="padding-block:2rem;">
+    <div class="kx-container">
+      <span class="kx-kicker">ORIGINAL SEO CONTENT CLUSTER · {ALL_ARTICLES.length} ARTICLES</span>
+      <h1 style="margin-top:0.75rem;">2027科学上网原创文章总目录（{ALL_ARTICLES.length} 篇）</h1>
+      <p class="kx-lead">
+        按五大主题集群组织全部原创工程手册，支持按栏目过滤或检索标题与主关键词。所有价格与优惠码数据实时同步自本地核验库，绝不抄袭旧文或编造测速指标。
+      </p>
+
+      <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
+        <button type="button" class="kx-pill-btn is-active article-hub-btn" data-hub="all">全部文章 ({ALL_ARTICLES.length})</button>
+        {hubEntries.map(([key, meta]) => (
+          <button type="button" class="kx-pill-btn article-hub-btn" data-hub={key}>
+            {meta.label}
+          </button>
+        ))}
+      </div>
+
+      <div style="margin-top:0.85rem;max-width:460px;">
+        <label for="articleSearch" class="sr-only">搜索文章标题或关键词</label>
+        <input id="articleSearch" class="kx-input" type="search" placeholder="搜索关键词或问题，如：年付、Hy2、SHA256、Cursor、403..." />
+      </div>
+    </div>
+  </section>
+
+  <section class="kx-section">
+    <div class="kx-container">
+      <div class="kx-grid-3" style="margin-bottom:1.75rem;">
+        {hubEntries.map(([key, meta]) => (
+          <a href={`/${key}/`} class="kx-card" style="text-decoration:none;border-top:3px solid var(--kx-navy);">
+            <span class="kx-badge kx-badge-cobalt">专题入口 /{key}/</span>
+            <h2 style="margin-top:0.5rem;font-size:1.05rem;">{meta.label}</h2>
+            <p style="margin-top:0.35rem;font-size:0.8rem;color:var(--kx-text-muted);">{meta.description}</p>
+          </a>
+        ))}
+      </div>
+
+      <div class="kx-grid-2" id="articlesGrid">
+        {ALL_ARTICLES.map((art) => (
+          <article
+            class="kx-card article-card"
+            data-hub={art.hub}
+            data-search={`${art.title} ${art.primaryKeyword} ${art.secondaryKeywords.join(' ')}`.toLowerCase()}
+          >
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <span class="kx-badge kx-badge-verify">{getHubMeta(art.hub).label}</span>
+              <span class="kx-mono" style="font-size:0.75rem;color:var(--kx-text-muted);">核验：{art.verifiedAt}</span>
+            </div>
+            <h3 style="margin-top:0.55rem;font-size:1.1rem;">
+              <a href={`/${art.hub}/${art.slug}/`}>{art.title}</a>
+            </h3>
+            <p style="margin-top:0.4rem;font-size:0.85rem;color:var(--kx-text-muted);line-height:1.58;">
+              {art.description}
+            </p>
+            <div style="margin-top:0.75rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;font-size:0.75rem;">
+              <span class="kx-mono" style="color:var(--kx-text-subtle);">主词：{art.primaryKeyword}</span>
+              <a href={`/${art.hub}/${art.slug}/`} class="kx-btn kx-btn-outline kx-btn-sm">阅读 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const btns = Array.from(document.querySelectorAll('.article-hub-btn'));
+    const qInput = document.getElementById('articleSearch');
+    const cards = Array.from(document.querySelectorAll('.article-card'));
+    let activeHub = 'all';
+
+    function filter() {
+      const q = (qInput instanceof HTMLInputElement ? qInput.value : '').trim().toLowerCase();
+      for (const c of cards) {
+        const hub = c.getAttribute('data-hub') || '';
+        const text = c.getAttribute('data-search') || '';
+        const ok = (activeHub === 'all' || hub === activeHub) && (!q || text.includes(q));
+        c.style.display = ok ? '' : 'none';
+      }
+    }
+
+    btns.forEach((b) => {
+      b.addEventListener('click', () => {
+        btns.forEach((x) => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        activeHub = b.getAttribute('data-hub') || 'all';
+        filter();
+      });
+    });
+
+    if (qInput) {
+      qInput.addEventListener('input', filter);
+    }
+  })();
+</script>

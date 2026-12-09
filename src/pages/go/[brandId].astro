@@ -1,0 +1,119 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { assertSafeAffTarget } from '@/lib/aff-guard';
+import {
+  affLinks,
+  resolveVerifiedPromoCode,
+  syncManifest,
+} from '@/lib/data-store';
+import type { PageSeoMeta } from '@/types/seo';
+
+export function getStaticPaths() {
+  const officialPaths = affLinks.officialBrandsAff.map((entry) => ({
+    params: { brandId: entry.brandId },
+    props: {
+      targetId: entry.brandId,
+      brandName: entry.brandName,
+      affiliateUrl: entry.affiliateUrl,
+      discountCode: resolveVerifiedPromoCode(entry.brandId),
+      isCandidate: false,
+      backPath: `/providers/${entry.brandId}/`,
+    },
+  }));
+
+  const candidatePaths = affLinks.candidateBrandsAff.map((cand) => ({
+    params: { brandId: cand.candidateId },
+    props: {
+      targetId: cand.candidateId,
+      brandName: cand.brandName,
+      affiliateUrl: cand.affiliateUrl,
+      discountCode: cand.discountCode,
+      isCandidate: true,
+      backPath: '/providers/candidates/',
+    },
+  }));
+
+  return [...officialPaths, ...candidatePaths];
+}
+
+interface Props {
+  targetId: string;
+  brandName: string;
+  affiliateUrl: string;
+  discountCode: string | null;
+  isCandidate: boolean;
+  backPath: string;
+}
+
+const { targetId, brandName, affiliateUrl, discountCode, isCandidate, backPath } = Astro.props;
+const safeAffiliateUrl = assertSafeAffTarget(targetId, affiliateUrl);
+
+const seo: PageSeoMeta = {
+  title: `安全中转至 ${brandName} 官方渠道`,
+  description: `正在通过 2027科学上网 站内安全中转页前往 ${brandName} 官方网站。本页禁止搜索引擎索引。`,
+  canonicalPath: `/go/${targetId}/`,
+  robots: 'noindex, nofollow',
+  lifecycle: {
+    publishedAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    verifiedAt: '2026-12-10',
+    verificationState: 'public_specs_verified',
+    dataSourceVersion: syncManifest.sourceVersion,
+  },
+};
+---
+
+<BaseLayout seo={seo} activeNav="/deals/">
+  <section class="kx-section">
+    <div class="kx-container" style="max-width:720px;">
+      <article class="kx-card" style="border-top:4px solid var(--kx-primary);">
+        <span class="kx-badge kx-badge-cobalt">OUTBOUND REDIRECT GATEWAY · NOINDEX</span>
+        <h1 style="margin-top:0.75rem;font-size:1.5rem;">即将前往：{brandName} 官方授权入口</h1>
+        <p style="margin-top:0.6rem;font-size:0.9rem;color:var(--kx-text-muted);">
+          您正通过 <strong>2027科学上网（2027kexueshangwang.homes）</strong> 站内安全中转页访问外部服务商。请核对以下商业披露与优惠信息：
+        </p>
+
+        {isCandidate && (
+          <div class="kx-callout kx-callout--pending" style="margin-top:1rem;">
+            <strong>候选观察提示：</strong>{brandName} 目前位于候选隔离观察区，尚未完成 20 家正式品牌参数收录，请自行核实其官网套餐与条款。
+          </div>
+        )}
+
+        <div class="kx-workbench-result" style="margin-top:1rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+            <span style="font-size:0.85rem;font-weight:650;">当前官方最新优惠码：</span>
+            {discountCode ? (
+              <button type="button" class="kx-promo-btn" data-code={discountCode}>
+                <span>{discountCode}</span>
+                <span data-copy-label aria-hidden="true">复制</span>
+              </button>
+            ) : (
+              <span class="kx-badge kx-badge-neutral">暂无专属优惠码（按官网标准价）</span>
+            )}
+          </div>
+          <div class="kx-mono" style="margin-top:0.65rem;font-size:0.75rem;color:var(--kx-text-muted);word-break:break-all;">
+            白名单校验目标：{safeAffiliateUrl}
+          </div>
+        </div>
+
+        <div class="kx-disclosure-bar" style="margin-top:1rem;">
+          <strong>商业推广与安全提示：</strong>本跳转链接已通过静态白名单校验（不支持动态参数重定向），包含合作推广参数且不会抬高服务商官方售价；初次体验建议优先从最小月付套餐测试本地网络稳定性，避免一次性购买长期大额年付。
+        </div>
+
+        <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <a
+            href={safeAffiliateUrl}
+            target="_blank"
+            rel="sponsored nofollow noopener noreferrer"
+            class="kx-btn kx-btn-primary"
+          >
+            确认前往 {brandName} 官网 →
+          </a>
+          <a href={backPath} class="kx-btn kx-btn-outline">
+            返回查看参数档案
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

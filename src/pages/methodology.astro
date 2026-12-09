@@ -1,0 +1,215 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { affLinks, dataIssuesLedger, plans, providers, syncManifest } from '@/lib/data-store';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildWebPageSchema,
+} from '@/lib/jsonld';
+import type { FaqEntry, PageSeoMeta } from '@/types/seo';
+
+const withCodesCount = affLinks.officialBrandsAff.filter((a) => Boolean(a.discountCode)).length;
+const withoutCodesCount = affLinks.officialBrandsAff.length - withCodesCount;
+const getLocalSha = (fileName: string) =>
+  syncManifest.localChecksums.find((item) => item.file.endsWith(fileName))?.sha256.slice(0, 16) ?? '待校验';
+
+const seo: PageSeoMeta = {
+  title: '数据核验、评测方法论与待验证标注标准（2027科学上网）',
+  description:
+    '完整公开 2027科学上网（2027kexueshangwang.homes）的只读数据源规格、五维数据门禁、单 GB 成本精算口径、未实测参数标注规则、商业推广披露与版本变更记录。',
+  canonicalPath: '/methodology/',
+  keywordTier: 'longtail_p2',
+  clusterId: 'cluster_security_privacy',
+  primaryKeyword: '2027科学上网评测方法与数据核验标准',
+  secondaryKeywords: ['机场单GB计算口径', '待验证实测状态说明'],
+  lifecycle: {
+    publishedAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    verifiedAt: '2026-12-10',
+    verificationState: 'public_specs_verified',
+    dataSourceVersion: syncManifest.sourceVersion,
+  },
+};
+
+const breadcrumbs = [
+  { name: '首页工作台', path: '/' },
+  { name: '数据核验与方法论', path: '/methodology/' },
+];
+
+const methodologyFaqs: FaqEntry[] = [
+  {
+    id: 'faq-method-pending',
+    clusterId: 'cluster_security_privacy',
+    question: '为什么站点中多处晚高峰测速与流媒体解锁显示「待验证」？',
+    answer:
+      '截至当前公开构建版本，本站尚未执行跨地区真实机房带宽测速与流媒体解锁拨测。依据工程真实性约束，凡未经实测采集的延迟、吞吐与解锁状态一律保留「待验证」，绝不用经验猜测或 AI 生成数值替代。',
+    targetKeywords: ['待验证实测状态说明'],
+    verifiedAt: '2026-12-10',
+  },
+  {
+    id: 'faq-method-quota',
+    clusterId: 'cluster_cost_decision',
+    question: '年付套餐的总流量与每月重置流量在统计时如何区分？',
+    answer:
+      '数据库对每条套餐强制区分 monthly_reset（按月重置）与 annual_total（整年总流量，如灵动云 99 元/70GB、暮光加速 109 元/70GB 整年方案）。单 GB 计算器在处理 annual_total 方案时，会用年付总价直接除以整年可用总 GB，而不会误乘以 12 个月。',
+    targetKeywords: ['机场单GB计算口径'],
+    verifiedAt: '2026-12-10',
+  },
+];
+
+const schemas = [
+  buildWebPageSchema({
+    title: seo.title,
+    description: seo.description,
+    path: '/methodology/',
+    dateModified: '2026-12-10',
+  }),
+  buildBreadcrumbSchema(breadcrumbs),
+  buildFaqSchema(methodologyFaqs),
+];
+---
+
+<BaseLayout seo={seo} schemas={schemas} breadcrumbs={breadcrumbs}>
+  <section class="kx-hero" style="padding-block:2.2rem;">
+    <div class="kx-container">
+      <span class="kx-kicker">METHODOLOGY &amp; DATA GOVERNANCE · {syncManifest.sourceVersion}</span>
+      <h1 style="margin-top:0.75rem;">数据核验规范、测试方法论与透明变更记录</h1>
+      <p class="kx-lead">
+        本站定位为工程参数核对工作台，所有结论区分<strong>公开静态规格已核</strong>与<strong>真机实测待验证</strong>两个独立状态，坚决拒绝虚构测速排名、伪造历史价格或硬编码失效优惠码。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.1rem;">
+        <a href="/about/" class="kx-btn kx-btn-outline">查看编审责任与纠错入口</a>
+        <a href="/providers/" class="kx-btn kx-btn-navy">浏览 {providers.length} 家品牌参数库</a>
+        <a href="/calculator/" class="kx-btn kx-btn-primary">打开单 GB 成本精算器</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="kx-section">
+    <div class="kx-container" style="display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;">
+      <article class="kx-card">
+        <h2>一、上游数据来源与只读隔离机制</h2>
+        <p style="margin-top:0.65rem;color:var(--kx-text-muted);">
+          本站核心结构化数据采用只读快照导入模式，当前运行版本为 <code>{syncManifest.sourceVersion}</code>（最近导入时间：<code>{syncManifest.importedAt}</code>）。每次构建前必须通过 5 项自动化数据门禁脚本校验，且全站 HTML 与静态资源均做 SHA-256 完整性记录：
+        </p>
+        <div class="kx-table-wrap" style="margin-top:1rem;">
+          <table class="kx-table">
+            <thead>
+              <tr>
+                <th>数据集模块</th>
+                <th>当前实测记录数</th>
+                <th>文件指纹（SHA-256 前 16 位）</th>
+                <th>治理约束说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>正式机场品牌库 (<code>providers.json</code>)</td>
+                <td><strong>{providers.length} 家</strong></td>
+                <td><code>{getLocalSha('providers.json')}...</code></td>
+                <td>仅收录完整核对商业基础参数的正式品牌</td>
+              </tr>
+              <tr>
+                <td>公开套餐明细库 (<code>plans.json</code>)</td>
+                <td><strong>{plans.length} 条</strong></td>
+                <td><code>{getLocalSha('plans.json')}...</code></td>
+                <td>强制校验 <code>monthly_reset</code>、<code>annual_total</code> 与一次性包周期口径</td>
+              </tr>
+              <tr>
+                <td>正式推广映射 (<code>aff-links.json</code>)</td>
+                <td><strong>{affLinks.officialBrandsAff.length} 家</strong></td>
+                <td><code>{getLocalSha('aff-links.json')}...</code></td>
+                <td>当前 {withCodesCount} 家含有效优惠码，{withoutCodesCount} 家如实标为暂无优惠码</td>
+              </tr>
+              <tr>
+                <td>候选隔离观察区 (<code>candidateBrandsAff</code>)</td>
+                <td><strong>{affLinks.candidateBrandsAff.length} 家</strong></td>
+                <td>独立字段隔离 + <code>noindex</code></td>
+                <td>云图机场、鲲鹏加速、瞬云机场仅作观察记录，严禁混入主榜推荐</td>
+              </tr>
+              <tr>
+                <td>历史口径差异台账 (<code>data-issues-ledger.json</code>)</td>
+                <td><strong>{dataIssuesLedger.totalIssuesCount} 条</strong></td>
+                <td><code>{getLocalSha('data-issues-ledger.json')}...</code></td>
+                <td>记录区间流量（快连 30～50GB）、闪跃动态定价及已淘汰旧优惠码排查清单</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="kx-card">
+        <h2>二、成本计算与「待验证」信息边界</h2>
+        <div class="kx-grid-2" style="margin-top:0.85rem;">
+          <div style="border:1px solid var(--kx-border);border-radius:var(--kx-radius-md);padding:1rem;background:var(--kx-bg);">
+            <h3 style="font-size:1.05rem;">1. 公开静态规格（已核验）</h3>
+            <ul style="margin:0.65rem 0 0;padding-left:1.2rem;display:grid;gap:0.4rem;font-size:0.92rem;">
+              <li>套餐标价：按官网/最新确认快照原值展示；闪跃加速标注「官网实时动态定价」，不填写固定起步月费。</li>
+              <li>单 GB 公式：月付 = 标价 ÷ 月重置 GB；<code>annual_total</code> 年付 = 年付总价 ÷ 整年总量 GB；区间值（如 30～50GB）展示区间上下限。</li>
+              <li>协议与客户端建议：仅基于公开标准与上游仓库维护状态编写（如 Clash Verge Rev、sing-box 公开规范）。</li>
+            </ul>
+          </div>
+          <div style="border:1px solid var(--kx-border);border-radius:var(--kx-radius-md);padding:1rem;background:var(--kx-bg);">
+            <h3 style="font-size:1.05rem;">2. 动态运行指标（标为「待验证」）</h3>
+            <ul style="margin:0.65rem 0 0;padding-left:1.2rem;display:grid;gap:0.4rem;font-size:0.92rem;">
+              <li>晚高峰峰值带宽、跨运营商丢包率与延迟抖动：当前均标注 <span class="kx-badge kx-badge-pending">待验证</span>，待建立多运营商探针实测后再补全实测数据与时间戳。</li>
+              <li>流媒体/AI 平台实时解锁状态：受出口 IP 轮换与风控策略影响较大，未实时拨测前不做「100% 稳定解锁」保证。</li>
+              <li>搜索排名与关键词流量：本站严禁编造虚构的月搜索量、关键词难度及排名预测。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="kx-card">
+        <h2>三、商业推广披露与安全中转标准</h2>
+        <p style="margin-top:0.65rem;">
+          本站通过 <code>/go/[brandId]/</code> 站内安全中转页统一收口所有品牌官方跳转，全站所有 <code>/go/</code> 页面均设置 <code>noindex, nofollow</code> 并排除在 Sitemap 之外，同时配置仅允许命中 <code>aff-links.json</code> 白名单源域名的严格校验，彻底杜绝开放重定向风险。用户通过推广链路购买不会产生任何额外加价；若某品牌官方无折扣码，本站绝不虚构「专属内部码」。
+        </p>
+      </article>
+
+      <article class="kx-card">
+        <h2>四、版本与核验更新日志</h2>
+        <div class="kx-table-wrap" style="margin-top:0.85rem;">
+          <table class="kx-table">
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>版本</th>
+                <th>核验与更新摘要</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>2026-12-10</code></td>
+                <td><code>v1.0-task05</code></td>
+                <td>完成全站生产前置审计、WCAG 2.2 AA 文本对比度修复、CSP 响应头补全、<code>/go/</code> 严格白名单加固及 20 篇原创指南事实复核。</td>
+              </tr>
+              <tr>
+                <td><code>2026-12-10</code></td>
+                <td><code>v0.4-task04</code></td>
+                <td>上线 20 篇独立原创技术与决策指南、5 大 Topic Cluster 专题页与客户端/协议/成本内链图谱。</td>
+              </tr>
+              <tr>
+                <td><code>2026-12-09</code></td>
+                <td><code>v0.2-task02</code></td>
+                <td>建立 <code>latest-confirmed-24</code> 只读数据快照、SHA-256 指纹校验及 27 条历史差异台账。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="kx-card">
+        <h2>常见问题解答</h2>
+        <div style="display:grid;gap:0.85rem;margin-top:0.85rem;">
+          {methodologyFaqs.map((faq) => (
+            <div style="border-left:3px solid var(--kx-cobalt);padding-left:0.9rem;">
+              <h3 style="font-size:1rem;">{faq.question}</h3>
+              <p style="margin-top:0.35rem;color:var(--kx-text-muted);font-size:0.93rem;">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

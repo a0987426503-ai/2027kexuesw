@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { affLinks, syncManifest } from '@/lib/data-store';
+import { buildBreadcrumbSchema, buildWebPageSchema } from '@/lib/jsonld';
+import type { PageSeoMeta } from '@/types/seo';
+
+const candidates = affLinks.candidateBrandsAff;
+
+const seo: PageSeoMeta = {
+  title: '候选品牌隔离观察区（不纳入 20 家正式榜单）',
+  description:
+    '展示来自最新 AFF 清单但尚未补齐套餐与协议核验的 3 家候选品牌，严格与 20 家正式品牌数据库隔离。',
+  canonicalPath: '/providers/candidates/',
+  robots: 'noindex, follow',
+  lifecycle: {
+    publishedAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    verifiedAt: '2026-12-10',
+    verificationState: 'pending_field_test',
+    dataSourceVersion: syncManifest.sourceVersion,
+  },
+};
+
+const breadcrumbs = [
+  { name: '首页工作台', path: '/' },
+  { name: '20家正式品牌库', path: '/providers/' },
+  { name: '候选品牌观察区', path: '/providers/candidates/' },
+];
+
+const schemas = [
+  buildWebPageSchema({
+    title: seo.title,
+    description: seo.description,
+    path: '/providers/candidates/',
+    dateModified: '2026-12-10',
+  }),
+  buildBreadcrumbSchema(breadcrumbs),
+];
+---
+
+<BaseLayout seo={seo} schemas={schemas} breadcrumbs={breadcrumbs} activeNav="/providers/">
+  <section class="kx-hero" style="padding-block:2rem;">
+    <div class="kx-container">
+      <span class="kx-kicker">CANDIDATE STAGING ZONE · NOINDEX ISOLATION</span>
+      <h1 style="margin-top:0.75rem;">候选品牌隔离观察区（{candidates.length} 家）</h1>
+      <p class="kx-lead">
+        以下 {candidates.length} 家品牌来自 24 条原始 AFF 记录（<code>latest-confirmed-24</code>），但因尚未补齐周期套餐、协议栈及售后边界资料，<strong>严格不混入 20 家正式品牌数据库、横向对比与成本算价</strong>，本页采用 <code>noindex, follow</code> 防薄内容策略。
+      </p>
+    </div>
+  </section>
+
+  <section class="kx-section">
+    <div class="kx-container">
+      <div class="kx-grid-3">
+        {candidates.map((cand) => (
+          <article class="kx-card" style="border-top:3px solid var(--kx-pending);">
+            <span class="kx-badge kx-badge-pending">候选观察状态 · 暂未入正式库</span>
+            <h2 style="margin-top:0.65rem;font-size:1.2rem;">{cand.brandName}</h2>
+            <ul style="list-style:none;padding:0;margin:0.75rem 0 0;display:grid;gap:0.4rem;font-size:0.85rem;color:var(--kx-text-muted);">
+              <li><strong>候选编号：</strong><span class="kx-mono">{cand.candidateId}</span></li>
+              <li><strong>原始记录序号：</strong>#{cand.rawRecordIndex}</li>
+              <li><strong>优惠码状态：</strong>{cand.discountCode ?? '未提供（null）'}</li>
+              <li><strong>套餐与协议资料：</strong><span class="kx-badge kx-badge-neutral">待采集补全</span></li>
+            </ul>
+            <div style="margin-top:1rem;">
+              <a href={`/go/${cand.candidateId}/`} rel="nofollow sponsored" class="kx-btn kx-btn-outline kx-btn-sm">
+                经中转查看官网（/go/{cand.candidateId}/）
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div style="margin-top:1.5rem;">
+        <a href="/providers/" class="kx-btn kx-btn-navy">← 返回 20 家正式品牌数据库</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

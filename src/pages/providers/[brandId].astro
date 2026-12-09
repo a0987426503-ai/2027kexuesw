@@ -1,0 +1,251 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  computePlanCostPerGb,
+  getPlansForProvider,
+  providers,
+  resolveVerifiedPromoCode,
+  syncManifest,
+} from '@/lib/data-store';
+import { buildNeutralProviderSummary } from '@/lib/provider-copy';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildProviderProductSchema,
+  buildWebPageSchema,
+} from '@/lib/jsonld';
+import type { FaqEntry, PageSeoMeta } from '@/types/seo';
+import type { ProviderRecord } from '@/types/data';
+
+export function getStaticPaths() {
+  return providers.map((provider) => ({
+    params: { brandId: provider.id },
+    props: { provider },
+  }));
+}
+
+interface Props {
+  provider: ProviderRecord;
+}
+
+const { provider } = Astro.props;
+const brandPlans = getPlansForProvider(provider.id);
+const verifiedCode = resolveVerifiedPromoCode(provider.id);
+const neutralSummary = buildNeutralProviderSummary(provider);
+const pagePath = `/providers/${provider.id}/`;
+
+const seo: PageSeoMeta = {
+  title: `${provider.name} 套餐参数、单GB成本与官方优惠码核验（2027）`,
+  description: neutralSummary,
+  canonicalPath: pagePath,
+  keywordTier: 'medium_p1',
+  primaryKeyword: `${provider.name}套餐与参数核验`,
+  secondaryKeywords: [`${provider.name}优惠码`, `${provider.name}单GB成本`],
+  lifecycle: {
+    publishedAt: '2026-12-10',
+    updatedAt: provider.dataUpdatedAt || '2026-12-10',
+    verifiedAt: '2026-12-10',
+    verificationState: 'public_specs_verified',
+    dataSourceVersion: syncManifest.sourceVersion,
+  },
+};
+
+const breadcrumbs = [
+  { name: '首页工作台', path: '/' },
+  { name: '20家正式品牌库', path: '/providers/' },
+  { name: provider.name, path: pagePath },
+];
+
+const brandFaqs: FaqEntry[] = [
+  {
+    id: `faq-${provider.id}-promo`,
+    clusterId: 'cluster_provider_specs',
+    question: `${provider.name} 当前是否有最新核验可用的官方优惠码？`,
+    answer: verifiedCode
+      ? `根据最新 confirmed-24 数据源核验，${provider.name} 当前对应官方优惠码为 ${verifiedCode}，建议通过站内 /go/${provider.id}/ 通道访问并在结账前核对当期折扣规则。`
+      : `最新 confirmed-24 数据源暂未提供 ${provider.name} 的专属优惠码，请直接按官网标准价格结算，切勿轻信第三方来路不明的假冒折扣码。`,
+    targetKeywords: [`${provider.name}优惠码`],
+    verifiedAt: '2026-12-10',
+  },
+  {
+    id: `faq-${provider.id}-test`,
+    clusterId: 'cluster_provider_specs',
+    question: `${provider.name} 的晚高峰速度、延迟和 AI 解锁表现如何？`,
+    answer:
+      `本站坚持实证透明原则，目前对 ${provider.name} 的速率、延迟、稳定性、流媒体与 AI 兼容性均标注为「待验证」。建议首次用户从最小周期月付档开始进行本地晚高峰 7 天实测后再作长持决定。`,
+    targetKeywords: [`${provider.name}评测`],
+    verifiedAt: '2026-12-10',
+  },
+];
+
+const schemas = [
+  buildWebPageSchema({
+    title: seo.title,
+    description: seo.description,
+    path: pagePath,
+    dateModified: '2026-12-10',
+  }),
+  buildBreadcrumbSchema(breadcrumbs),
+  buildProviderProductSchema({
+    provider,
+    plans: brandPlans,
+    description: neutralSummary,
+  }),
+  buildFaqSchema(brandFaqs),
+];
+---
+
+<BaseLayout seo={seo} schemas={schemas} breadcrumbs={breadcrumbs} activeNav="/providers/">
+  <section class="kx-hero" style="padding-block:2rem;">
+    <div class="kx-container">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;">
+        <div>
+          <span class="kx-kicker">PROVIDER DOSSIER · ID: {provider.id}</span>
+          <h1 style="margin-top:0.7rem;">{provider.name} 公开参数与套餐精算档案</h1>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+          {verifiedCode ? (
+            <button type="button" class="kx-promo-btn" data-code={verifiedCode}>
+              <span>最新优惠码: {verifiedCode}</span>
+              <span data-copy-label aria-hidden="true">复制</span>
+            </button>
+          ) : (
+            <span class="kx-badge kx-badge-neutral">暂无专属优惠码</span>
+          )}
+          <a href={`/go/${provider.id}/`} rel="nofollow sponsored" class="kx-btn kx-btn-primary">
+            前往 {provider.name} 官方通道 →
+          </a>
+        </div>
+      </div>
+
+      <p class="kx-lead" style="margin-top:0.85rem;">{neutralSummary}</p>
+
+      <div class="kx-eeat-strip" style="margin-top:1.25rem;">
+        <div class="kx-eeat-item kx-eeat-item--verify">
+          <span class="kx-eeat-label">标称线路与协议栈</span>
+          <span class="kx-eeat-val">{provider.lineTypeRaw} · {provider.protocols.join(' / ')}</span>
+        </div>
+        <div class="kx-eeat-item">
+          <span class="kx-eeat-label">起始月付参考</span>
+          <span class="kx-eeat-val">
+            {provider.id === 'shanyue' ? '官网实时动态定价' : `¥${provider.minMonthlyPrice} / 月起`}
+          </span>
+        </div>
+        <div class="kx-eeat-item kx-eeat-item--pending">
+          <span class="kx-eeat-label">本地实测核验状态</span>
+          <span class="kx-eeat-val">速率/延迟/AI 均标「待验证」</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kx-section">
+    <div class="kx-container">
+      <h2>1. 公开周期套餐与单 GB 成本精算（共 {brandPlans.length} 条）</h2>
+
+      {provider.id === 'shanyue' ? (
+        <div class="kx-callout kx-callout--pending" style="margin-top:1rem;">
+          <strong>官网实时动态弹性定价说明：</strong>
+          {provider.name} 在共享数据源中未配置固定静态套餐（<code>minMonthlyPrice: 0</code> 仅作动态占位，绝不代表免费服务）。请点击上方「前往官方通道」实时核对当期发售价格与流量规则。
+        </div>
+      ) : (
+        <div class="kx-table-wrap" style="margin-top:1rem;">
+          <table class="kx-table">
+            <thead>
+              <tr>
+                <th>套餐名称</th>
+                <th>计费周期</th>
+                <th>官方标价</th>
+                <th>流量口径与重置规则</th>
+                <th>折合单 GB 成本</th>
+                <th>备注说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              {brandPlans.map((plan) => {
+                const math = computePlanCostPerGb(plan);
+                const isRange = plan.name.includes('~');
+                return (
+                  <tr>
+                    <td><strong>{plan.name}</strong></td>
+                    <td class="kx-mono">{plan.period}</td>
+                    <td class="kx-mono">¥{plan.price}</td>
+                    <td>
+                      {plan.dataPeriod === 'annual_total' ? (
+                        <div>
+                          <span class="kx-badge kx-badge-pending">⚠ 整年总量 {plan.dataGb} GB（非每月重置）</span>
+                        </div>
+                      ) : isRange ? (
+                        <div>
+                          <span class="kx-badge kx-badge-pending">区间值 30～50GB（按下限 {plan.dataGb}GB 核算）</span>
+                        </div>
+                      ) : (
+                        <span>{math.quotaLabel}</span>
+                      )}
+                    </td>
+                    <td class="kx-mono">
+                      ¥{math.perGbCny}/GB
+                      {math.effectiveMonthlyPriceCny !== null && plan.period === 'year' && (
+                        <div style="font-size:0.75rem;color:var(--kx-text-muted);">
+                          折合 ¥{math.effectiveMonthlyPriceCny}/月
+                        </div>
+                      )}
+                    </td>
+                    <td style="font-size:0.8rem;color:var(--kx-text-muted);">
+                      {plan.note || '标准月重置/按周期生效'}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <div class="kx-grid-2" style="margin-top:1.5rem;">
+        <article class="kx-card">
+          <h3>2. 运行属性与售后核对口径</h3>
+          <ul style="list-style:none;padding:0;margin:0.75rem 0 0;display:grid;gap:0.5rem;font-size:0.875rem;">
+            <li><strong>收录起始年份：</strong>{provider.launchedYear}</li>
+            <li><strong>并发设备规则：</strong>{provider.deviceLimitType}</li>
+            <li><strong>客户端兼容：</strong>{provider.clientSupport}</li>
+            <li><strong>退款保障政策：</strong>{provider.refundPolicy}</li>
+            <li><strong>数据核对日期：</strong><span class="kx-mono">{provider.dataUpdatedAt}</span></li>
+          </ul>
+        </article>
+
+        <article class="kx-card">
+          <h3>3. 实测指标诚实披露（Pending Verification）</h3>
+          <ul style="list-style:none;padding:0;margin:0.75rem 0 0;display:grid;gap:0.5rem;font-size:0.875rem;">
+            <li><strong>晚高峰测速：</strong><span class="kx-badge kx-badge-pending">{provider.verification.speedTest}</span></li>
+            <li><strong>连接稳定性：</strong><span class="kx-badge kx-badge-pending">{provider.verification.stability}</span></li>
+            <li><strong>跨境延迟抖动：</strong><span class="kx-badge kx-badge-pending">{provider.verification.latency}</span></li>
+            <li><strong>流媒体解锁：</strong><span class="kx-badge kx-badge-pending">{provider.verification.streamingSupport}</span></li>
+            <li><strong>AI 工具兼容性：</strong><span class="kx-badge kx-badge-pending">{provider.verification.aiCompatibility}</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="kx-disclosure-bar" style="margin-top:1.25rem;">
+        <strong>商业推广披露：</strong>点击「前往官方通道」将通过站内中转页 <a href={`/go/${provider.id}/`} rel="nofollow sponsored">/go/{provider.id}/</a> 跳转并附带合作推广参数，不会增加您的官方订阅费用。建议进一步结合 <a href="/compare/">套餐横向对比</a> 与 <a href="/calculator/">单 GB 成本计算器</a> 评估预算。
+      </div>
+
+      <div style="margin-top:1.5rem;">
+        <h2>4. {provider.name} 常见问题（FAQ）</h2>
+        <div class="kx-faq-list" style="margin-top:0.85rem;">
+          {brandFaqs.map((faq, idx) => (
+            <div class="kx-faq-item">
+              <button type="button" class="kx-faq-trigger" aria-expanded={idx === 0 ? 'true' : 'false'}>
+                <span>{faq.question}</span>
+                <span class="kx-mono" data-faq-icon>{idx === 0 ? '−' : '+'}</span>
+              </button>
+              <div class="kx-faq-panel" hidden={idx !== 0}>
+                {faq.answer}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

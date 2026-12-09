@@ -1,0 +1,344 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  computePlanCostPerGb,
+  getProviderById,
+  plans,
+  providers,
+  resolveVerifiedPromoCode,
+  syncManifest,
+} from '@/lib/data-store';
+import {
+  buildBreadcrumbSchema,
+  buildDatasetSchema,
+  buildWebPageSchema,
+} from '@/lib/jsonld';
+import type { PageSeoMeta } from '@/types/seo';
+
+const seo: PageSeoMeta = {
+  title: '57 条机场套餐筛选与多品牌横向对比工作台（2027）',
+  description:
+    '按周期、价格上限与流量配额筛选 57 条真实套餐，并支持自选品牌横向并排比较。严格区分年付整年总量与每月重置，如实标注 30～50GB 区间与动态定价。',
+  canonicalPath: '/compare/',
+  keywordTier: 'core_p0',
+  primaryKeyword: '2027靠谱机场品牌对比',
+  secondaryKeywords: ['月付15元到25元机场套餐有哪些', '300GB以上大流量机场套餐横向对比'],
+  lifecycle: {
+    publishedAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    verifiedAt: '2026-12-10',
+    verificationState: 'public_specs_verified',
+    dataSourceVersion: syncManifest.sourceVersion,
+  },
+};
+
+const breadcrumbs = [
+  { name: '首页工作台', path: '/' },
+  { name: '套餐筛选与对比', path: '/compare/' },
+];
+
+const schemas = [
+  buildWebPageSchema({
+    title: seo.title,
+    description: seo.description,
+    path: '/compare/',
+    dateModified: '2026-12-10',
+  }),
+  buildBreadcrumbSchema(breadcrumbs),
+  buildDatasetSchema({
+    name: '2027科学上网 57 条套餐对比数据集',
+    description: '涵盖月付 34 条、年付 17 条（含 2 条 annual_total）、一次性不限时 6 条的公开参数对照。',
+    path: '/compare/',
+    dateModified: '2026-12-10',
+  }),
+];
+
+const enrichedPlans = plans.map((pl) => {
+  const brand = getProviderById(pl.brandId);
+  const math = computePlanCostPerGb(pl);
+  const code = resolveVerifiedPromoCode(pl.brandId);
+  return {
+    ...pl,
+    brandName: brand?.name || pl.brandId,
+    lineTypeRaw: brand?.lineTypeRaw || '',
+    protocols: brand?.protocols || [],
+    perGbCny: math.perGbCny,
+    effectiveMonthlyPriceCny: math.effectiveMonthlyPriceCny,
+    quotaLabel: math.quotaLabel,
+    promoCode: code,
+    isRangeQuota: pl.name.includes('~'),
+  };
+});
+
+const sideBySideData = providers.map((p) => ({
+  id: p.id,
+  name: p.name,
+  line: p.lineTypeRaw,
+  protocols: p.protocols.join('/'),
+  minPrice: p.id === 'shanyue' ? '官网实时动态定价' : `¥${p.minMonthlyPrice}/月起`,
+  plansSummary: p.plansSummary,
+  code: resolveVerifiedPromoCode(p.id),
+  speedTest: p.verification.speedTest,
+}));
+---
+
+<BaseLayout seo={seo} schemas={schemas} breadcrumbs={breadcrumbs} activeNav="/compare/">
+  <section class="kx-hero" style="padding-block:2rem;">
+    <div class="kx-container">
+      <span class="kx-kicker">PLAN FILTER &amp; SIDE-BY-SIDE COMPARE · 57 PLANS</span>
+      <h1 style="margin-top:0.75rem;">57 条套餐多维筛选与品牌交互对比</h1>
+      <p class="kx-lead">
+        实时过滤 19 家固定套餐品牌的 {plans.length} 条周期方案；<a href="/providers/shanyue/">闪跃（shanyue）</a> 采用官网实时动态弹性定价（0 条静态套餐），不纳入静态最低价排序以避免误导。
+      </p>
+
+      <div class="kx-toolbar-grid" style="margin-top:1.25rem;">
+        <div>
+          <label for="compareQuery" class="kx-label">筛选品牌中文名 / ID / 套餐名</label>
+          <input id="compareQuery" class="kx-input" type="search" placeholder="如：环球梯、不限时、70GB、jilian..." />
+        </div>
+        <div>
+          <label for="comparePeriod" class="kx-label">套餐周期</label>
+          <select id="comparePeriod" class="kx-select">
+            <option value="all">全部周期 (57)</option>
+            <option value="month">月付 (34)</option>
+            <option value="year">年付 (17)</option>
+            <option value="one_time">一次性不限时 (6)</option>
+          </select>
+        </div>
+        <div>
+          <label for="compareMaxPrice" class="kx-label">最高价格上限（元）</label>
+          <select id="compareMaxPrice" class="kx-select">
+            <option value="9999">不限价格</option>
+            <option value="20">≤ 20 元</option>
+            <option value="30">≤ 30 元</option>
+            <option value="100">≤ 100 元</option>
+            <option value="200">≤ 200 元</option>
+          </select>
+        </div>
+        <div>
+          <label for="compareMinGb" class="kx-label">最低标称流量（GB）</label>
+          <select id="compareMinGb" class="kx-select">
+            <option value="0">不限流量</option>
+            <option value="60">≥ 60 GB</option>
+            <option value="120">≥ 120 GB</option>
+            <option value="150">≥ 150 GB</option>
+            <option value="300">≥ 300 GB</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:0.75rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+        <span id="compareCountLabel" class="kx-mono" style="font-size:0.85rem;">显示：{enrichedPlans.length} / {enrichedPlans.length} 条套餐</span>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <label for="compareSort" style="font-size:0.8rem;font-weight:600;">排序：</label>
+          <select id="compareSort" class="kx-select" style="width:auto;min-height:34px;">
+            <option value="default">默认顺序</option>
+            <option value="price_asc">总价从低到高</option>
+            <option value="pergb_asc">单GB成本从低到高</option>
+            <option value="gb_desc">标称流量从高到低</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 57 条套餐明细筛选表 -->
+  <section class="kx-section">
+    <div class="kx-container">
+      <div class="kx-table-wrap">
+        <table class="kx-table" id="comparePlansTable">
+          <thead>
+            <tr>
+              <th>品牌（线路）</th>
+              <th>套餐名称</th>
+              <th>周期与重置模式</th>
+              <th>标称价格</th>
+              <th>标称流量</th>
+              <th>折合单 GB</th>
+              <th>核验优惠码</th>
+              <th>中转通道</th>
+            </tr>
+          </thead>
+          <tbody id="comparePlansBody">
+            {enrichedPlans.map((pl) => (
+              <tr
+                data-search={`${pl.brandName} ${pl.brandId} ${pl.name}`.toLowerCase()}
+                data-period={pl.period}
+                data-price={pl.price}
+                data-gb={pl.dataGb}
+                data-pergb={pl.perGbCny}
+              >
+                <td>
+                  <a href={`/providers/${pl.brandId}/`} style="font-weight:700;">{pl.brandName}</a>
+                  <div class="kx-mono" style="font-size:0.72rem;color:var(--kx-text-muted);">{pl.lineTypeRaw}</div>
+                </td>
+                <td><strong>{pl.name}</strong></td>
+                <td>
+                  {pl.dataPeriod === 'annual_total' ? (
+                    <span class="kx-badge kx-badge-pending">年付 · 整年总量（非月重置）</span>
+                  ) : pl.dataPeriod === 'lifetime_quota' ? (
+                    <span class="kx-badge kx-badge-cobalt">一次性不限时买断</span>
+                  ) : pl.period === 'year' ? (
+                    <span class="kx-badge kx-badge-verify">年付 · 每月重置</span>
+                  ) : (
+                    <span class="kx-badge kx-badge-neutral">月付 · 每月重置</span>
+                  )}
+                </td>
+                <td class="kx-mono">¥{pl.price}</td>
+                <td class="kx-mono">
+                  {pl.isRangeQuota ? (
+                    <span class="kx-badge kx-badge-pending">30～50 GB（按 30GB 算）</span>
+                  ) : (
+                    `${pl.dataGb} GB`
+                  )}
+                </td>
+                <td class="kx-mono">¥{pl.perGbCny}/GB</td>
+                <td>
+                  {pl.promoCode ? (
+                    <button type="button" class="kx-promo-btn" data-code={pl.promoCode}>
+                      <span>{pl.promoCode}</span>
+                      <span data-copy-label aria-hidden="true">复制</span>
+                    </button>
+                  ) : (
+                    <span class="kx-badge kx-badge-neutral">暂无优惠码</span>
+                  )}
+                </td>
+                <td>
+                  <a href={`/go/${pl.brandId}/`} rel="nofollow sponsored" class="kx-btn kx-btn-outline kx-btn-sm">
+                    直达
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 交互式多品牌并排对照工作台 -->
+      <div style="margin-top:2.25rem;" id="brandSideBySide">
+        <span class="kx-badge kx-badge-cobalt">SIDE-BY-SIDE MATRIX</span>
+        <h2 style="margin-top:0.45rem;">多品牌并排对比选择器（勾选 2–4 家对比核心参数）</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.85rem;" id="brandCheckboxes">
+          {sideBySideData.map((b, idx) => (
+            <label class="kx-pill-btn" style="display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;">
+              <input type="checkbox" value={b.id} checked={idx < 3} class="compare-brand-cb" />
+              <span>{b.name}</span>
+            </label>
+          ))}
+        </div>
+
+        <div class="kx-table-wrap" style="margin-top:1rem;">
+          <table class="kx-table">
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>标称线路与协议</th>
+                <th>月付起步参考</th>
+                <th>套餐概要</th>
+                <th>最新优惠码</th>
+                <th>实测状态</th>
+                <th>直达与档案</th>
+              </tr>
+            </thead>
+            <tbody id="sideBySideBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="kx-disclosure-bar" style="margin-top:1.25rem;">
+        <strong>动态定价与区间说明：</strong>闪跃（<code>shanyue</code>）采用官网实时动态定价未列入上方 57 条静态套餐表；快狸（<code>kuaili</code>）区间流量 <code>30～50GB</code> 均按保守下限 30GB 算价且保留区间提示。进一步精确核算请前往 <a href="/calculator/">单 GB 成本计算器</a>。
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script id="sideBySideJson" type="application/json" set:html={JSON.stringify(sideBySideData)}></script>
+
+<script is:inline>
+  (() => {
+    const qInput = document.getElementById('compareQuery');
+    const periodSel = document.getElementById('comparePeriod');
+    const priceSel = document.getElementById('compareMaxPrice');
+    const gbSel = document.getElementById('compareMinGb');
+    const sortSel = document.getElementById('compareSort');
+    const tbody = document.getElementById('comparePlansBody');
+    const countLabel = document.getElementById('compareCountLabel');
+
+    if (tbody && qInput instanceof HTMLInputElement && periodSel instanceof HTMLSelectElement && priceSel instanceof HTMLSelectElement && gbSel instanceof HTMLSelectElement && sortSel instanceof HTMLSelectElement) {
+      const originalRows = Array.from(tbody.querySelectorAll('tr'));
+
+      function updatePlansTable() {
+        const q = qInput.value.trim().toLowerCase();
+        const period = periodSel.value;
+        const maxP = Number(priceSel.value);
+        const minGb = Number(gbSel.value);
+        const sort = sortSel.value;
+
+        let filtered = originalRows.filter((tr) => {
+          const s = tr.getAttribute('data-search') || '';
+          const p = tr.getAttribute('data-period') || '';
+          const pr = Number(tr.getAttribute('data-price') || 0);
+          const gb = Number(tr.getAttribute('data-gb') || 0);
+          if (q && !s.includes(q)) return false;
+          if (period !== 'all' && p !== period) return false;
+          if (pr > maxP) return false;
+          if (gb < minGb) return false;
+          return true;
+        });
+
+        if (sort === 'price_asc') {
+          filtered.sort((a, b) => Number(a.getAttribute('data-price')) - Number(b.getAttribute('data-price')));
+        } else if (sort === 'pergb_asc') {
+          filtered.sort((a, b) => Number(a.getAttribute('data-pergb')) - Number(b.getAttribute('data-pergb')));
+        } else if (sort === 'gb_desc') {
+          filtered.sort((a, b) => Number(b.getAttribute('data-gb')) - Number(a.getAttribute('data-gb')));
+        }
+
+        originalRows.forEach((tr) => { tr.style.display = 'none'; });
+        filtered.forEach((tr) => {
+          tr.style.display = '';
+          tbody.appendChild(tr);
+        });
+        if (countLabel) {
+          countLabel.textContent = `显示：${filtered.length} / ${originalRows.length} 条套餐`;
+        }
+      }
+
+      [qInput, periodSel, priceSel, gbSel, sortSel].forEach((el) => {
+        el.addEventListener('input', updatePlansTable);
+        el.addEventListener('change', updatePlansTable);
+      });
+    }
+
+    // 并排对比选择器
+    const rawDataEl = document.getElementById('sideBySideJson');
+    const sideBody = document.getElementById('sideBySideBody');
+    const cbs = Array.from(document.querySelectorAll('.compare-brand-cb'));
+    if (rawDataEl && sideBody && cbs.length > 0) {
+      const brandMap = new Map(JSON.parse(rawDataEl.textContent || '[]').map((b) => [b.id, b]));
+      function renderSideBySide() {
+        const selected = cbs.filter((cb) => cb instanceof HTMLInputElement && cb.checked).map((cb) => cb.value).slice(0, 4);
+        sideBody.innerHTML = selected.map((id) => {
+          const b = brandMap.get(id);
+          if (!b) return '';
+          const codeHtml = b.code
+            ? `<button type="button" class="kx-promo-btn" data-code="${b.code}"><span>${b.code}</span><span data-copy-label aria-hidden="true">复制</span></button>`
+            : '<span class="kx-badge kx-badge-neutral">暂无优惠码</span>';
+          const provHref = '/providers/' + b.id + '/';
+          const goHref = '/go/' + b.id + '/';
+          return '<tr>' +
+            '<td><strong>' + b.name + '</strong><div class="kx-mono" style="font-size:0.72rem;color:var(--kx-text-muted);">' + b.id + '</div></td>' +
+            '<td class="kx-mono" style="font-size:0.8rem;">' + b.line + ' · ' + b.protocols + '</td>' +
+            '<td class="kx-mono">' + b.minPrice + '</td>' +
+            '<td style="font-size:0.8125rem;max-width:260px;">' + b.plansSummary + '</td>' +
+            '<td>' + codeHtml + '</td>' +
+            '<td><span class="kx-badge kx-badge-pending">' + b.speedTest + '</span></td>' +
+            '<td><a href="' + provHref + '" class="kx-btn kx-btn-outline kx-btn-sm">详情</a> <a href="' + goHref + '" rel="nofollow sponsored" class="kx-btn kx-btn-navy kx-btn-sm">直达</a></td>' +
+            '</tr>';
+        }).join('');
+      }
+      cbs.forEach((cb) => cb.addEventListener('change', renderSideBySide));
+      renderSideBySide();
+    }
+  })();
+</script>

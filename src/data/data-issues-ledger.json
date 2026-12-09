@@ -1,0 +1,453 @@
+{
+  "generatedAt": "2026-12-09T17:00:38.904Z",
+  "sourceVersion": "latest-confirmed-24",
+  "totalIssuesCount": 27,
+  "issues": [
+    {
+      "issueId": "ISSUE-AFF-DIFF-dalaoyun",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "dalaoyun",
+      "brandName": "大佬云",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa",
+        "historicalAffiliateUrl": "https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa",
+        "currentDiscountCode": "dly88",
+        "historicalPromoCode": "dly888",
+        "hasMissingQuestionMarkInHistorical": false
+      },
+      "affectedScope": "品牌跳转映射 /go/dalaoyun/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-AFF-DIFF-yunjixiexian",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "yunjixiexian",
+      "brandName": "云界线",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://pps12.yunjiexianaff.com/#/?code=6Y9vSMcc",
+        "historicalAffiliateUrl": "https://pp01.yunjixiexianaft.com/#/?code=6Y9vSMcc",
+        "currentDiscountCode": "yjx888",
+        "historicalPromoCode": "yjx888",
+        "hasMissingQuestionMarkInHistorical": false
+      },
+      "affectedScope": "品牌跳转映射 /go/yunjixiexian/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-COPY-shenxingjiasu",
+      "severity": "high",
+      "category": "historical_promo_residue_in_summary",
+      "brandId": "shenxingjiasu",
+      "brandName": "神行加速",
+      "preservedOriginalValues": {
+        "currentDiscountCode": "sx0077",
+        "historicalPromoCode": "xs0077",
+        "rawHighlightSummaryExcerpt": "持续平稳运营三年的专线机场代表，全系采用 IEPL 企业专网搭配 VLESS 加密协议。月付 23 元起 120GB，96 元/年特惠档每月重置 60GB，结账使用优惠码 xs0077 即可降低首购门槛，在连续远程会议和跨区代码拉取中表现平稳。"
+      },
+      "affectedScope": "品牌简介原文 (shenxingjiasu)",
+      "recommendation": "新站正文严禁复用 rawHighlightSummary，前端优惠码统一从 aff-links.json 渲染 (sx0077)，待内容上线前重写独立简介。",
+      "status": "open_preserved_original"
+    },
+    {
+      "issueId": "ISSUE-AFF-DIFF-shenxingjiasu",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "shenxingjiasu",
+      "brandName": "神行加速",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://pps123.shenxingaff.com/#/?code=6tQ7zHUc",
+        "historicalAffiliateUrl": "https://pps123.shenxingaff.com/#/?code=6tQ7zHuC",
+        "currentDiscountCode": "sx0077",
+        "historicalPromoCode": "xs0077",
+        "hasMissingQuestionMarkInHistorical": false
+      },
+      "affectedScope": "品牌跳转映射 /go/shenxingjiasu/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-AFF-DIFF-liulianyuan",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "liulianyuan",
+      "brandName": "榴莲云",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://pps123.liulianyunaff.com/#/?code=MsZP3u7G",
+        "historicalAffiliateUrl": "https://123pp01.liulianyunaft.com/#/?code=MsZP3u7G",
+        "currentDiscountCode": "ll88",
+        "historicalPromoCode": "ll88",
+        "hasMissingQuestionMarkInHistorical": false
+      },
+      "affectedScope": "品牌跳转映射 /go/liulianyuan/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-COPY-shandianshu",
+      "severity": "high",
+      "category": "historical_promo_residue_in_summary",
+      "brandId": "shandianshu",
+      "brandName": "闪电鼠",
+      "preservedOriginalValues": {
+        "currentDiscountCode": "sds88",
+        "historicalPromoCode": "sd88",
+        "rawHighlightSummaryExcerpt": "深耕 2024 至 2027 周期的轻量化专线方案，IEPL 传输底座结合全系 VLESS 协议对移动端与桌面端耗电控制优异。月付 22 元享 120GB，96 元/年特惠套餐折合月均 8 元，配合优惠码 sd88 适合追求低延迟响应的日常办公用户。"
+      },
+      "affectedScope": "品牌简介原文 (shandianshu)",
+      "recommendation": "新站正文严禁复用 rawHighlightSummary，前端优惠码统一从 aff-links.json 渲染 (sds88)，待内容上线前重写独立简介。",
+      "status": "open_preserved_original"
+    },
+    {
+      "issueId": "ISSUE-AFF-DIFF-shandianshu",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "shandianshu",
+      "brandName": "闪电鼠",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB",
+        "historicalAffiliateUrl": "https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB",
+        "currentDiscountCode": "sds88",
+        "historicalPromoCode": "sd88",
+        "hasMissingQuestionMarkInHistorical": false
+      },
+      "affectedScope": "品牌跳转映射 /go/shandianshu/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-COPY-jilian",
+      "severity": "high",
+      "category": "historical_promo_residue_in_summary",
+      "brandId": "jilian",
+      "brandName": "极连云",
+      "preservedOriginalValues": {
+        "currentDiscountCode": "JLY888",
+        "historicalPromoCode": "ji8888",
+        "rawHighlightSummaryExcerpt": "2027 便宜月付试线标杆代表：入门档仅需 9.9 元/月即提供 60GB IPLC/IEPL 双专网流量，18 元 100GB 与 30.5 元 200GB 阶梯明晰，全线采用兼容性极佳的 Trojan 协议，使用优惠码 ji8888 可享极致性价比轻量接入。"
+      },
+      "affectedScope": "品牌简介原文 (jilian)",
+      "recommendation": "新站正文严禁复用 rawHighlightSummary，前端优惠码统一从 aff-links.json 渲染 (JLY888)，待内容上线前重写独立简介。",
+      "status": "open_preserved_original"
+    },
+    {
+      "issueId": "ISSUE-AFF-DIFF-jilian",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "jilian",
+      "brandName": "极连云",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://haozevpn.jlyvipaff.com/#/?code=jwCMOvQO",
+        "historicalAffiliateUrl": "https://guangs.jlyvipaff.com/#/?code=VM1rKGUu",
+        "currentDiscountCode": "JLY888",
+        "historicalPromoCode": "ji8888",
+        "hasMissingQuestionMarkInHistorical": false
+      },
+      "affectedScope": "品牌跳转映射 /go/jilian/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-AFF-DIFF-yinxingren",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "yinxingren",
+      "brandName": "隐形人",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://rfadteb.invisibleattt.sbs/#/?code=eoNgb3g7",
+        "historicalAffiliateUrl": "https://rfadteb.invisibleattt.sbs/#/?code=eoNgb3g7",
+        "currentDiscountCode": null,
+        "historicalPromoCode": "yxr888",
+        "hasMissingQuestionMarkInHistorical": false
+      },
+      "affectedScope": "品牌跳转映射 /go/yinxingren/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-AFF-DIFF-feiv",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "feiv",
+      "brandName": "飞V",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://5qf0zkp6ut.flyvttt.sbs/#/?code=gpjPGyNB",
+        "historicalAffiliateUrl": "https://5qf0zkp6ut.flyvttt.sbs/#/?code=gpjPGyNB",
+        "currentDiscountCode": null,
+        "historicalPromoCode": "fv88",
+        "hasMissingQuestionMarkInHistorical": false
+      },
+      "affectedScope": "品牌跳转映射 /go/feiv/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-AFF-DIFF-lingdongyun",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "lingdongyun",
+      "brandName": "灵动云",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://eascaa.lingdongyunttt.homes/#/?code=RpGCuoDH",
+        "historicalAffiliateUrl": "https://eascaa.lingdongyunttt.homes/#/?code=RpGCuoDH",
+        "currentDiscountCode": null,
+        "historicalPromoCode": "ld888",
+        "hasMissingQuestionMarkInHistorical": false
+      },
+      "affectedScope": "品牌跳转映射 /go/lingdongyun/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-AFF-DIFF-tiziyun",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "tiziyun",
+      "brandName": "梯子云",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://hbgfko.ladderttt.sbs/#/?code=Sp0UiVhB",
+        "historicalAffiliateUrl": "https://hbgfko.ladderttt.sbs/#/?code=Sp0UiVhB",
+        "currentDiscountCode": null,
+        "historicalPromoCode": "tzy888",
+        "hasMissingQuestionMarkInHistorical": false
+      },
+      "affectedScope": "品牌跳转映射 /go/tiziyun/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-AFF-DIFF-muguangjiasu",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "muguangjiasu",
+      "brandName": "暮光加速",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://wfsdaz.twilightttt.sbs/#/?code=JSEqkYiV",
+        "historicalAffiliateUrl": "https://wfsdaz.twilightttt.sbs/#/?code=JSEqkYiV",
+        "currentDiscountCode": null,
+        "historicalPromoCode": "mm88",
+        "hasMissingQuestionMarkInHistorical": false
+      },
+      "affectedScope": "品牌跳转映射 /go/muguangjiasu/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-AFF-DIFF-langwang",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "langwang",
+      "brandName": "浪网",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://nasitj.wavenetttt.sbs/#/?code=eX0eW9FH",
+        "historicalAffiliateUrl": "https://nasitj.wavenetttt.sbs/#/?code=eX0eW9FH",
+        "currentDiscountCode": null,
+        "historicalPromoCode": "lw888",
+        "hasMissingQuestionMarkInHistorical": false
+      },
+      "affectedScope": "品牌跳转映射 /go/langwang/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-COPY-kexin",
+      "severity": "high",
+      "category": "historical_promo_residue_in_summary",
+      "brandId": "kexin",
+      "brandName": "可信云",
+      "preservedOriginalValues": {
+        "currentDiscountCode": "kxy80",
+        "historicalPromoCode": "kkk333",
+        "rawHighlightSummaryExcerpt": "2024 年起稳步运维的轻量入口 IPLC/IEPL 专线机场。15 元小包 60GB 与 25 元基础 150GB 分级合理，年付礼包 96 元/年提供每月 60GB 重置流量，配合优惠码 kkk333 兼顾老牌可靠性与低试错成本。"
+      },
+      "affectedScope": "品牌简介原文 (kexin)",
+      "recommendation": "新站正文严禁复用 rawHighlightSummary，前端优惠码统一从 aff-links.json 渲染 (kxy80)，待内容上线前重写独立简介。",
+      "status": "open_preserved_original"
+    },
+    {
+      "issueId": "ISSUE-AFF-DIFF-kexin",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "kexin",
+      "brandName": "可信云",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://everett7623.kosingaff.com/#/?code=sFKkfEYs",
+        "historicalAffiliateUrl": "https://everett7623.kosingaff.com/#/?code=MABPRm7J",
+        "currentDiscountCode": "kxy80",
+        "historicalPromoCode": "kkk333",
+        "hasMissingQuestionMarkInHistorical": false
+      },
+      "affectedScope": "品牌跳转映射 /go/kexin/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-COPY-sujie",
+      "severity": "high",
+      "category": "historical_promo_residue_in_summary",
+      "brandId": "sujie",
+      "brandName": "速界",
+      "preservedOriginalValues": {
+        "currentDiscountCode": "sujie888",
+        "historicalPromoCode": "sss1111",
+        "rawHighlightSummaryExcerpt": "自 2024 年运行至今的低门槛专线梯队成员，提供 15 元 50GB 体验月付及 90 元/年每月 70GB 高性价比年包，全系 VLESS 协议与优惠码 sss1111 十分适合查文献、文档协作等轻量化高频场景。"
+      },
+      "affectedScope": "品牌简介原文 (sujie)",
+      "recommendation": "新站正文严禁复用 rawHighlightSummary，前端优惠码统一从 aff-links.json 渲染 (sujie888)，待内容上线前重写独立简介。",
+      "status": "open_preserved_original"
+    },
+    {
+      "issueId": "ISSUE-AFF-DIFF-sujie",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "sujie",
+      "brandName": "速界",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://pygllc.speedworldaff.cc/#/?code=kcoensXG",
+        "historicalAffiliateUrl": "https://pygllc.speedworldaff.cc/#/code=f3fRpBfX",
+        "currentDiscountCode": "sujie888",
+        "historicalPromoCode": "sss1111",
+        "hasMissingQuestionMarkInHistorical": true
+      },
+      "affectedScope": "品牌跳转映射 /go/sujie/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-AFF-DIFF-bianyuan",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "bianyuan",
+      "brandName": "边缘节点",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://wep.edgenovaaff.com/#/?code=mLLL6h6F",
+        "historicalAffiliateUrl": "https://wep.edgenovaaff.com/#/?code=nr2kdl68",
+        "currentDiscountCode": "xk808",
+        "historicalPromoCode": "xk808",
+        "hasMissingQuestionMarkInHistorical": false
+      },
+      "affectedScope": "品牌跳转映射 /go/bianyuan/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-AFF-DIFF-kuaili",
+      "severity": "medium",
+      "category": "aff_or_promo_changed_from_historical",
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "preservedOriginalValues": {
+        "currentAffiliateUrl": "https://fanxiaobin.kuailiaff.com/#/?code=e0cAmK7F",
+        "historicalAffiliateUrl": "https://fanxiaobin.kuailiaff.com/#/?code=MOD3Jbg2",
+        "currentDiscountCode": "kl888",
+        "historicalPromoCode": null,
+        "hasMissingQuestionMarkInHistorical": false
+      },
+      "affectedScope": "品牌跳转映射 /go/kuaili/ 与优惠码展示",
+      "recommendation": "严格以 latest-confirmed-24 最新链接为准，禁止回退历史链接；无优惠码项前端明确标注“暂无优惠码”，并周期性探针验证可达性。",
+      "status": "tracked_using_latest_confirmed"
+    },
+    {
+      "issueId": "ISSUE-PERIOD-lingdongyun-annual-70g-year",
+      "severity": "high",
+      "category": "annual_total_quota_semantics",
+      "brandId": "lingdongyun",
+      "brandName": "灵动云",
+      "preservedOriginalValues": {
+        "planId": "lingdongyun-annual-70g-year",
+        "planName": "年付 70GB/年",
+        "price": 99,
+        "dataGb": 70,
+        "dataPeriod": "annual_total"
+      },
+      "affectedScope": "套餐展示卡片、算价器 (/calculator/) 与年付对比文章",
+      "recommendation": "前端必须显式渲染“整年总计流量（非每月重置）”警示徽章，算价逻辑按 price / dataGb 计费，严禁除以 12 月流量。",
+      "status": "tracked_guarded_by_schema"
+    },
+    {
+      "issueId": "ISSUE-PERIOD-muguangjiasu-annual-70g-year",
+      "severity": "high",
+      "category": "annual_total_quota_semantics",
+      "brandId": "muguangjiasu",
+      "brandName": "暮光加速",
+      "preservedOriginalValues": {
+        "planId": "muguangjiasu-annual-70g-year",
+        "planName": "年付轻量 70GB/年",
+        "price": 109,
+        "dataGb": 70,
+        "dataPeriod": "annual_total"
+      },
+      "affectedScope": "套餐展示卡片、算价器 (/calculator/) 与年付对比文章",
+      "recommendation": "前端必须显式渲染“整年总计流量（非每月重置）”警示徽章，算价逻辑按 price / dataGb 计费，严禁除以 12 月流量。",
+      "status": "tracked_guarded_by_schema"
+    },
+    {
+      "issueId": "ISSUE-RANGE-kuaili-monthly-30g",
+      "severity": "low",
+      "category": "ambiguous_quota_range",
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "preservedOriginalValues": {
+        "planId": "kuaili-monthly-30g",
+        "planName": "月付小包 30~50GB",
+        "dataGbNumericLowerBound": 30,
+        "note": "30~50GB"
+      },
+      "affectedScope": "套餐名称与单 GB 计算 (kuaili-monthly-30g)",
+      "recommendation": "单 GB 成本按保守下限 (30GB) 测算并同时附注官方标称区间 (30~50GB)，需后续核验官方实际配额规则。",
+      "status": "open_preserved_original"
+    },
+    {
+      "issueId": "ISSUE-RANGE-kuaili-annual-30g",
+      "severity": "low",
+      "category": "ambiguous_quota_range",
+      "brandId": "kuaili",
+      "brandName": "快狸",
+      "preservedOriginalValues": {
+        "planId": "kuaili-annual-30g",
+        "planName": "年付 30~50GB/月",
+        "dataGbNumericLowerBound": 30,
+        "note": "折合10元/月 30~50GB"
+      },
+      "affectedScope": "套餐名称与单 GB 计算 (kuaili-annual-30g)",
+      "recommendation": "单 GB 成本按保守下限 (30GB) 测算并同时附注官方标称区间 (30~50GB)，需后续核验官方实际配额规则。",
+      "status": "open_preserved_original"
+    },
+    {
+      "issueId": "ISSUE-DYNAMIC-shanyue",
+      "severity": "medium",
+      "category": "live_dynamic_pricing_zero_placeholder",
+      "brandId": "shanyue",
+      "brandName": "闪跃",
+      "preservedOriginalValues": {
+        "minMonthlyPrice": 0,
+        "plansCount": 0,
+        "lineCategory": "live_dedicated"
+      },
+      "affectedScope": "价格排序器、最低价筛选与算价器",
+      "recommendation": "保持 minMonthlyPrice=0 原值不变，前端展示层强制特判为“官网实时动态定价”，排除出低价升序排序避免误导为免费机场。",
+      "status": "tracked_guarded_by_schema"
+    },
+    {
+      "issueId": "ISSUE-RAW-AFF-DUPLICATE",
+      "severity": "low",
+      "category": "duplicate_raw_aff_record",
+      "brandId": "jilian",
+      "brandName": "极连云",
+      "preservedOriginalValues": [
+        {
+          "recordIndex": 15,
+          "rawName": "极连云（重复原始记录）",
+          "duplicateOfIndex": 7,
+          "originalUrl": "https://haozevpn.jlyvipaff.com/#/?code=jwCMOvQO"
+        }
+      ],
+      "affectedScope": "raw-aff-links.json 追溯记录",
+      "recommendation": "保留 24 条原始记录及重复标记，映射层以去重后 20 家正式 + 3 家候选为准。",
+      "status": "tracked_deduplicated"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" fill="none" role="img" aria-label="四阶段选型与核验工程流程图">
+  <rect width="560" height="320" rx="10" fill="#FFFFFF" stroke="#D5DFEC"/>
+  <path d="M0 40H560" stroke="#D5DFEC"/>
+  <rect x="16" y="12" width="12" height="12" rx="3" fill="#0F294A"/>
+  <text x="36" y="22" fill="#0B1526" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">FIELD VERIFICATION PIPELINE · 2027KEXUESHANGWANG.HOMES</text>
+  <rect x="454" y="10" width="90" height="20" rx="4" fill="#F0FDFA" stroke="#99F6E4"/>
+  <text x="466" y="24" fill="#0F766E" font-family="IBM Plex Sans, PingFang SC, sans-serif" font-size="10.5" font-weight="600">E-E-A-T 口径</text>
+
+  <!-- Subtle blueprint grid -->
+  <g stroke="#E8EEF6" stroke-width="1">
+    <path d="M24 96H536M24 160H536M24 224H536M24 288H536"/>
+    <path d="M148 56V300M280 56V300M412 56V300"/>
+  </g>
+
+  <!-- Stage 1 -->
+  <rect x="28" y="74" width="112" height="118" rx="8" fill="#F2F5F9" stroke="#B6C5DA"/>
+  <rect x="40" y="86" width="32" height="18" rx="4" fill="#1D4ED8"/>
+  <text x="48" y="99" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">01</text>
+  <text x="40" y="124" fill="#0B1526" font-family="IBM Plex Sans, PingFang SC, sans-serif" font-size="13" font-weight="700">算清账目</text>
+  <text x="40" y="144" fill="#475569" font-family="IBM Plex Sans, PingFang SC, sans-serif" font-size="10.5">月付/年重置/</text>
+  <text x="40" y="160" fill="#475569" font-family="IBM Plex Sans, PingFang SC, sans-serif" font-size="10.5">整年总量/买断</text>
+  <text x="40" y="180" fill="#0F766E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">57条套餐核验</text>
+
+  <!-- Stage 2 -->
+  <rect x="160" y="74" width="112" height="118" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="172" y="86" width="32" height="18" rx="4" fill="#0F294A"/>
+  <text x="180" y="99" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">02</text>
+  <text x="172" y="124" fill="#0B1526" font-family="IBM Plex Sans, PingFang SC, sans-serif" font-size="13" font-weight="700">分清边界</text>
+  <text x="172" y="144" fill="#475569" font-family="IBM Plex Sans, PingFang SC, sans-serif" font-size="10.5">IEPL / IPLC /</text>
+  <text x="172" y="160" fill="#475569" font-family="IBM Plex Sans, PingFang SC, sans-serif" font-size="10.5">VLESS / Hy2</text>
+  <text x="172" y="180" fill="#1D4ED8" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">20家公开参数</text>
+
+  <!-- Stage 3 -->
+  <rect x="292" y="74" width="112" height="118" rx="8" fill="#F2F5F9" stroke="#B6C5DA"/>
+  <rect x="304" y="86" width="32" height="18" rx="4" fill="#0F766E"/>
+  <text x="312" y="99" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">03</text>
+  <text x="304" y="124" fill="#0B1526" font-family="IBM Plex Sans, PingFang SC, sans-serif" font-size="13" font-weight="700">校验安装</text>
+  <text x="304" y="144" fill="#475569" font-family="IBM Plex Sans, PingFang SC, sans-serif" font-size="10.5">Clash Verge /</text>
+  <text x="304" y="160" fill="#475569" font-family="IBM Plex Sans, PingFang SC, sans-serif" font-size="10.5">FlClash / iOS</text>
+  <text x="304" y="180" fill="#0F766E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">SHA256 正版核对</text>
+
+  <!-- Stage 4 -->
+  <rect x="424" y="74" width="108" height="118" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
+  <rect x="436" y="86" width="32" height="18" rx="4" fill="#B45309"/>
+  <text x="444" y="99" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">04</text>
+  <text x="436" y="124" fill="#0B1526" font-family="IBM Plex Sans, PingFang SC, sans-serif" font-size="13" font-weight="700">实测验收</text>
+  <text x="436" y="144" fill="#78350F" font-family="IBM Plex Sans, PingFang SC, sans-serif" font-size="10.5">首月7天试线</text>
+  <text x="436" y="160" fill="#78350F" font-family="IBM Plex Sans, PingFang SC, sans-serif" font-size="10.5">+ 主备容灾切换</text>
+  <text x="436" y="180" fill="#B45309" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">实测状态：待验证</text>
+
+  <!-- Connectors -->
+  <path d="M140 133H160M272 133H292M404 133H424" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Bottom Telemetry Legend Bar -->
+  <rect x="28" y="216" width="504" height="76" rx="8" fill="#0F294A"/>
+  <text x="46" y="242" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">DATA INTEGRITY RULE · 严禁编造延迟与评分</text>
+  <text x="46" y="264" fill="#E2E8F0" font-family="IBM Plex Sans, PingFang SC, sans-serif" font-size="12">公开已核：价格 / 流量周期 / 协议 / 最新AFF与优惠码</text>
+  <text x="46" y="281" fill="#FCD34D" font-family="IBM Plex Sans, PingFang SC, sans-serif" font-size="11">待实测字段：晚高峰速率 · 延迟 · 丢包 · AI/流媒体实时解锁（未测前保留“待验证”）</text>
+</svg>

@@ -1,0 +1,279 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DynamicArticleData from '@/components/DynamicArticleData.astro';
+import { getHubMeta, getRelatedArticles } from '@/lib/articles';
+import { syncManifest } from '@/lib/data-store';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildTechArticleSchema,
+} from '@/lib/jsonld';
+import type { ArticleEntry } from '@/types/articles';
+import type { PageSeoMeta } from '@/types/seo';
+
+interface Props {
+  article: ArticleEntry;
+}
+
+const { article } = Astro.props;
+const hubMeta = getHubMeta(article.hub);
+const relatedArticles = getRelatedArticles(article);
+const articlePath = `/${article.hub}/${article.slug}/`;
+
+const seo: PageSeoMeta = {
+  title: article.title,
+  description: article.description,
+  canonicalPath: articlePath,
+  ogType: 'article',
+  keywordTier: article.keywordTier,
+  primaryKeyword: article.primaryKeyword,
+  secondaryKeywords: article.secondaryKeywords,
+  clusterId: article.clusterId,
+  lifecycle: {
+    publishedAt: article.publishedAt,
+    updatedAt: article.updatedAt,
+    verifiedAt: article.verifiedAt,
+    verificationState: article.verificationState,
+    dataSourceVersion: syncManifest.sourceVersion,
+  },
+};
+
+const breadcrumbs = [
+  { name: '首页工作台', path: '/' },
+  { name: hubMeta.label, path: `/${article.hub}/` },
+  { name: article.title, path: articlePath },
+];
+
+const schemas = [
+  buildTechArticleSchema({
+    title: article.title,
+    description: article.description,
+    path: articlePath,
+    lifecycle: seo.lifecycle!,
+  }),
+  buildBreadcrumbSchema(breadcrumbs),
+  buildFaqSchema(article.faqs),
+];
+---
+
+<BaseLayout seo={seo} schemas={schemas} breadcrumbs={breadcrumbs}>
+  <article>
+    <header class="kx-hero" style="padding-block:2rem;">
+      <div class="kx-container">
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+          <span class="kx-kicker">{hubMeta.kicker}</span>
+          <span class="kx-badge kx-badge-verify">主词意图：{article.searchIntent}</span>
+          <span class="kx-badge kx-badge-neutral">阅读约 {article.readingMinutes} 分钟</span>
+        </div>
+
+        <h1 style="margin-top:0.85rem;max-width:34ch;">{article.title}</h1>
+        <p class="kx-lead">{article.description}</p>
+
+        <div class="kx-eeat-strip" style="margin-top:1.15rem;">
+          <div class="kx-eeat-item kx-eeat-item--verify">
+            <span class="kx-eeat-label">更新与数据核验日期</span>
+            <span class="kx-eeat-val">{article.updatedAt}（核验：{article.verifiedAt}）</span>
+          </div>
+          <div class="kx-eeat-item">
+            <span class="kx-eeat-label">目标主关键词</span>
+            <span class="kx-eeat-val">{article.primaryKeyword}</span>
+          </div>
+          <div class="kx-eeat-item kx-eeat-item--pending">
+            <span class="kx-eeat-label">品牌速度与 AI 解锁口径</span>
+            <span class="kx-eeat-val">未实测项标「待验证」</span>
+          </div>
+          <div class="kx-eeat-item">
+            <span class="kx-eeat-label">编审责任与口径说明</span>
+            <span class="kx-eeat-val"><a href="/about/">编审核对小组</a> · <a href="/methodology/">核验标准</a></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="kx-section">
+      <div class="kx-container" style="display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;">
+        <style>
+          @media (min-width: 1024px) {
+            .kx-article-grid { grid-template-columns: minmax(0, 1fr) 290px !important; align-items: start; }
+          }
+          .kx-article-prose h2 { margin-top: 2rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--kx-border); }
+          .kx-article-prose h3 { margin-top: 1.35rem; }
+          .kx-article-prose p { margin-top: 0.85rem; line-height: 1.78; color: var(--kx-text); }
+          .kx-article-prose ul, .kx-article-prose ol { margin-top: 0.75rem; padding-left: 1.35rem; display: grid; gap: 0.45rem; }
+        </style>
+
+        <div class="kx-article-grid" style="display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;">
+          <div class="kx-article-prose" style="min-width:0;max-width:var(--kx-reading-max);">
+            <!-- 核心结论摘要 -->
+            <div class="kx-card" style="border-left:4px solid var(--kx-primary);">
+              <strong style="font-size:0.95rem;color:var(--kx-heading);">本文核心结论摘要</strong>
+              <ul>
+                {article.summaryPoints.map((pt) => (
+                  <li style="font-size:0.9rem;color:var(--kx-text-muted);">{pt}</li>
+                ))}
+              </ul>
+            </div>
+
+            {article.sections.map((sec) => (
+              <section id={sec.id}>
+                <h2>{sec.heading}</h2>
+                {sec.paragraphs.map((p) => <p>{p}</p>)}
+
+                {sec.bullets && (
+                  <ul>
+                    {sec.bullets.map((b) => <li>{b}</li>)}
+                  </ul>
+                )}
+
+                {sec.steps && (
+                  <ol>
+                    {sec.steps.map((s) => <li>{s}</li>)}
+                  </ol>
+                )}
+
+                {sec.codeBlock && (
+                  <pre class="kx-code-box" style="margin-top:0.85rem;"><code>{sec.codeBlock}</code></pre>
+                )}
+
+                {sec.callout && (
+                  <div
+                    class={`kx-callout ${
+                      sec.callout.tone === 'pending'
+                        ? 'kx-callout--pending'
+                        : sec.callout.tone === 'verify'
+                          ? 'kx-callout--verify'
+                          : ''
+                    }`}
+                    style="margin-top:1rem;"
+                  >
+                    <strong>{sec.callout.title}</strong>
+                    <p style="margin-top:0.35rem;font-size:0.875rem;">{sec.callout.body}</p>
+                  </div>
+                )}
+
+                {sec.table && (
+                  <div class="kx-table-wrap" style="margin-top:1rem;">
+                    <table class="kx-table">
+                      <thead>
+                        <tr>
+                          {sec.table.headers.map((h) => <th>{h}</th>)}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sec.table.rows.map((row) => (
+                          <tr>
+                            {row.map((cell) => <td>{cell}</td>)}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                {sec.subSections && sec.subSections.map((sub) => (
+                  <div>
+                    <h3>{sub.heading}</h3>
+                    {sub.paragraphs.map((sp) => <p>{sp}</p>)}
+                    {sub.bullets && (
+                      <ul>
+                        {sub.bullets.map((sb) => <li>{sb}</li>)}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </section>
+            ))}
+
+            <!-- 动态真实数据库渲染块 -->
+            <DynamicArticleData blockType={article.dynamicDataBlock} />
+
+            <!-- 真实 FAQ -->
+            <section id="article-faq" style="margin-top:2rem;">
+              <h2>常见问题解答（FAQ）</h2>
+              <div class="kx-faq-list" style="margin-top:0.85rem;">
+                {article.faqs.map((faq, idx) => (
+                  <div class="kx-faq-item">
+                    <button type="button" class="kx-faq-trigger" aria-expanded={idx === 0 ? 'true' : 'false'}>
+                      <span>{faq.question}</span>
+                      <span class="kx-mono" data-faq-icon>{idx === 0 ? '−' : '+'}</span>
+                    </button>
+                    <div class="kx-faq-panel" hidden={idx !== 0}>
+                      {faq.answer}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <!-- 可追溯信息来源 -->
+            <section id="article-sources" style="margin-top:2rem;">
+              <h2>参考来源与核验依据</h2>
+              <div class="kx-card" style="margin-top:0.75rem;">
+                <ul style="margin:0;padding-left:1.25rem;font-size:0.85rem;">
+                  {article.sources.map((src) => (
+                    <li>
+                      <strong>{src.label}</strong>：
+                      {src.url.startsWith('http') ? (
+                        <a href={src.url} target="_blank" rel="nofollow noopener noreferrer">{src.url}</a>
+                      ) : (
+                        <a href={src.url}>{src.url}</a>
+                      )}
+                      {' '}— <span style="color:var(--kx-text-muted);">{src.note}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+
+            <!-- 商业推广披露 -->
+            <div class="kx-disclosure-bar" style="margin-top:1.5rem;">
+              <strong>商业推广、编审责任与纠错入口：</strong>本文由 <a href="/about/">2027科学上网编审与数据核对小组</a> 按 <a href="/methodology/">数据核验标准</a> 复核。文中套餐价格直接读取自本地核验数据库，优惠码读取自最新 <code>aff-links.json</code>，所有出站跳转统一经由 <a href="/deals/">/go/[brandId]/</a> 中转并带合作推广标识，不会提高官方原价。未实地测速的品牌性能参数一律标注为「待验证」。若发现价格变动或软件版本更新，请参照 <a href="/about/">/about/</a> 纠错模板反馈核校。
+            </div>
+
+            <!-- 相关文章内链推荐 -->
+            <section style="margin-top:2rem;">
+              <h2>相关指南与内部延伸阅读</h2>
+              <div class="kx-grid-2" style="margin-top:0.85rem;">
+                {relatedArticles.map((rel) => (
+                  <article class="kx-card">
+                    <span class="kx-badge kx-badge-cobalt">{getHubMeta(rel.hub).label}</span>
+                    <h3 style="margin-top:0.5rem;font-size:1rem;">
+                      <a href={`/${rel.hub}/${rel.slug}/`}>{rel.title}</a>
+                    </h3>
+                    <p style="margin-top:0.35rem;font-size:0.82rem;color:var(--kx-text-muted);">
+                      主关键词：{rel.primaryKeyword}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
+
+          <!-- 桌面侧边栏 TOC 与工具直达 -->
+          <aside style="position:sticky;top:5rem;display:grid;gap:1rem;">
+            <div class="kx-card">
+              <strong style="font-size:0.8125rem;text-transform:uppercase;color:var(--kx-text-muted);">本文目录 TOC</strong>
+              <ul class="kx-cluster-links" style="margin-top:0.6rem;">
+                {article.sections.map((sec) => (
+                  <li><a href={`#${sec.id}`}>{sec.heading}</a></li>
+                ))}
+                <li><a href="#article-faq">常见问题解答</a></li>
+                <li><a href="#article-sources">参考来源</a></li>
+              </ul>
+            </div>
+
+            <div class="kx-card" style="border-top:3px solid var(--kx-navy);">
+              <strong style="font-size:0.9rem;">配套决策工具</strong>
+              <ul class="kx-cluster-links" style="margin-top:0.5rem;">
+                <li><a href="/calculator/">单 GB 成本精算器 →</a></li>
+                <li><a href="/compare/">57 条套餐横向对比 →</a></li>
+                <li><a href="/providers/">20 家品牌资料库 →</a></li>
+                <li><a href="/deals/">最新优惠码核验 →</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
