@@ -21,6 +21,7 @@ const REQUIRED_FILES = [
   'tsconfig.json',
   'public/_headers',
   'public/_routes.json',
+  'functions/_middleware.ts',
   'functions/go/[brandId].ts',
   'functions/go/index.ts',
   'src/lib/data-store.ts',
